@@ -28,11 +28,13 @@ MANIFEST = ROOT / "data" / "drive_manifest.json"
 DOCS = ROOT / "graph" / "documents.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import family_key  # noqa: E402
+from exclude import excluded_ids  # noqa: E402
 
 
 def cmd_manifest(a):
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
     cur = {f["id"]: f for f in m["files"]}
+    ex = excluded_ids()  # data/exclude.json
     seen, new, changed = set(), [], []
     for p in a.files:
         data = json.loads(Path(p).read_text(encoding="utf-8"))
@@ -40,6 +42,8 @@ def cmd_manifest(a):
             if f.get("parentId") and f["parentId"] != m["folderId"]:
                 continue
             if f.get("mimeType", "text/html") != "text/html":
+                continue
+            if f.get("id") in ex:
                 continue
             rec = {k: f.get(k) for k in ("id", "title", "modifiedTime", "createdTime", "fileSize")}
             seen.add(rec["id"])

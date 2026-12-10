@@ -32,6 +32,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from exclude import drop_excluded  # noqa: E402
 from extract import extract  # noqa: E402
 from topic_map import build_topic_map  # noqa: E402
 from vocab import CLIENTS, CONCEPTS, DOC_TYPES, TOPICS  # noqa: E402
@@ -162,7 +163,7 @@ def tokens(s: str) -> list[str]:
 def load_manifest() -> list[dict]:
     if not MANIFEST.exists():
         return []
-    return json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
+    return drop_excluded(json.loads(MANIFEST.read_text(encoding="utf-8"))["files"])  # data/exclude.json 제외
 
 
 def read_html(path: Path) -> str:

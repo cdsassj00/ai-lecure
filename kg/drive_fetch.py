@@ -29,6 +29,7 @@ MANIFEST = ROOT / "data" / "drive_manifest.json"
 DOCS = ROOT / "graph" / "documents.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import family_key  # noqa: E402
+from exclude import drop_excluded  # noqa: E402
 
 API = "https://www.googleapis.com/drive/v3/files"
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
@@ -86,6 +87,9 @@ def main():
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
     s = session()
     files = list_folder(s, m["folderId"])
+    n_all = len(files)
+    files = drop_excluded(files)  # data/exclude.json: 강의안이 아닌 파일은 받지 않는다
+    print(f"제외 목록 적용: {n_all - len(files)}개 무시")
     if not files:
         sys.exit("폴더에서 HTML 파일을 찾지 못했습니다. 폴더를 서비스 계정 이메일에 공유했는지 확인하세요.")
     old = {f["id"]: f for f in m["files"]}
