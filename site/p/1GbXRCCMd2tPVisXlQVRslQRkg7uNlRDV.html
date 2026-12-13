@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Agent 업무자동화 과정</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0b0d;--bg-2:#0e0f12;--surface:#131419;--surface-2:#1a1b21;--line:#2a2b33;
+  --fg:#f3f1ec;--muted:#a9a7a1;--dim:#6f6d68;
+  --accent:#f2b33d;--accent-hi:#ffc75a;--accent-ink:#1a1204;--accent-soft:rgba(242,179,61,.12);--accent-line:rgba(242,179,61,.45);
+  --bad:#e0685a;--bad-soft:rgba(224,104,90,.12);
+  --c-ov:#7c7a74;--c-ai:#6f9bd6;--c-data:#4fb3a0;--c-auto:#a08ad8;--c-plan:#d77f8f;--c-proj:#f2b33d;
+  --f-body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:120px}
+.alt{background:var(--bg-2)}
+.mono{font-family:var(--f-mono)}
+.note{color:var(--dim);font-size:13px;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbd{display:inline-block;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:0 8px;font-size:.88em;font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* section head */
+.sec-head{display:grid;grid-template-columns:1.25fr 1fr;gap:18px 64px;align-items:end}
+.kicker{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0;color:var(--accent);font-size:15px;font-weight:700;letter-spacing:.02em}
+.kicker .mono{font-size:13px;border:1px solid var(--accent-line);border-radius:999px;padding:2px 10px}
+.h2{font-size:clamp(30px,4.4vw,52px);line-height:1.2;font-weight:800;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.h2 em,.h3x em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);margin:0;font-size:17px;line-height:1.7}
+.lead b{color:var(--fg)}
+.sub-h{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:96px 0 0}
+.sub-h em{font-style:normal;color:var(--accent)}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;padding:15px 30px;border:1px solid var(--accent);cursor:pointer;font-family:inherit;transition:background .15s,color .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-fill{background:var(--accent);color:var(--accent-ink)}
+.btn-fill:hover{background:var(--accent-hi)}
+.btn-line{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-line:hover{border-color:var(--accent-line);color:var(--accent)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.brand{font-weight:800;font-size:15px;white-space:nowrap;text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;padding:6px 11px;border-radius:999px;transition:color .15s,background .15s}
+.nav ul a:hover{color:var(--fg)}
+.nav ul a[aria-current="true"]{color:var(--fg);background:var(--surface-2)}
+.nav .btn{padding:9px 18px;font-size:14px}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:1080px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* ===== HERO ===== */
+.hero{padding-block:72px 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:620px;background:radial-gradient(ellipse at 70% 30%,rgba(10,122,74,.08),transparent 60%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr minmax(0,540px);gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:600;margin:0 0 22px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;background:var(--surface)}
+.eyebrow b{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 9px;font-size:12px}
+.hero h1{font-size:clamp(40px,5.6vw,74px);line-height:1.12;font-weight:900;letter-spacing:-.05em;margin:0;text-wrap:balance}
+.hero h1 .q{color:var(--muted);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{color:var(--muted);font-size:clamp(17px,1.6vw,19px);line-height:1.7;margin:26px 0 0;max-width:560px}
+.hero .sub b{color:var(--fg)}
+.for{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600;color:var(--muted);background:var(--surface)}
+.chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:80px;position:relative}
+.facts>div{padding:26px 18px;border-left:1px solid var(--line)}
+.facts>div:first-child{border-left:0}
+.facts b{display:block;font-family:var(--f-mono);font-size:clamp(28px,3.4vw,42px);font-weight:800;color:var(--fg);letter-spacing:-.03em;line-height:1.1}
+.facts b small{font-size:.45em;color:var(--accent);margin-left:4px}
+.facts span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}.reel-wrap{max-width:560px;width:100%;margin:0 auto}}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ===== MOTION REEL ===== */
+.reel-wrap{position:relative}
+.reel{position:relative;aspect-ratio:1/1;border-radius:26px;overflow:hidden;background:#07080a;border:1px solid var(--line);isolation:isolate;container-type:inline-size;box-shadow:0 40px 120px -40px rgba(200,241,105,.25)}
+.reel .bgrid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-2}
+.reel .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(200,241,105,.30),transparent 62%);opacity:0;transition:opacity .38s ease-out;z-index:-1}
+.reel.kick .flash{opacity:1;transition:none}
+.reel.alarm .flash{background:radial-gradient(circle at 50% 55%,rgba(224,104,90,.45),transparent 62%)}
+.reel .stage{position:absolute;inset:0;transition:transform .3s ease-out}
+.reel.kick .stage{transform:scale(1.022);transition:none}
+.hud{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--dim);z-index:3}
+.hud.top{top:0}
+.hud .rec{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.hud .rec i{width:7px;height:7px;border-radius:50%;background:var(--bad);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.beats{display:flex;gap:4px}
+.beats span{width:6px;height:6px;border-radius:2px;background:var(--line)}
+.beats span.on{background:var(--accent)}
+.hud.bot{bottom:0;flex-direction:column;align-items:stretch;gap:10px;padding:0 18px 16px}
+.segs{display:flex;gap:3px;height:3px}
+.segs span{flex:1;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;position:relative}
+.segs span i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.segs span.done i{transform:scaleX(1)}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+.ctl button{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;background:rgba(255,255,255,.06);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent-line);color:var(--accent)}
+.ctl button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ctl .tc{color:var(--dim)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:15% 9% 18%;opacity:0;pointer-events:none}
+.scene.on{opacity:1}
+.scene .ln{display:block;opacity:0}
+.scene.on .ln{animation:var(--fx,up) var(--d,.42s) cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i,0) * var(--st,90ms))}
+.s-xs{font-family:var(--f-mono);font-size:3.4cqw;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:3cqw}
+.s-sm{font-size:4.6cqw;color:var(--muted);font-weight:600;line-height:1.4}
+.s-md{font-size:8.6cqw;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.s-lg{font-size:12.5cqw;font-weight:900;letter-spacing:-.05em;line-height:1.05}
+.s-xl{font-family:var(--f-mono);font-size:24cqw;font-weight:800;letter-spacing:-.06em;line-height:.95;color:var(--accent)}
+.s-xl small{font-size:.42em;margin-left:1cqw}
+.s-src{font-size:3cqw;color:var(--dim);margin-top:3.4cqw;font-family:var(--f-mono)}
+.scene em{font-style:normal;color:var(--accent)}
+.scene .dimx{color:var(--muted)}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-2%;top:54%;height:1.1cqw;width:0;background:var(--bad);border-radius:4px}
+.scene.on .strike::after{animation:strike .3s .55s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes strike{to{width:104%}}
+.stamp{display:inline-block;margin-top:4cqw;border:.6cqw solid var(--bad);color:var(--bad);font-weight:900;font-size:6cqw;padding:.6cqw 3cqw;border-radius:2cqw;transform:rotate(-6deg)}
+.pills{display:flex;gap:1.8cqw;margin:2cqw 0 4cqw}
+.pills .ln{font-family:var(--f-mono);font-weight:800;font-size:6.6cqw;background:var(--accent);color:var(--accent-ink);border-radius:2.4cqw;padding:1.2cqw 2.4cqw;line-height:1.1}
+.pills .ln:nth-child(-n+2){background:var(--surface-2);color:var(--fg);border:1px solid var(--line)}
+.url{font-family:var(--f-mono);font-size:5.2cqw;white-space:nowrap;font-weight:700;background:var(--surface-2);border:1px solid var(--accent-line);border-radius:3cqw;padding:3cqw 4cqw;display:flex;align-items:center;gap:2.4cqw;margin:2cqw 0 4cqw}
+.url i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#4fb3a0;flex:none;box-shadow:0 0 0 1cqw rgba(79,179,160,.2)}
+.url .caret{display:inline-block;width:.6cqw;height:6cqw;background:var(--accent);margin-left:.4cqw;vertical-align:-1cqw;animation:blink .8s steps(2) infinite}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:4cqw}
+.trio .ln{border:1px solid var(--line);border-radius:3cqw;padding:3cqw 2cqw;text-align:center;background:var(--surface)}
+.trio b{display:block;font-family:var(--f-mono);font-size:7.4cqw;color:var(--accent);line-height:1.1}
+.trio span{font-size:3.2cqw;color:var(--muted)}
+.end-cta{display:inline-flex;align-self:flex-start;margin-top:5cqw;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:4.2cqw;padding:2.2cqw 5cqw;border-radius:999px}
+@keyframes up{from{opacity:0;transform:translateY(38%)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(1.7);filter:blur(10px)}55%{opacity:1;transform:scale(.96);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes glitch{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateX(-6%)}30%{opacity:1;clip-path:inset(30% 0 40% 0);transform:translateX(5%)}55%{clip-path:inset(0 0 60% 0);transform:translateX(-3%)}80%{clip-path:inset(50% 0 0 0);transform:translateX(2%)}100%{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-30%)}to{opacity:1;transform:none}}
+.reel-cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.scene.on .ln{animation:none;opacity:1}.reel.kick .stage{transform:none}}
+
+/* ===== WHY ===== */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:20px;padding:28px}
+.stat{display:flex;flex-direction:column}
+.stat .num{font-family:var(--f-mono);font-size:clamp(40px,4.4vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--accent)}
+.stat .num small{font-size:.5em;margin-left:2px}
+.stat h3{font-size:17px;line-height:1.45;margin:16px 0 8px;letter-spacing:-.02em}
+.stat p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.stat .src{margin-top:auto;font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.mini-bars{display:grid;gap:7px;margin:4px 0 16px}
+.mini-bars div{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.mini-bars .t{height:6px;background:var(--bg);border-radius:9px;overflow:hidden}
+.mini-bars .f{height:100%;width:var(--w);background:var(--dim);border-radius:9px;transition:width 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+.mini-bars .hi .f{background:var(--accent)}
+.mini-bars .hi{color:var(--fg)}
+.mini-bars .v{text-align:right;font-family:var(--f-mono)}
+.js .stat:not(.in) .f{width:0}
+@media (max-width:1000px){.why-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.why-grid{grid-template-columns:1fr}}
+.posts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.post .meta{color:var(--dim);font-size:11.5px;font-family:var(--f-mono)}
+.post b{font-size:15px}
+.post q{quotes:none;color:var(--accent);font-weight:700;font-size:14.5px;line-height:1.45}
+.post p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+@media (max-width:1000px){.posts{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.posts{grid-template-columns:1fr}}
+.jobs{margin-top:72px;display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.jobs h3{margin:0;font-size:24px;line-height:1.35;letter-spacing:-.03em}
+.jobs h3 em{font-style:normal;color:var(--accent)}
+.job-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.job b{font-size:15px}
+.job p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+@media (max-width:900px){.jobs{grid-template-columns:1fr}.job-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.job-grid{grid-template-columns:1fr}}
+
+/* ===== HONEST ===== */
+.honest{display:grid;grid-template-columns:1fr auto 1.5fr;gap:28px;align-items:center;margin-top:64px}
+.cheap{display:flex;flex-direction:column;gap:10px}
+.cheap span{position:relative;align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--dim);font-weight:600}
+.cheap span::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;background:var(--bad);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.6,0,.2,1)}
+.honest.in .cheap span::after{transform:scaleX(1)}
+.honest.in .cheap span:nth-child(2)::after{transition-delay:.12s}
+.honest.in .cheap span:nth-child(3)::after{transition-delay:.24s}
+.honest.in .cheap span:nth-child(4)::after{transition-delay:.36s}
+.cheap small{color:var(--dim);font-size:13px;margin-top:4px}
+.honest .arrow{font-size:32px;color:var(--accent);font-weight:300}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.core{display:flex;flex-direction:column;gap:6px;padding:22px}
+.core.wide{grid-column:1/-1;border-color:var(--accent-line);background:radial-gradient(ellipse at 100% 0%,rgba(10,122,74,.08),transparent 60%),linear-gradient(180deg,var(--surface-2),var(--surface))}
+.core .big{font-family:var(--f-mono);font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--accent);line-height:1}
+.core h3{font-size:18px;margin:8px 0 0;letter-spacing:-.02em;line-height:1.4}
+.core p{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
+.pjrow{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pjrow span{font-family:var(--f-mono);font-size:12px;font-weight:700;border:1px solid var(--accent-line);border-radius:8px;padding:3px 9px}
+.pjrow span:last-child{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:900px){.honest{grid-template-columns:1fr}.honest .arrow{transform:rotate(90deg);justify-self:start}}
+@media (max-width:520px){.bento{grid-template-columns:1fr}}
+
+/* ===== INTERVIEW ===== */
+.iv-wrap{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:64px}
+.iv-list{display:flex;flex-direction:column;gap:8px}
+.iv-q{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;line-height:1.45;display:flex;gap:12px;transition:border-color .15s,color .15s,background .15s}
+.iv-q .mono{color:var(--dim);font-size:12px;padding-top:2px}
+.iv-q:hover{color:var(--fg)}
+.iv-q[aria-selected="true"]{color:var(--fg);border-color:var(--accent-line);background:var(--accent-soft)}
+.iv-q[aria-selected="true"] .mono{color:var(--accent)}
+.iv-card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.iv-who{font-family:var(--f-mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+.iv-ask{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.35;margin:0}
+.ans{border-radius:16px;padding:20px 22px;border:1px solid}
+.ans .lab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.ans p{margin:0;font-size:16.5px;line-height:1.65}
+.ans.weak{background:var(--bad-soft);border-color:rgba(224,104,90,.3)}
+.ans.weak .lab{color:var(--bad)}
+.ans.weak p{color:var(--muted)}
+.ans.strong{background:var(--accent-soft);border-color:var(--accent-line)}
+.ans.strong .lab{color:var(--accent)}
+.ans.strong p b{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;font-family:var(--f-mono);border:1px solid var(--accent-line);border-radius:999px;padding:2px 10px;color:var(--fg)}
+.iv-fade{animation:ivf .4s ease}
+@keyframes ivf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.iv-wrap{grid-template-columns:1fr}.iv-list{flex-direction:row;overflow-x:auto;scrollbar-width:none}.iv-q{flex:none;max-width:260px}}
+
+/* resume */
+.resume{display:grid;gap:10px;margin-top:28px}
+.rrow{display:grid;grid-template-columns:1fr 36px 1.6fr;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.rrow s{color:var(--dim);text-decoration-color:var(--bad)}
+.rrow .ar{color:var(--accent);font-size:20px;text-align:center}
+.rrow b{font-size:16px;line-height:1.5}
+.rrow b small{color:var(--accent);font-family:var(--f-mono);font-weight:500;margin-left:6px;font-size:12px}
+.rrow.last{background:var(--accent-soft);border-color:var(--accent-line)}
+@media (max-width:700px){.rrow{grid-template-columns:1fr;gap:6px}.rrow .ar{text-align:left;transform:rotate(90deg);width:20px}}
+.keep{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.keep div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center}
+.keep b{display:block;font-size:30px;font-weight:800;color:var(--accent);font-family:var(--f-mono);line-height:1.2}
+.keep span{font-size:13.5px;color:var(--muted)}
+@media (max-width:860px){.keep{grid-template-columns:1fr 1fr}}
+
+/* ===== PROJECTS ===== */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:64px;align-items:end}
+.pj{display:flex;flex-direction:column;gap:10px;padding:22px;border-color:var(--accent-line)}
+.pj .top{display:flex;justify-content:space-between;align-items:center}
+.pj .code{font-family:var(--f-mono);font-weight:800;color:var(--accent);font-size:15px}
+.pj .lvl{font-family:var(--f-mono);font-size:11px;border:1px solid var(--accent-line);border-radius:999px;padding:2px 8px}
+.pj .meter{display:flex;gap:3px}
+.pj .meter i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.pj .meter i.on{background:var(--accent)}
+.pj h3{margin:4px 0 0;font-size:17px;line-height:1.4;letter-spacing:-.02em}
+.pj p{margin:0;color:var(--muted);font-size:14px}
+.pj .ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.pj .ft b{color:var(--fg);font-family:var(--f-mono)}
+.pj.s1{min-height:300px}.pj.s2{min-height:330px}.pj.s3{min-height:360px}.pj.s4{min-height:390px}
+.pj.s5{min-height:420px;background:linear-gradient(180deg,rgba(200,241,105,.35),var(--surface))}
+@media (max-width:1000px){.ladder{grid-template-columns:1fr 1fr}.pj[class*=" s"]{min-height:0}}
+@media (max-width:560px){.ladder{grid-template-columns:1fr}}
+.bridge{margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px dashed var(--accent-line);border-radius:14px;padding:14px 20px;font-size:15px}
+.bridge b{color:var(--accent);font-family:var(--f-mono)}
+.cycle{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:32px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.cy{padding:24px 18px;border-left:1px solid var(--line);position:relative}
+.cy:first-child{border-left:0}
+.cy .v{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--fg)}
+.cy .v i{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--accent);margin-right:6px;vertical-align:4px}
+.cy b{display:block;font-size:14px;color:var(--accent);margin:6px 0}
+.cy p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.cy:last-child{background:var(--accent-soft)}
+@media (max-width:900px){.cycle{grid-template-columns:1fr 1fr}.cy{border-left:0;border-top:1px solid var(--line)}.cy:nth-child(-n+2){border-top:0}.cy:nth-child(even){border-left:1px solid var(--line)}}
+
+/* ===== CURRICULUM ===== */
+.split{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:56px;font-weight:700}
+.split div{display:flex;align-items:center;padding:0 22px;font-size:15px;white-space:nowrap}
+.split .a{flex:336;background:var(--surface-2);color:var(--muted)}
+.split .b{flex:144;background:var(--accent);color:var(--accent-ink)}
+.split-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.strip-box{margin-top:56px}
+.strip-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.strip-head h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.strip{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}
+.day{aspect-ratio:1/1.15;border-radius:6px;border:0;padding:0;cursor:pointer;font-family:var(--f-mono);font-size:10px;font-weight:800;color:rgba(0,0,0,.6);display:grid;place-items:center;opacity:.8;transition:opacity .15s,transform .15s}
+.day:hover,.day.sel{opacity:1;transform:translateY(-2px)}
+.day.sel{outline:2px solid var(--fg);outline-offset:2px}
+.day.pj{color:var(--accent-ink);opacity:1}
+.strip-info{margin-top:16px;min-height:56px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.strip-info .d{font-family:var(--f-mono);color:var(--accent);font-size:14px;white-space:nowrap}
+.strip-info .s{font-weight:700}
+.strip-info .k{color:var(--muted);font-size:13px}
+@media (max-width:760px){.strip{grid-template-columns:repeat(10,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 18px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tab i{width:9px;height:9px;border-radius:50%}
+.tab small{font-family:var(--f-mono);font-weight:500;font-size:12px}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.subj{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.subj .i{font-family:var(--f-mono);color:var(--dim);font-size:13px;padding-top:3px}
+.subj h4{margin:0 0 4px;font-size:16.5px;letter-spacing:-.01em}
+.subj p{margin:0;color:var(--muted);font-size:14px}
+.subj .h{font-family:var(--f-mono);font-weight:700;color:var(--accent);font-size:15px;white-space:nowrap}
+@media (max-width:800px){.subjects{grid-template-columns:1fr}}
+
+/* ===== TARGET ===== */
+.targets{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-top:64px}
+.target{display:flex;flex-direction:column}
+.target.key{border-color:var(--accent-line)}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.key .badge{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.target h3,.role h3{font-size:21px;margin:14px 0 8px;line-height:1.35;letter-spacing:-.02em}
+.target>p,.role>p{color:var(--muted);font-size:15px;margin:0 0 18px}
+.target>p em{font-style:normal;color:var(--accent);font-weight:700}
+dl.mini{display:grid;gap:10px;margin:auto 0 0;border-top:1px solid var(--line);padding-top:16px}
+dl.mini dt{font-size:13px;color:var(--accent);font-weight:700}
+dl.mini dd{margin:2px 0 0;font-size:14.5px}
+@media (max-width:900px){.targets{grid-template-columns:1fr}}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.role{display:flex;flex-direction:column}
+.role.key{border-color:var(--accent-line)}
+@media (max-width:900px){.roles{grid-template-columns:1fr}}
+.selfcheck{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 240px;gap:28px}
+.selfcheck h3{margin:0 0 4px;font-size:21px}
+.checks{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:14.5px;line-height:1.5;height:100%}
+.checks input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--dim);border-radius:6px;flex:none;margin:1px 0 0;display:grid;place-items:center;cursor:pointer}
+.checks input:checked{background:var(--accent);border-color:var(--accent)}
+.checks input:checked::after{content:"";width:6px;height:10px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks label:has(input:checked){border-color:var(--accent-line)}
+.gauge{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;border-left:1px solid var(--line);padding-left:28px}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-2) 0);display:grid;place-items:center;transition:--p .4s}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--f-mono);font-size:34px;font-weight:800}
+.ring small{font-size:14px;color:var(--dim)}
+.result{margin:0;font-weight:700;color:var(--accent);font-size:15px;line-height:1.5}
+@media (max-width:860px){.selfcheck{grid-template-columns:1fr}.gauge{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}.checks{grid-template-columns:1fr}}
+
+/* ===== SUPPORT ===== */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.benefit .no{font-family:var(--f-mono);color:var(--accent);font-size:13px}
+.benefit h3{margin:10px 0 8px;font-size:20px;letter-spacing:-.02em}
+.benefit p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:900px){.benefits{grid-template-columns:1fr}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack span{border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13.5px;background:var(--surface);font-family:var(--f-mono)}
+.teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.teacher h3{margin:0;font-size:19px}
+.teacher .rl{color:var(--accent);font-size:13px;font-weight:700;margin:4px 0 14px}
+.teacher ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.teacher li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.teacher li.pjt{border-color:var(--accent-line);color:var(--accent)}
+@media (max-width:900px){.teachers{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.teachers{grid-template-columns:1fr}}
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.partner{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.partner b{font-size:17px;display:block}
+.partner small{color:var(--muted);font-size:13.5px}
+.partner>span{color:var(--dim);font-size:13px;white-space:nowrap}
+@media (max-width:700px){.partners{grid-template-columns:1fr}}
+
+/* ===== APPLY ===== */
+.timeline{margin-top:56px}
+.tl-bar{display:grid;grid-template-columns:30fr 14fr 92fr;gap:6px;height:58px}
+.tl-bar div{border-radius:10px;display:flex;align-items:center;padding:0 16px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.tl-bar .r,.tl-bar .s{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
+.tl-bar .e{background:var(--accent);color:var(--accent-ink)}
+.ftable{margin:28px 0 0;border-top:1px solid var(--line)}
+.ftable div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:17px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.ftable dt{color:var(--muted)}
+.ftable dd{margin:0;font-weight:500}
+@media (max-width:600px){.ftable div{grid-template-columns:1fr;gap:4px}.tl-bar{grid-template-columns:1fr;height:auto}.tl-bar div{height:44px}}
+.faq{max-width:880px;margin:56px auto 0;display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:16.5px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-family:var(--f-mono);font-size:20px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 24px 22px;color:var(--muted);font-size:15px}
+
+/* ===== FINAL ===== */
+.final{padding-block:40px 140px}
+.final-box{border:1px solid var(--accent-line);border-radius:28px;padding:clamp(36px,7vw,88px);text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(200,241,105,.35),transparent 65%),var(--surface)}
+.same{display:flex;flex-direction:column;gap:2px;font-size:clamp(20px,2.6vw,28px);font-weight:700;color:var(--dim);letter-spacing:-.03em;line-height:1.4}
+.final-box h2{margin:22px 0 0;font-size:clamp(30px,4.6vw,52px);line-height:1.22;font-weight:900;letter-spacing:-.045em;text-wrap:balance}
+.final-box h2 em{font-style:normal;color:var(--accent)}
+.final-box p{color:var(--muted);margin:22px 0 30px;font-size:17px}
+footer{border-top:1px solid var(--line);padding-block:36px 100px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+
+/* mobile sticky CTA */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(19,20,25,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--accent-line);border-radius:999px;padding:8px 8px 8px 20px;transform:translateY(140%);transition:transform .3s ease}
+.mcta span{font-size:13.5px;font-weight:600}
+.mcta span b{color:var(--accent)}
+.mcta .btn{padding:10px 20px;font-size:14px}
+.mcta.show{transform:none}
+@media (max-width:760px){.mcta{display:flex}}
+/* ====== REDESIGN LAYER ====== */
+:root{
+  color-scheme:light;
+  --bg:#F4F1EA;--bg-2:#ECE8DE;--surface:#FFFFFF;--surface-2:#F8F6F1;--line:#DCD7CB;
+  --fg:#0F1712;--muted:#4F5A53;--dim:#7E877F;
+  --accent:#0A7A4A;--accent-hi:#0C8F57;--accent-ink:#FFFFFF;--accent-soft:rgba(10,122,74,.08);--accent-line:rgba(10,122,74,.35);
+  --lime:#C8F169;--ink:#0B120E;
+  --bad:#C2412F;--bad-soft:rgba(194,65,47,.08);
+  --c-ov:#8A877F;--c-ai:#3F78C4;--c-data:#1E9C84;--c-auto:#7B62C9;--c-plan:#D0627A;--c-proj:#0A7A4A;
+}
+body{background:var(--bg);color:var(--fg)}
+.h2{letter-spacing:-.045em}
+.card{background:var(--surface);border-color:var(--line);box-shadow:0 1px 0 rgba(15,23,18,.04),0 18px 40px -28px rgba(15,23,18,.25)}
+.btn-fill{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.btn-fill:hover{background:var(--accent)!important;border-color:var(--accent)!important}
+.btn-line{border-color:var(--fg)!important;color:var(--fg)!important;background:transparent!important}
+.nav{background:rgba(244,241,234,.78)!important;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(15,23,18,.07)}
+.progress{background:var(--accent)!important}
+/* word scrub on h2 */
+.h2 .w{display:inline-block;transition:none}
+/* ---- HERO ---- */
+.hx{position:relative;height:220vh;background:var(--bg)}
+.hx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+#hxCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hx-grain{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 80% 10%,rgba(200,241,105,.28),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(10,122,74,.10),transparent 60%)}
+.hx-inner{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:110px;width:100%}
+.hx-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 28px;font-weight:600;font-size:15px;color:var(--muted)}
+.hx-eyebrow b{background:var(--ink);color:var(--lime);padding:5px 12px;border-radius:999px;font-size:13px;letter-spacing:.04em}
+.hx-title{margin:0;font-weight:850;letter-spacing:-.055em;line-height:1.02}
+.hx-l1{position:relative;display:inline-block;font-size:clamp(46px,9.2vw,148px);color:var(--fg);transform-origin:left center}
+.hx-l1 .ch{display:inline-block;will-change:transform}
+.hx-strike{position:absolute;left:-1%;right:-1%;top:54%;height:.09em;background:var(--bad);transform:scaleX(0);transform-origin:left;border-radius:4px}
+.hx-l2{display:block;font-size:clamp(34px,6.2vw,96px);margin-top:.12em;color:var(--fg)}
+.hx-l2 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hx-l2 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;background:var(--lime);z-index:-1;transform:scaleX(var(--u,0));transform-origin:left}
+.hx-sub{max-width:640px;margin-top:34px}
+.hx-sub p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:var(--muted)}
+.hx-sub b{color:var(--fg)}
+.hx-hl{background:linear-gradient(transparent 60%,var(--lime) 60%)}
+.hx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hx-chips span{font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6)}
+.hx-chips .on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hx-cta .btn{padding:16px 24px;font-size:16px}
+.hx-ticker{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--ink);color:#E9F5DD;overflow:hidden;height:46px;display:flex;align-items:center}
+.hx-track{display:flex;gap:48px;white-space:nowrap;animation:hxMarq 38s linear infinite;font-family:var(--f-mono);font-size:13px;letter-spacing:.02em;padding-left:48px}
+.hx-track span::before{content:"◆";color:var(--lime);margin-right:14px;font-size:10px}
+@keyframes hxMarq{to{transform:translateX(-50%)}}
+.hx-scroll{position:absolute;right:28px;bottom:70px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 11px var(--f-mono);letter-spacing:.2em;color:var(--dim)}
+.hx-scroll i{width:1px;height:46px;background:linear-gradient(var(--fg),transparent);animation:hxDrop 1.8s cubic-bezier(.6,0,.2,1) infinite;transform-origin:top}
+@keyframes hxDrop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hx-facts-sec{padding-block:0 40px;background:var(--bg);position:relative;z-index:2}
+.hx-facts{margin-top:-1px!important;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line)}
+.hx-facts>div{padding:28px 22px;border-right:1px solid var(--line);background:transparent!important}
+.hx-facts>div:last-child{border-right:0}
+.hx-facts b{font-size:clamp(34px,4vw,56px);letter-spacing:-.05em;color:var(--fg)}
+.hx-facts span{color:var(--muted)}
+@media(max-width:760px){.hx-facts{grid-template-columns:1fr 1fr}.hx-facts>div:nth-child(2){border-right:0}.hx-facts>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* reel section stays dark */
+.reel-sec{background:var(--ink);color:#F3F1EC;--bg:#0a0b0d;--surface:#131419;--surface-2:#1a1b21;--line:#2a2b33;--fg:#f3f1ec;--muted:#a9a7a1;--dim:#6f6d68;--accent:#C8F169;--accent-line:rgba(200,241,105,.45);--accent-soft:rgba(200,241,105,.12);--accent-ink:#0b120e;padding-block:110px}
+.reel-sec-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.reel-sec .h2{color:#F3F1EC}
+.reel-sec .h2 em{color:var(--lime)}
+@media(max-width:960px){.reel-sec-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.hx{height:180vh}.hx-scroll{display:none}.hx-inner{padding-top:150px;padding-bottom:70px}.hx-eyebrow{margin-bottom:18px;font-size:13px}.hx-sub{margin-top:22px}.hx-cta .btn{width:100%;justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.hx{height:auto}.hx-pin{position:relative;min-height:100svh;height:auto}.hx-track,.hx-scroll i{animation:none}.hx-l2 em{--u:1}}
+/* project cards rail */
+.ladder .pj{will-change:transform}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="페이지 목차">
+  <div class="wrap">
+    <a class="brand" href="#top">AI Agent <b>업무자동화</b></a>
+    <ul>
+      <li><a href="#why">왜 지금</a></li>
+      <li><a href="#honest">무엇이 다른가</a></li>
+      <li><a href="#interview">12주 뒤</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#curriculum">커리큘럼</a></li>
+      <li><a href="#target">교육 대상</a></li>
+      <li><a href="#benefits">지원 혜택</a></li>
+      <li><a href="#apply">모집</a></li>
+    </ul>
+    <a class="btn btn-fill" href="#apply">지원하기</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hx" id="top">
+  <div class="hx-pin">
+    <canvas id="hxCanvas" aria-hidden="true"></canvas>
+    <div class="hx-grain" aria-hidden="true"></div>
+    <div class="wrap hx-inner">
+      <p class="hx-eyebrow"><b>국비지원</b><span>K-디지털 트레이닝 × 성균관대학교 AI 캠퍼스</span></p>
+      <h1 class="hx-title">
+        <span class="hx-l1"><span class="hx-q">“AI 써 봤어요.”</span><i class="hx-strike" aria-hidden="true"></i></span>
+        <span class="hx-l2">이제 그건 <em>답이 아닙니다.</em></span>
+      </h1>
+      <div class="hx-sub">
+        <p>면접관은 이제 <b>“AI로 무엇을 <span class="hx-hl">해결</span>해 봤나요?”</b>를 묻습니다. 12주 동안 내 업무의 문제를 찾고, AI 에이전트로 자동화하고, 인터넷에 배포까지. <b>숫자로 답할 수 있는 사례 다섯 개</b>를 만들어 갑니다.</p>
+        <div class="hx-chips"><span class="on">비전공 취업준비생</span><span>재직자 · 6학기 이상 재학생</span><span>공공기관 · 전산직 준비생</span></div>
+      </div>
+      <div class="hx-cta">
+        <a class="btn btn-fill" href="#apply">12월 22일 개강, 지원하기 →</a>
+        <a class="btn btn-line" href="#interview">12주 뒤 내 답변 보기</a>
+      </div>
+    </div>
+    <div class="hx-ticker" aria-hidden="true"><div class="hx-track">
+      <span>P1 PoC · 개인업무 AX 해커톤</span><span>P2 Prototype · 문제해결 AX 해커톤</span><span>P3 Pilot · 협업 AX</span><span>P4 MVP 1차 · AI Agent 업무자동화</span><span>P5 MVP · AI Agent 업무자동화 2차</span><span>480H · 12주 60일</span>
+      <span>P1 PoC · 개인업무 AX 해커톤</span><span>P2 Prototype · 문제해결 AX 해커톤</span><span>P3 Pilot · 협업 AX</span><span>P4 MVP 1차 · AI Agent 업무자동화</span><span>P5 MVP · AI Agent 업무자동화 2차</span><span>480H · 12주 60일</span>
+    </div></div>
+    <div class="hx-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  </div>
+</header>
+<section class="hx-facts-sec">
+  <div class="wrap">
+    <div class="facts hx-facts">
+      <div><b>12.22<small>화</small></b><span>2026년 개강 · 오프라인</span></div>
+      <div><b>480<small>H</small></b><span>12주 60일 전일제</span></div>
+      <div><b>5<small>개</small></b><span>직접 만드는 프로젝트</span></div>
+      <div><b>1:1</b><span>iMac · 유료 AI 계정 제공</span></div>
+    </div>
+  </div>
+</section>
+<section class="reel-sec" aria-label="모션 릴">
+  <div class="wrap reel-sec-grid">
+    <div class="reel-intro">
+      <p class="kicker"><span class="mono">REEL</span>40초 요약</p>
+      <h2 class="h2">질문이 바뀌었습니다.<br>‘써 봤나’가 아니라 <em>‘해결했나’</em></h2>
+    </div>
+    <div class="reel-wrap">
+<div class="reel" id="reel">
+          <p class="sr">모션 릴 요약: 면접에서 AI로 무엇을 해결했는지 묻는 시대입니다. AI 키워드 신입 공고 80% 증가, 채용 시 AI 역량을 본다는 기업 69.2%. 이 과정은 12주 동안 프로젝트 5개를 만들고, 배포한 서비스 주소를 들고 수료합니다.</p>
+          <div class="bgrid" id="bgrid" aria-hidden="true"></div>
+          <div class="flash" aria-hidden="true"></div>
+          <div class="stage" id="stage" aria-hidden="true"></div>
+          <div class="hud top" aria-hidden="true">
+            <span class="rec"><i></i>AX REEL · 132 BPM</span>
+            <span class="beats" id="beats"><span></span><span></span><span></span><span></span></span>
+          </div>
+          <div class="hud bot">
+            <div class="segs" id="segs" aria-hidden="true"></div>
+            <div class="ctl">
+              <button type="button" id="rPlay" aria-label="모션 릴 일시정지">❚❚ PAUSE</button>
+              <span class="tc mono" id="rTc" aria-hidden="true">00:00</span>
+              <button type="button" id="rSound" aria-pressed="false">♪ BEAT OFF</button>
+            </div>
+          </div>
+        </div>
+        <div class="reel-cap"><span>수치 출처는 아래 ‘왜 지금’ 섹션에 있습니다.</span><span>답변·URL은 예시</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 01 WHY ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">01</span>왜 지금</p>
+      <h2 class="h2">개발자만의 이야기가 아닙니다.<br>마케팅·인사·구매 공고에도<br><em>‘AI’</em>가 붙었습니다.</h2>
+      <p class="lead">채용에서 AI 역량을 본다는 기업은 <b>열에 일곱</b>. 그런데 공식 평가 절차를 둔 곳은 <b>다섯에 하나</b>뿐입니다. 공고에 없어도 면접에서는 이미 묻고 있다는 뜻입니다.</p>
+    </div>
+
+    <div class="why-grid">
+      <article class="card stat reveal">
+        <div class="num">+80<small>%</small></div>
+        <h3>‘AI’가 들어간 신입 채용공고</h3>
+        <div class="mini-bars">
+          <div class="hi"><span>AI 신입 공고</span><span class="t"><span class="f" style="--w:100%"></span></span><span class="v">+80%</span></div>
+          <div><span>AI 전체 공고</span><span class="t"><span class="f" style="--w:87.5%"></span></span><span class="v">+70%</span></div>
+          <div><span>전체 공고</span><span class="t"><span class="f" style="--w:12.5%"></span></span><span class="v">+10%</span></div>
+        </div>
+        <p>전체 공고보다 <b style="color:var(--fg)">8배</b> 빠르게 늘었습니다.</p>
+        <span class="src">잡코리아 2026년 1~5월, 전년 동기 대비</span>
+      </article>
+      <article class="card stat reveal">
+        <div class="num">69.2<small>%</small></div>
+        <h3>채용할 때 AI 역량을 본다는 기업</h3>
+        <div class="mini-bars">
+          <div class="hi"><span>AI 역량</span><span class="t"><span class="f" style="--w:69.2%"></span></span><span class="v">69.2</span></div>
+          <div><span>소통·협업</span><span class="t"><span class="f" style="--w:55.4%"></span></span><span class="v">55.4</span></div>
+          <div><span>직무 전문성</span><span class="t"><span class="f" style="--w:54.9%"></span></span><span class="v">54.9</span></div>
+          <div><span>공식 제도화</span><span class="t"><span class="f" style="--w:21.7%"></span></span><span class="v">21.7</span></div>
+        </div>
+        <span class="src">대한상공회의소 2025 하반기 인사담당자 조사 · 제도화 비율은 고용노동부 「2025 기업 채용동향조사」</span>
+      </article>
+      <article class="card stat reveal">
+        <div class="num">66<small>%</small></div>
+        <h3>AI 역량이 없으면 채용하지 않겠다는 리더</h3>
+        <p>스펙 한 줄보다 ‘무엇을 할 수 있는가’를 보는 쪽으로 채용 기준이 이동하고 있습니다.</p>
+        <span class="src">Microsoft · LinkedIn 2024 Work Trend Index</span>
+      </article>
+      <article class="card stat reveal">
+        <div class="num">71<small>%</small></div>
+        <h3>경력보다 AI 역량을 택하겠다는 리더</h3>
+        <p>AI 역량이 없는 경력자보다, 경험은 적어도 AI 역량이 있는 지원자를 선호한다고 답했습니다.</p>
+        <span class="src">Microsoft · LinkedIn 2024 Work Trend Index</span>
+      </article>
+    </div>
+
+    <div class="posts reveal">
+      <div class="post"><span class="meta">2026 하반기 신입(인턴)</span><b>SK</b><q>AI 코딩도구 경험 우대</q><p>AI솔루션기획 공고. Codex·Claude 경험, 생성형 AI 업무 효율화 경험 명시.</p></div>
+      <div class="post"><span class="meta">2026 상반기 공채</span><b>코스맥스그룹</b><q>AI 활용 역량</q><p>R&amp;I·마케팅·해외영업·구매 등 비개발 직군 우대사항에 신설.</p></div>
+      <div class="post"><span class="meta">2026.08 수시</span><b>한국콜마</b><q>AI 활용 능력 보유자</q><p>협력처관리 신입. 컴활·SAP·데이터분석과 나란히 명시.</p></div>
+      <div class="post"><span class="meta">인사운영 신입</span><b>경동나비엔</b><q>채용·인사 업무 자동화 경험</q><p>생성형 AI 활용 우수자와 함께 우대.</p></div>
+      <div class="post"><span class="meta">하반기 (공공)</span><b>한국산업단지공단</b><q>산단 AX 신사업 기획·운영</q><p>AX 기획을 정식 직군으로 편성.</p></div>
+    </div>
+    <p class="note" style="margin-top:12px">채용 연계가 아닌 직무 수요 사례입니다. 출처: 각 사 채용공고, 헤럴드경제(2026.09.03), 데이터이코노미(2026.04.21).</p>
+
+    <div class="jobs reveal">
+      <h3>AI 역량은<br><em>개발자만의 스펙</em>이<br>아닙니다.</h3>
+      <div class="job-grid">
+        <div class="job"><b>기획 · 전략</b><p>시장·경쟁사 자료 조사, 보고서 구조화, 기획안 프로토타입</p></div>
+        <div class="job"><b>마케팅 · 영업</b><p>VOC 분류, 고객 세분화, 영업자료 자동 생성</p></div>
+        <div class="job"><b>HR · 경영지원</b><p>채용·교육 데이터 정리, 규정 검색 챗봇, 정기 보고 자동화</p></div>
+        <div class="job"><b>재무 · 구매</b><p>엑셀 데이터 요약, 이상값 확인, 협력사 관리 자동화</p></div>
+        <div class="job"><b>공공 · 행정</b><p>민원 분석, 공문서 자동 생성, 폐쇄망용 로컬 AI</p></div>
+        <div class="job"><b>연구 · 데이터</b><p>문헌·기술자료 요약, 공공데이터 분석과 예측</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 HONEST ================= -->
+<section id="honest" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">02</span>솔직한 이야기</p>
+      <h2 class="h2">‘ChatGPT 활용법’ 강의로는<br><em>차별화되지 않습니다.</em></h2>
+      <p class="lead">누구나 듣는 강의는 누구나 씁니다. 모두가 아는 것은 역량이 아닙니다. 이 과정은 그다음, <b>AI에게 일을 맡기고 결과물을 받아내는 법</b>을 12주 동안 몸에 붙입니다.</p>
+    </div>
+
+    <div class="honest reveal">
+      <div class="cheap">
+        <span>ChatGPT 활용법</span>
+        <span>프롬프트 꿀팁 모음</span>
+        <span>AI 툴 30선</span>
+        <span>유튜브 하루 특강</span>
+        <small>들으면 끝. 보여줄 결과물이 남지 않습니다.</small>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="bento">
+        <article class="card core wide">
+          <div class="big">×5</div>
+          <h3>배우면 바로 만듭니다. 12주 동안 다섯 번.</h3>
+          <p>하루 해커톤에서 5일 개인 프로젝트까지, PoC에서 MVP로 완성도를 한 계단씩 올립니다.</p>
+          <div class="pjrow"><span>P1 PoC</span><span>P2 Prototype</span><span>P3 Pilot</span><span>P4 MVP 1차</span><span>P5 MVP</span></div>
+        </article>
+        <article class="card core"><div class="big">44H</div><h3>에이전트와 MCP를 몰아서 깊게</h3><p>개념 4H → MCP 연결 16H → 에이전트 구현 24H를 연속 배치했습니다.</p></article>
+        <article class="card core"><div class="big">0줄</div><h3>코드 대신 말로 만듭니다</h3><p>바이브코딩과 스펙 기반 개발(Kiro). 컴퓨팅 기초부터 시작합니다.</p></article>
+        <article class="card core"><div class="big">URL</div><h3>내 서비스 주소를 들고 수료</h3><p>Supabase·Vercel로 배포하고 운영비·ROI를 계산한 사업계획서까지 발표합니다.</p></article>
+        <article class="card core"><div class="big">PRO</div><h3>현업이 쓰는 유료 AI 그대로</h3><p>ChatGPT Plus·Claude Pro 계정, iMac 또는 고사양 노트북 1인 1대.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 INTERVIEW ================= -->
+<section id="interview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">03</span>12주 뒤의 면접</p>
+      <h2 class="h2">면접관이 AI를 물을 때,<br><em>툴 이름</em>으로는 부족합니다.</h2>
+      <p class="lead">필요한 건 AI 지식이 아니라 <b>AI로 일해 본 경험</b>입니다. 실제로 나올 법한 질문 네 개에, 지금의 답과 12주 뒤의 답을 나란히 놓았습니다.</p>
+    </div>
+
+    <div class="iv-wrap reveal">
+      <div class="iv-list" role="tablist" aria-label="면접 질문" id="ivList"></div>
+      <div class="iv-card" id="ivCard" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <p class="note" style="margin-top:12px">답변은 과정 산출물을 바탕으로 한 예시입니다. 실제 사례와 수치는 각자의 프로젝트에서 나옵니다.</p>
+
+    <h3 class="sub-h reveal">자소서 한 줄도 <em>이렇게</em> 바뀝니다.</h3>
+    <div class="resume reveal">
+      <div class="rrow"><s>ChatGPT 등 생성형 AI 활용 가능</s><span class="ar">→</span><b>반복 보고업무를 자동화해 주 3시간을 15분으로 줄인 경험<small>P1</small></b></div>
+      <div class="rrow"><s>Python, SQL 기초 수강</s><span class="ar">→</span><b>공공데이터로 지역 문제를 진단하고 대시보드로 개선안 제시<small>P2</small></b></div>
+      <div class="rrow"><s>팀 프로젝트 경험 있음</s><span class="ar">→</span><b>현장 문제를 팀으로 풀며 LLM 결과물 검수 체계를 운영<small>P3</small></b></div>
+      <div class="rrow last"><s>서비스 기획에 관심 많음</s><span class="ar">→</span><b>직접 기획·개발·배포한 에이전트 서비스 주소와 운영비가 담긴 사업계획서<small>P4, P5</small></b></div>
+    </div>
+    <div class="keep reveal">
+      <div><b>5</b><span>직접 만든 프로젝트</span></div>
+      <div><b>1</b><span>배포된 내 서비스 주소</span></div>
+      <div><b>2</b><span>서비스 기획서 · 사업계획서</span></div>
+      <div><b>1</b><span>직무별 포트폴리오</span></div>
+      <div><b>1</b><span>개인 출간(전자책)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 PROJECTS ================= -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">04</span>프로젝트</p>
+      <h2 class="h2">하루 해커톤에서 시작해<br><em>배포된 내 서비스</em>로 끝납니다.</h2>
+      <p class="lead">프로젝트마다 그 전까지 배운 것만으로 풀 수 있게 배치했습니다. <b>개인 → 개인 → 팀 → 개인 → 개인</b>. 최종 결과물은 내 이름으로 남습니다.</p>
+    </div>
+    <div class="ladder reveal">
+      <article class="card pj s1"><div class="top"><span class="code">P1</span><span class="lvl">PoC</span></div><div class="meter"><i class="on"></i><i></i><i></i><i></i><i></i></div><h3>개인업무 AX 해커톤</h3><p>내 반복업무 1건을 생성형 AI로 하루 안에 자동화하고 발표합니다.</p><div class="ft"><span>개인</span><b>8H</b><span>1/6</span></div></article>
+      <article class="card pj s2"><div class="top"><span class="code">P2</span><span class="lvl">Prototype</span></div><div class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><h3>문제해결 AX 해커톤</h3><p>기업·공공 문제를 데이터로 분석해 해결 도구 시제품을 만듭니다.</p><div class="ft"><span>개인</span><b>16H</b><span>1/19~20</span></div></article>
+      <article class="card pj s3"><div class="top"><span class="code">P3</span><span class="lvl">Pilot</span></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3>협업 AX: 현장 데이터 × LLM 자동화</h3><p>첫 팀 프로젝트. 현장 문제를 정의하고 데이터와 LLM을 연동한 도구를 시범 적용합니다.</p><div class="ft"><span>팀</span><b>40H</b><span>2/1~2/9</span></div></article>
+      <article class="card pj s4"><div class="top"><span class="code">P4</span><span class="lvl">MVP 1차</span></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h3>AI Agent 업무자동화 1차</h3><p>‘나만의 과제’를 에이전트로 설계하고 핵심 기능 구현, 사용자 테스트까지.</p><div class="ft"><span>개인</span><b>40H</b><span>3/2~3/8</span></div></article>
+      <article class="card pj s5"><div class="top"><span class="code">P5</span><span class="lvl">MVP</span></div><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h3>AI Agent 업무자동화 2차</h3><p>1차 결과를 고도화해 배포하고, 운영비와 사업계획까지 발표합니다.</p><div class="ft"><span>개인</span><b>40H</b><span>3/15~3/19</span></div></article>
+    </div>
+    <div class="bridge reveal"><b>P3 → P4 사이</b><span>AI 에이전트 집중 학습 44시간과 선택 기술(비정형 분석, 예측, SLM, RAG, UX/UI)을 익힌 뒤 최종 프로젝트에 들어갑니다.</span></div>
+
+    <h3 class="sub-h reveal">모든 프로젝트는 같은 <em>6단계</em>를 처음부터 끝까지 돕니다.</h3>
+    <div class="cycle reveal">
+      <div class="cy"><span class="v"><i>01</i>찾고</span><b>문제 발견</b><p>내 직무 이슈 발굴, 인터뷰, PRD</p></div>
+      <div class="cy"><span class="v"><i>02</i>모으고</span><b>데이터 확보</b><p>수집 설계, DB, 전처리, 비정형 데이터</p></div>
+      <div class="cy"><span class="v"><i>03</i>고르고</span><b>해결 방법 선택</b><p>에이전트 범위, 분석·예측, SLM, RAG</p></div>
+      <div class="cy"><span class="v"><i>04</i>만들고</span><b>AI로 구현</b><p>프롬프트, 바이브코딩, LLM 연동, 에이전트</p></div>
+      <div class="cy"><span class="v"><i>05</i>잇고</span><b>업무에 연결</b><p>문서 자동 생성, MCP 연결, UX/UI, 배포</p></div>
+      <div class="cy"><span class="v"><i>06</i>잰다</span><b>효과 측정</b><p>지표·대시보드, 결과 검증, 운영비와 ROI</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 CURRICULUM ================= -->
+<section id="curriculum">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">05</span>커리큘럼</p>
+      <h2 class="h2">도구는 계속 바뀝니다.<br>그래서 <em>원리부터</em> 배웁니다.</h2>
+      <p class="lead">도구 사용법만 배우면 도구가 바뀌는 순간 처음부터 다시 시작해야 합니다. AI·데이터·자동화·기획의 원리를 함께 익혀, <b>새 도구가 나와도 스스로 적용</b>합니다.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="split" role="img" aria-label="이론과 실습 336시간 70퍼센트, 프로젝트 144시간 30퍼센트">
+        <div class="a">이론 · 실습 336H <span class="mono" style="margin-left:8px;font-weight:500">70%</span></div>
+        <div class="b">프로젝트 144H <span class="mono" style="margin-left:8px;font-weight:500">30%</span></div>
+      </div>
+      <div class="split-cap note"><span>480시간 중 144시간은 강의 없이 직접 만듭니다.</span><span>336H + 144H = 480H</span></div>
+    </div>
+
+    <div class="strip-box reveal">
+      <div class="strip-head">
+        <h3>60일, 한 칸이 하루(8시간)입니다</h3>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="strip" id="strip" role="list" aria-label="60일 수업 일정"></div>
+      <div class="strip-info" id="stripInfo" aria-live="polite"></div>
+    </div>
+
+    <div class="tabs reveal" role="tablist" id="tabs" aria-label="과목 영역"></div>
+    <div class="subjects" id="subjects" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ================= 06 TARGET ================= -->
+<section id="target" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">06</span>교육 대상</p>
+      <h2 class="h2">코딩을 몰라도 됩니다.<br><em>풀고 싶은 문제</em>만 있으면 됩니다.</h2>
+      <p class="lead">비전공자를 기준으로 설계했습니다. <b>어떤 업무가 왜 비효율적인지 아는 사람</b>이 자동화를 가장 잘 기획합니다. 전공자는 기획·배포·사업화까지 경험하는 것으로 차별화합니다.</p>
+    </div>
+    <div class="targets">
+      <article class="card target key reveal"><span class="badge">핵심 대상</span><h3>비전공 취업준비생</h3><p>인문·사회·경영 전공이 <em>도메인 지식</em>으로 강점이 됩니다.</p>
+        <dl class="mini"><div><dt>집중 커리큘럼</dt><dd>생성형 AI와 프롬프트, 바이브코딩, 업무자동화, 서비스 기획</dd></div><div><dt>필요한 기초</dt><dd>PC와 웹 기본 사용. 컴퓨팅 기초는 과정 안에서 다룹니다.</dd></div></dl></article>
+      <article class="card target reveal"><span class="badge">함께 지원 가능</span><h3>재직자 · 6학기 이상 재학생</h3><p>지금 하는 일, 곧 할 일을 ‘나만의 과제’로 삼아 실제 업무를 자동화합니다.</p>
+        <dl class="mini"><div><dt>집중 커리큘럼</dt><dd>MCP 연결, AI 에이전트 구현, 운영비와 ROI</dd></div></dl></article>
+      <article class="card target reveal"><span class="badge">함께 지원 가능</span><h3>공공기관 · 전산직 준비생</h3><p>공공부문 AI 가이드라인과 폐쇄망 환경까지 고려한 AI 설계를 배웁니다.</p>
+        <dl class="mini"><div><dt>집중 커리큘럼</dt><dd>AI 윤리와 보안, 폐쇄망용 SLM, 공문서 자동 생성</dd></div></dl></article>
+    </div>
+
+    <h3 class="sub-h reveal">수료 후 <em>어디에, 무엇을 들고</em> 가는지 분명합니다.</h3>
+    <p class="lead reveal" style="margin-top:12px">취업을 약속하지 않습니다. 대신 지원할 직무와 그 직무에 필요한 결과물을 분명히 합니다.</p>
+    <div class="roles">
+      <article class="card role key reveal"><span class="badge">핵심</span><h3>AI 서비스 기획자</h3><p>현장의 문제를 정의하고, AI 서비스로 기획해 직접 만들어 본 기획자.</p>
+        <dl class="mini"><div><dt>들고 가는 것</dt><dd>서비스 기획서(PRD), 대화형 화면 설계, 배포된 MVP, 사업계획서</dd></div><div><dt>지원처 유형</dt><dd>AI 서비스 기업의 기획·PM 조직, 스타트업</dd></div></dl></article>
+      <article class="card role key reveal"><span class="badge">핵심</span><h3>AX 문제해결 실무자</h3><p>부서의 반복 업무를 데이터와 에이전트로 자동화하고, 효과를 숫자로 보고합니다.</p>
+        <dl class="mini"><div><dt>들고 가는 것</dt><dd>업무자동화 도구, 업무 대시보드, MCP 연결 에이전트, 문제해결 사례카드</dd></div><div><dt>지원처 유형</dt><dd>기업·공공기관의 업무혁신, AX, DX 부서</dd></div></dl></article>
+      <article class="card role reveal"><span class="badge">확장</span><h3>데이터 분석 · 경영지원 · 전산직</h3><p>원래 가려던 직무에 AI 실무 경험을 더해 경쟁력을 만듭니다.</p>
+        <dl class="mini"><div><dt>들고 가는 것</dt><dd>공공데이터 분석과 예측, 사내 문서 RAG 챗봇, 폐쇄망 로컬 AI 설계</dd></div><div><dt>지원처 유형</dt><dd>마케팅·경영지원 부서, 공공기관 전산직(9급·8급)</dd></div></dl></article>
+    </div>
+
+    <div class="selfcheck reveal">
+      <div>
+        <h3>30초 자가진단</h3>
+        <p class="note" style="margin:0">해당하는 항목을 체크해 보세요. 최종 선발 절차는 모집 공고로 안내합니다.</p>
+        <ul class="checks" id="checks">
+          <li><label for="c1"><input type="checkbox" id="c1">PC로 파일을 정리하고 웹 서비스를 가입·사용할 수 있습니다</label></li>
+          <li><label for="c2"><input type="checkbox" id="c2">줄이고 싶은 반복 업무나 가고 싶은 직무가 있습니다</label></li>
+          <li><label for="c3"><input type="checkbox" id="c3">코딩 경험이 없어도 AI에게 설명하며 만들어 볼 의지가 있습니다</label></li>
+          <li><label for="c4"><input type="checkbox" id="c4">만든 결과물을 발표하고 피드백 받는 것이 괜찮습니다</label></li>
+          <li><label for="c5"><input type="checkbox" id="c5">AI 답을 그대로 믿지 않고 근거를 확인하는 습관을 기르고 싶습니다</label></li>
+          <li><label for="c6"><input type="checkbox" id="c6">평일 전일제(하루 8시간) 대면 교육에 12주 동안 참여할 수 있습니다</label></li>
+        </ul>
+      </div>
+      <div class="gauge">
+        <div class="ring" id="ring"><div><span id="ringN">0</span><small>/6</small></div></div>
+        <p class="result" id="checkResult" aria-live="polite">해당하는 항목을 체크해 보세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 BENEFITS ================= -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">07</span>지원 혜택</p>
+      <h2 class="h2">무료 버전에서 막힐 일,<br><em>없습니다.</em></h2>
+      <p class="lead">실제 회사에서 쓰는 유료 AI와 배포 환경 그대로 실습합니다. <b>AI 구독료를 따로 내지 않습니다.</b></p>
+    </div>
+    <div class="benefits">
+      <article class="card benefit reveal"><span class="no">01</span><h3>1인 1대 실습 장비</h3><p>Apple iMac(M4) 또는 고사양 노트북과 24인치 모니터를 교육 내내 배정합니다.</p></article>
+      <article class="card benefit reveal"><span class="no">02</span><h3>유료 AI 계정 제공</h3><p>ChatGPT Plus, Claude Pro 계정을 제공하고 Gemini, NotebookLM, Google AI Studio를 함께 씁니다.</p></article>
+      <article class="card benefit reveal"><span class="no">03</span><h3>자체 개발 교재와 워크북</h3><p>AX 문제해결 실무 교재, 프로젝트 워크북, AI 협업 로그, 문제해결 사례카드 양식을 제공합니다.</p></article>
+    </div>
+    <div class="stack reveal" aria-label="실습 도구">
+      <span>Kiro</span><span>VS Code</span><span>Python</span><span>Git · GitHub</span><span>SQLite · PostgreSQL</span><span>Supabase</span><span>Vercel · Netlify · Cloudflare</span><span>Ollama</span><span>MCP</span><span>PowerShell</span>
+    </div>
+
+    <h3 class="sub-h reveal">수료로 끝나지 않고 <em>면접장까지</em> 이어집니다.</h3>
+    <div class="benefits" style="margin-top:28px">
+      <article class="card benefit reveal"><span class="no">PORTFOLIO</span><h3>직무별 포트폴리오</h3><p>프로젝트 결과물과 문제해결 사례를 지원 직무에 맞춰 정리합니다.</p></article>
+      <article class="card benefit reveal"><span class="no">PUBLISH</span><h3>개인 출간</h3><p>12주의 문제해결 과정을 전자책으로 엮어 나만의 기록으로 남깁니다.</p></article>
+      <article class="card benefit reveal"><span class="no">INTERVIEW</span><h3>모의면접</h3><p>“AI로 어떤 문제를 해결했나요?”에 사례와 숫자로 답하는 연습을 합니다.</p></article>
+    </div>
+
+    <h3 class="sub-h reveal">가르친 강사가 <em>프로젝트까지</em> 직접 봐줍니다.</h3>
+    <div class="teachers">
+      <article class="card teacher reveal"><h3>신OO 강사</h3><p class="rl">과정 총괄 · AI 에이전트 구현</p><ul><li>AI 시대의 태도와 언어</li><li>직무 AX 이슈 발굴</li><li>에이전트 업무자동화 구현</li><li>포트폴리오 · 출간</li></ul></article>
+      <article class="card teacher reveal"><h3>현OO 강사</h3><p class="rl">생성형 AI · 바이브코딩 · 데이터</p><ul><li>생성형 AI 도구 실무</li><li>프롬프트 엔지니어링</li><li>Kiro 스펙 기반 개발</li><li>데이터 수집 · DB</li><li>AI UX/UI</li><li class="pjt">P2 · P4 지도</li></ul></article>
+      <article class="card teacher reveal"><h3>김OO 강사</h3><p class="rl">업무자동화 · MCP · 사업화</p><ul><li>웹 콘솔 자동화</li><li>PowerShell 자동화</li><li>MCP로 업무 도구 연결</li><li>운영비 · ROI · 사업화</li><li class="pjt">P1 · P5 지도</li></ul></article>
+      <article class="card teacher reveal"><h3>김OO 강사</h3><p class="rl">LLM 연동 · RAG · 배포</p><ul><li>API와 LLM 연동</li><li>폐쇄망 · SLM · 보안</li><li>RAG와 지식 자산화</li><li>서비스 구현과 배포</li><li class="pjt">P3 · P4 · P5 지도</li></ul></article>
+      <article class="card teacher reveal"><h3>이OO 강사</h3><p class="rl">데이터 분석 · 서비스 기획</p><ul><li>문서 자동 생성</li><li>업무 대시보드</li><li>문제 정의 · PRD</li><li>분석 · 예측 · 결과 검증</li><li class="pjt">P3 지도</li></ul></article>
+      <article class="card teacher reveal" style="border-style:dashed"><h3>강사 약력</h3><p class="rl" style="color:var(--muted)">추후 공지</p><p class="note" style="margin:0">강사 성명은 가려 표기하고 담당 영역 중심으로 정리했습니다. 교육 일정에 따라 강사 배정은 바뀔 수 있습니다.</p></article>
+    </div>
+
+    <div class="partners reveal">
+      <div class="partner"><div><b>한국데이터사이언티스트협회</b><small>600개 이상 기업·공공기관 AI·데이터 교육 수행</small></div><span>참여기업</span></div>
+      <div class="partner"><div><b>스퀘어네트</b><small>&nbsp;</small></div><span>참여기업</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">참여기업의 역할(멘토링, 프로젝트 평가, 채용 연계 등)은 <span class="tbd">추후 공지</span>합니다. 취업을 보장하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ================= 08 APPLY ================= -->
+<section id="apply" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker"><span class="mono">08</span>모집 일정</p>
+      <h2 class="h2">2026년 12월 22일,<br><em>개강합니다.</em></h2>
+      <p class="lead">12주 60일, 평일 하루 8시간 오프라인 전일제. 국비지원 과정입니다.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-bar" role="img" aria-label="모집, 선발, 교육 일정 막대">
+        <div class="r">모집</div>
+        <div class="s">선발</div>
+        <div class="e">교육 12/22 ~ 3/23 · 60일</div>
+      </div>
+      <p class="note" style="margin-top:10px">교육 막대 길이는 기간에 비례합니다. 모집·선발 기간은 확정 후 갱신합니다.</p>
+      <dl class="ftable">
+        <div><dt>과정명</dt><dd>AI Agent 업무자동화 &amp; AX 문제해결 기획/개발 실무자 양성과정</dd></div>
+        <div><dt>모집 기간</dt><dd><span class="tbd">추후 공지</span></dd></div>
+        <div><dt>선발 절차</dt><dd>서류 · 면접 <span class="tbd">일정 추후 공지</span></dd></div>
+        <div><dt>교육 기간</dt><dd>2026년 12월 22일(화) ~ 2027년 3월 23일(화), 12주 60일</dd></div>
+        <div><dt>교육 시간</dt><dd>총 480시간, 평일 하루 8시간 전일제, 오프라인 100%</dd></div>
+        <div><dt>교육 장소</dt><dd>성균관대학교 <span class="tbd">캠퍼스·강의장 추후 공지</span></dd></div>
+        <div><dt>교육비</dt><dd>국비지원 <span class="tbd">금액 추후 공지</span></dd></div>
+        <div><dt>훈련 장려금</dt><dd><span class="tbd">기준 추후 공지</span></dd></div>
+        <div><dt>훈련 대상</dt><dd>취업준비생, 재직자, 6학기 이상 수강한 재학생(비전공자 지원 가능), 공공기관·전산직 공무원 준비생</dd></div>
+      </dl>
+    </div>
+
+    <div class="faq reveal">
+      <details><summary>코딩을 전혀 몰라도 따라갈 수 있나요?</summary><p>네. 비전공 취업준비생을 기준으로 설계했습니다. 컴퓨팅 기초와 실습 환경 구성부터 시작하고, 개발은 AI에게 요구사항을 설명해 만드는 바이브코딩과 스펙 기반 개발(Kiro) 방식으로 진행합니다.</p></details>
+      <details><summary>AI 에이전트 개발자 과정인가요?</summary><p>에이전트를 직접 만들지만 목표는 개발자 양성이 아닙니다. 업무 문제를 찾아 AI 에이전트로 자동화하고, 효과를 숫자로 증명하는 기획과 실무 역량에 집중합니다. 에이전트와 MCP는 44시간 집중 학습한 뒤 최종 프로젝트에 적용합니다.</p></details>
+      <details><summary>재직 중에도 병행할 수 있나요?</summary><p>재직자도 지원할 수 있지만, 평일 하루 8시간 대면 수업에 60일 참여해야 하므로 근무 일정 조정이 필요합니다.</p></details>
+      <details><summary>프로젝트는 개인으로 하나요, 팀으로 하나요?</summary><p>P1·P2 해커톤은 개인, P3는 첫 팀 프로젝트, 최종 프로젝트인 P4·P5는 다시 개인으로 수행합니다. 최종 결과물은 내 이름으로 된 배포 서비스와 사업계획서입니다.</p></details>
+      <details><summary>AI 도구 구독료를 따로 내야 하나요?</summary><p>아닙니다. ChatGPT Plus, Claude Pro 계정과 실습 장비를 교육 기간 동안 제공합니다.</p></details>
+      <details><summary>어디에 취업할 수 있나요?</summary><p>AI 서비스 기획, 기업과 공공기관의 업무혁신·AX 담당, 데이터 분석, 경영지원, 공공 전산직 등에 지원할 수 있도록 준비합니다. 취업을 보장하지는 않으며, 포트폴리오와 모의면접으로 준비를 돕습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-box reveal">
+      <div class="same"><span>같은 학점.</span><span>비슷한 자격증.</span><span>비슷한 자소서.</span></div>
+      <h2>차이는 하나,<br><em>AI로 일을 해 본 경험</em>입니다.</h2>
+      <p>“AI로 무엇을 해결해 봤나요?” 12주 뒤엔 다섯 개의 사례로 답하세요.<br><span class="mono" style="font-size:14px;color:var(--dim)">2026.12.22 개강 · 480H · 국비지원</span></p>
+      <a class="btn btn-fill" href="#apply">지원하기 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>AI Agent 업무자동화 &amp; AX 문제해결 기획/개발 실무자 양성과정 (480시간)</span>
+    <span>NCS 세분류 AI 서비스기획구현(20010702) 80%, 빅데이터분석 20%</span>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><span><b>12.22 개강</b> · 국비지원 480H</span><a class="btn btn-fill" href="#apply">지원하기</a></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var html=document.documentElement;
+
+  /* ---------- scroll progress ---------- */
+  var pg=document.getElementById('progress');
+  function onScroll(){var h=html.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')';}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* ---------- reveal ---------- */
+  var rv=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    rv.forEach(function(el){io.observe(el);});
+  }else{rv.forEach(function(el){el.classList.add('in');});}
+  document.querySelectorAll('.stat').forEach(function(el){if(!el.classList.contains('reveal'))el.classList.add('in');});
+
+  /* ---------- nav active + mobile CTA ---------- */
+  var links=document.querySelectorAll('.nav ul a');
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var mcta=document.getElementById('mcta'),heroVis=true,applyVis=false;
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      var a=map[e.target.id];
+      if(e.isIntersecting&&a){links.forEach(function(l){l.removeAttribute('aria-current');});a.setAttribute('aria-current','true');}
+    });},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.target.id==='top')heroVis=e.isIntersecting;else applyVis=e.isIntersecting;
+    });mcta.classList.toggle('show',!heroVis&&!applyVis);});
+    co.observe(document.getElementById('top'));co.observe(document.getElementById('apply'));
+  }
+
+  /* ================= MOTION REEL ================= */
+  var BPM=132,BEAT=60000/BPM;
+  var reel=document.getElementById('reel'),stage=document.getElementById('stage'),segs=document.getElementById('segs');
+  var beatsEl=document.getElementById('beats').children,bgrid=document.getElementById('bgrid');
+  var bPlay=document.getElementById('rPlay'),bSound=document.getElementById('rSound'),tc=document.getElementById('rTc');
+  function L(cls,txt,i,fx){return '<span class="ln '+cls+'" style="--i:'+(i||0)+(fx?';--fx:'+fx:'')+'">'+txt+'</span>';}
+  var SC=[
+    {b:2,fx:'slam',h:L('s-xs','INTERVIEW · Q1',0)+L('s-lg','면접장.',1,'slam')},
+    {b:3,h:L('s-sm','면접관이 묻습니다',0)+L('s-md','“AI로 뭘<br><em>해결해</em> 봤어요?”',1,'slam')},
+    {b:3,alarm:1,h:L('s-sm','지원자 A',0)+L('s-md','<span class="strike">“ChatGPT…<br>써 봤습니다.”</span>',1)+L('','<span class="stamp">모두가 하는 답</span>',2,'pop')},
+    {b:2,h:L('s-xs','JOB POSTINGS',0)+L('s-xl','<span data-c="80" data-p="+">+0</span><small>%</small>',1,'slam')+L('s-sm','‘AI’ 붙은 신입 채용공고',2)+L('s-src','잡코리아 2026.1~5 YoY',3)},
+    {b:2,h:L('s-xs','HR SURVEY',0)+L('s-xl','<span data-c="69.2">0</span><small>%</small>',1,'slam')+L('s-sm','채용 때 AI 역량을 보는 기업',2)+L('s-src','대한상공회의소 2025 하반기',3)},
+    {b:2,h:L('s-xs','LEADERS',0)+L('s-xl','<span data-c="66">0</span><small>%</small>',1,'slam')+L('s-sm','AI 역량 없으면 안 뽑겠다',2)+L('s-src','Microsoft · LinkedIn 2024',3)},
+    {b:3,h:L('s-md dimx','질문이 바뀌었습니다.',0,'left')+L('s-md','‘써 봤나’가 아니라',1,'left')+L('s-lg','<em>‘해결했나’</em>',2,'glitch')},
+    {b:3,h:L('s-sm','매주 반복되는 보고 업무',0)+L('s-xl','<span data-c="15" data-from="180">180</span><small>분</small>',1,'slam')+L('s-md','AI 에이전트로 <em>자동화</em>',2)},
+    {b:4,st:BEAT*.5,h:L('s-xs','12 WEEKS · 5 PROJECTS',0)+'<span class="pills">'+L('','P1',1,'pop')+L('','P2',2,'pop')+L('','P3',3,'pop')+L('','P4',4,'pop')+L('','P5',5,'pop')+'</span>'+L('s-md','배우면 바로 <em>만든다</em>',6)},
+    {b:3,h:L('s-xs','DEPLOY',0)+L('','<span class="url"><i></i><span data-type="my-agent.vercel.app"></span><span class="caret"></span></span>',1)+L('s-md','내 서비스 주소를 들고<br><em>수료</em>합니다',2)},
+    {b:3,st:BEAT*.5,h:L('s-md','480시간 동안',0)+'<span class="trio">'+L('','<b>1:1</b><span>iMac</span>',1,'pop')+L('','<b>PRO</b><span>유료 AI 계정</span>',2,'pop')+L('','<b>44H</b><span>에이전트·MCP</span>',3,'pop')+'</span>'},
+    {b:4,end:1,h:L('s-xs','AI AGENT 업무자동화 · 12주',0)+L('s-lg','12주 뒤,<br><em>숫자로</em> 답하세요.',1,'slam')+L('','<span class="end-cta">2026.12.22 개강</span>',2,'pop')}
+  ];
+  var total=SC.reduce(function(a,s){return a+s.b;},0);
+  var start=0;SC.forEach(function(s){s.at=start;start+=s.b;});
+  SC.forEach(function(s,i){
+    var d=document.createElement('div');d.className='scene';d.innerHTML=s.h;
+    if(s.st)d.style.setProperty('--st',s.st+'ms');
+    stage.appendChild(d);s.el=d;
+    var g=document.createElement('span');g.innerHTML='<i></i>';segs.appendChild(g);s.seg=g;
+  });
+
+  var beat=-1,cur=-1,timer=null,playing=false,timers=[];
+  function clearT(){timers.forEach(clearTimeout);timers=[];}
+  function enter(i){
+    clearT();
+    SC.forEach(function(s,j){s.el.classList.toggle('on',j===i);s.seg.classList.toggle('done',j<i);s.seg.firstChild.style.transition='none';s.seg.firstChild.style.transform=j<i?'scaleX(1)':'scaleX(0)';});
+    var s=SC[i];
+    void s.el.offsetWidth;
+    s.el.querySelectorAll('.ln').forEach(function(n){n.style.animation='none';void n.offsetWidth;n.style.animation='';});
+    reel.classList.toggle('alarm',!!s.alarm);
+    var f=s.seg.firstChild;requestAnimationFrame(function(){f.style.transition='transform '+(s.b*BEAT)+'ms linear';f.style.transform='scaleX(1)';});
+    s.el.querySelectorAll('[data-c]').forEach(function(n){
+      var to=parseFloat(n.dataset.c),from=parseFloat(n.dataset.from||0),dec=(n.dataset.c.split('.')[1]||'').length,pre=n.dataset.p||'',t0=performance.now(),dur=BEAT*1.6;
+      (function tick(now){var k=Math.min(1,(now-t0)/dur);k=1-Math.pow(1-k,3);n.textContent=pre+(from+(to-from)*k).toFixed(dec);if(k<1&&playing)requestAnimationFrame(tick);else n.textContent=pre+to.toFixed(dec);})(t0);
+    });
+    s.el.querySelectorAll('[data-type]').forEach(function(n){
+      var t=n.dataset.type;n.textContent='';
+      for(var k=1;k<=t.length;k++)(function(k){timers.push(setTimeout(function(){n.textContent=t.slice(0,k);},BEAT*.4+k*38));})(k);
+    });
+  }
+  function tick(){
+    beat=(beat+1)%total;
+    var i=0;for(var k=0;k<SC.length;k++){if(beat>=SC[k].at)i=k;}
+    if(i!==cur){cur=i;enter(i);}
+    var b4=beat%4;
+    for(var k=0;k<4;k++)beatsEl[k].classList.toggle('on',k===b4);
+    reel.classList.add('kick');setTimeout(function(){reel.classList.remove('kick');},70);
+    bgrid.style.transform='translate('+(-(beat%8)*5)+'px,'+(-(beat%8)*5)+'px)';
+    var sec=Math.floor(beat*BEAT/1000);tc.textContent='00:'+(sec<10?'0':'')+sec;
+    if(sound)drum(b4);
+  }
+  function play(){if(playing)return;playing=true;tick();timer=setInterval(tick,BEAT);bPlay.textContent='❚❚ PAUSE';bPlay.setAttribute('aria-label','모션 릴 일시정지');}
+  function pause(){playing=false;clearInterval(timer);clearT();bPlay.textContent='▶ PLAY';bPlay.setAttribute('aria-label','모션 릴 재생');}
+  var userPaused=false;
+  bPlay.addEventListener('click',function(){if(playing){userPaused=true;pause();}else{userPaused=false;play();}});
+
+  /* WebAudio beat (off by default) */
+  var sound=false,ac=null,noise=null;
+  function initAudio(){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    noise=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);var d=noise.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  function env(g,t,peak,dur){g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);}
+  function kick(t){var o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);env(g,t,.9,.32);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.35);}
+  function nz(t,type,freq,peak,dur){var s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;f.type=type;f.frequency.value=freq;env(g,t,peak,dur);s.connect(f).connect(g).connect(ac.destination);s.start(t);s.stop(t+dur+.02);}
+  function drum(b4){
+    if(!ac)return;var t=ac.currentTime+.01,h=BEAT/2000;
+    kick(t);
+    if(b4===1||b4===3)nz(t,'bandpass',1800,.45,.16);
+    nz(t+h,'highpass',7000,.22,.05);
+    if(cur===SC.length-1&&b4===3){kick(t+h);}
+  }
+  bSound.addEventListener('click',function(){
+    sound=!sound;
+    if(sound){if(!ac)initAudio();if(ac.state==='suspended')ac.resume();if(!playing){userPaused=false;play();}}
+    bSound.setAttribute('aria-pressed',sound?'true':'false');bSound.textContent=sound?'♪ BEAT ON':'♪ BEAT OFF';
+  });
+
+  if(reduce){
+    cur=SC.length-1;enter(cur);bPlay.textContent='▶ PLAY';
+  }else if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!userPaused)play();}else pause();});},{threshold:.35}).observe(reel);
+  }else play();
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pause();});
+
+  /* ================= INTERVIEW ================= */
+  var IV=[
+    {q:'AI로 어떤 문제를 해결해 보셨나요?',w:'ChatGPT로 자료 조사나 문서 요약을 자주 합니다.',s:'매주 <b>3시간</b> 걸리던 보고 취합을 AI 에이전트로 자동화해 <b>15분</b>으로 줄였습니다. 직접 배포한 서비스 주소로 바로 보여드릴 수 있습니다.',t:['P1 해커톤','P5 배포','효과 측정']},
+    {q:'우리 팀 반복 업무, AI로 어떻게 줄이겠어요?',w:'프롬프트를 잘 작성해서 효율화하겠습니다.',s:'업무를 단계로 쪼개 <b>반복되는 부분만</b> 에이전트에 맡기고, 메일·파일·DB는 MCP로 연결해 <b>사람은 승인만</b> 하도록 설계하겠습니다. 과정에서 같은 구조를 직접 구현했습니다.',t:['MCP 연결 16H','에이전트 구현 24H','P4']},
+    {q:'AI가 틀린 답을 내면 어떻게 하나요?',w:'다시 물어보면 대부분 고쳐집니다.',s:'사내 문서를 근거로 답하게 하는 <b>RAG 구조</b>로 바꾸고, 결과 검증 기준과 <b>사람 검수 단계</b>를 둡니다. 팀 프로젝트에서 LLM 결과물 검수 체계를 운영해 봤습니다.',t:['RAG','AI 결과 검증','P3 팀']},
+    {q:'도입하면 비용 대비 효과가 있나요?',w:'시간이 절약되니 효과가 클 것 같습니다.',s:'API 사용료와 운영비를 먼저 계산하고, 절감 시간을 인건비로 환산해 <b>ROI</b>를 냈습니다. 최종 발표에서 운영비가 담긴 <b>사업계획서</b>로 검증받았습니다.',t:['운영비·ROI 16H','P5 사업계획']}
+  ];
+  var ivList=document.getElementById('ivList'),ivCard=document.getElementById('ivCard');
+  function ivShow(i){
+    ivList.querySelectorAll('.iv-q').forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;});
+    var d=IV[i];
+    ivCard.innerHTML='<span class="iv-who">면접관 · Q'+(i+1)+'</span><p class="iv-ask">“'+d.q+'”</p>'+
+      '<div class="ans weak iv-fade"><div class="lab">✕ 지금의 답</div><p>“'+d.w+'”</p></div>'+
+      '<div class="ans strong iv-fade" style="animation-delay:.12s;animation-fill-mode:both"><div class="lab">✓ 12주 뒤의 답</div><p>“'+d.s+'”</p><div class="tags">'+d.t.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div></div>';
+  }
+  IV.forEach(function(d,i){
+    var b=document.createElement('button');b.type='button';b.className='iv-q';b.setAttribute('role','tab');
+    b.innerHTML='<span class="mono">Q'+(i+1)+'</span><span>'+d.q+'</span>';
+    b.addEventListener('click',function(){ivShow(i);});
+    b.addEventListener('keydown',function(e){var k=e.key,n=IV.length;if(k==='ArrowDown'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();var j=(i+((k==='ArrowDown'||k==='ArrowRight')?1:-1)+n)%n;ivShow(j);ivList.children[j].focus();}});
+    ivList.appendChild(b);
+  });
+  ivShow(0);
+
+  /* ================= CURRICULUM DATA ================= */
+  var CAT={
+    ov:{n:'개요',c:'var(--c-ov)'},ai:{n:'AI 리터러시',c:'var(--c-ai)'},data:{n:'데이터 리터러시',c:'var(--c-data)'},
+    auto:{n:'업무자동화',c:'var(--c-auto)'},plan:{n:'AI 서비스 기획',c:'var(--c-plan)'},pj:{n:'프로젝트',c:'var(--c-proj)'},
+    mix:{n:'AI 서비스 기획 + 업무자동화',c:'linear-gradient(135deg,var(--c-plan) 50%,var(--c-auto) 50%)'}
+  };
+  var D=[
+    ['12/22','개강 행사','ov'],['12/23','AI 시대의 태도와 언어','ov'],['12/24','내 직무 AX, DX 이슈 발굴','ov'],
+    ['12/28','생성형 AI 도구 실무','ai'],['12/29','프롬프트 엔지니어링','ai'],['12/30','문제 발굴과 AI 윤리','plan'],
+    ['1/4','웹 콘솔 업무 자동화','auto'],['1/5','PowerShell 업무 자동화','auto'],['1/6','P1 개인업무 AX 해커톤','pj','P1'],
+    ['1/7','Kiro 스펙 기반 개발','ai'],['1/8','Kiro 스펙 기반 개발','ai'],['1/11','Kiro 스펙 기반 개발','ai'],
+    ['1/12','데이터 수집 설계','data'],['1/13','데이터 수집 설계','data'],['1/14','데이터 구조와 DB 활용','data'],['1/15','데이터 구조와 DB 활용','data'],
+    ['1/18','전처리와 지표 해석','data'],['1/19','P2 문제해결 AX 해커톤','pj','P2'],['1/20','P2 문제해결 AX 해커톤','pj','P2'],
+    ['1/21','API와 LLM 연동','ai'],['1/22','API와 LLM 연동','ai'],['1/25','문서 표준화, 자동 생성','auto'],
+    ['1/26','데이터 시각화와 업무 대시보드','data'],['1/27','데이터 시각화와 업무 대시보드','data'],
+    ['1/28','문제 정의와 대화의 기술','plan'],['1/29','PRD 작성 실무','plan'],
+    ['2/1','P3 협업 AX','pj','P3'],['2/2','P3 협업 AX','pj','P3'],['2/3','P3 협업 AX','pj','P3'],['2/4','P3 협업 AX','pj','P3'],['2/9','P3 협업 AX','pj','P3'],
+    ['2/10','성숙도 단계(4H) + 에이전트, MCP 개념(4H)','mix'],['2/11','MCP로 업무 도구 연결','auto'],['2/12','MCP로 업무 도구 연결','auto'],
+    ['2/15','AI 에이전트 업무자동화 설계 및 구현','auto'],['2/16','AI 에이전트 업무자동화 설계 및 구현','auto'],['2/17','AI 에이전트 업무자동화 설계 및 구현','auto'],
+    ['2/18','비정형, 멀티모달 분석','data'],['2/19','데이터 분석과 예측','data'],['2/22','데이터 분석과 예측','data'],['2/23','AI 결과 검증과 기술 선택','data'],
+    ['2/24','폐쇄망, SLM, 보안 설계','ai'],['2/25','RAG와 지식 자산화','ai'],['2/26','AI 특화 UX/UI 기획','plan'],
+    ['3/2','P4 AI Agent 업무자동화 1차','pj','P4'],['3/3','P4 AI Agent 업무자동화 1차','pj','P4'],['3/4','P4 AI Agent 업무자동화 1차','pj','P4'],['3/5','P4 AI Agent 업무자동화 1차','pj','P4'],['3/8','P4 AI Agent 업무자동화 1차','pj','P4'],
+    ['3/9','서비스 구현과 배포','ai'],['3/10','서비스 구현과 배포','ai'],['3/11','운영비, ROI와 사업화 전략','plan'],['3/12','운영비, ROI와 사업화 전략','plan'],
+    ['3/15','P5 AI Agent 업무자동화 2차','pj','P5'],['3/16','P5 AI Agent 업무자동화 2차','pj','P5'],['3/17','P5 AI Agent 업무자동화 2차','pj','P5'],['3/18','P5 AI Agent 업무자동화 2차','pj','P5'],['3/19','P5 AI Agent 업무자동화 2차','pj','P5'],
+    ['3/22','포트폴리오와 개인 출간','ov'],['3/23','수료 행사','ov']
+  ];
+  var S={
+    ov:[['개강 행사',8,'과정 오리엔테이션, 입과 역량 진단, AX 문제해결 6단계와 프로젝트 로드맵 소개'],['AI 시대의 태도와 언어',8,'AI가 업무에 쓰이는 방식과 AI 시대에 필요한 일하는 태도'],['내 직무 AX, DX 이슈 발굴',8,'희망 직무의 업무 흐름을 분석해 과정 내내 다룰 ‘나만의 과제’ 선정'],['포트폴리오와 개인 출간',8,'문제해결 사례를 담은 직무별 포트폴리오 완성, 개인 출간과 모의면접'],['수료 행사',8,'최종 프로젝트 발표와 평가, 시상, 수료와 네트워킹']],
+    ai:[['생성형 AI 도구 실무',8,'주요 생성형 AI 도구의 특징과 활용 기준, 비전공자를 위한 컴퓨팅 기초와 실습 환경'],['프롬프트 엔지니어링',8,'원하는 결과를 얻는 프롬프트 원리, 구조화된 결과 받기, 프롬프트 재사용'],['Kiro 스펙 기반 개발',24,'바이브코딩과 스펙 기반 개발로 요구사항에서 결과물까지, 버전 관리 기초'],['API와 LLM 연동',16,'LLM API로 다른 프로그램에 AI 기능을 연동하는 방법과 사용 비용 관리'],['폐쇄망, SLM, 보안 설계',8,'로컬 LLM과 SLM 구축, 폐쇄망 환경 AI 설계, AI 보안 기준'],['RAG와 지식 자산화',8,'조직 문서를 근거로 답하는 RAG 구조와 사내 지식 챗봇 구성'],['서비스 구현과 배포',16,'AI 서비스 배포와 데이터 저장, 운영 기초']],
+    data:[['데이터 수집 설계',16,'공공데이터와 웹 데이터 수집 경로 설계, 수집 자동화, 수집 윤리'],['데이터 구조와 DB 활용',16,'데이터 구조 이해와 데이터베이스 기초, AI를 활용한 데이터 조회'],['전처리와 지표 해석',8,'데이터 정제와 파생변수, 지표 정의와 올바른 숫자 해석'],['데이터 시각화와 업무 대시보드',16,'의사결정에 필요한 시각화와 업무 대시보드 구성'],['비정형, 멀티모달 분석',8,'문서, 이미지, 음성에서 정보를 추출하고 정리하는 방법'],['AI 문제해결을 위한 데이터 분석, 예측',16,'분석 목적 설정과 머신러닝 기초(지도, 비지도 학습)를 활용한 예측'],['AI 결과 검증, 평가와 기술 선택',8,'AI 결과의 신뢰성 검증, 설명가능한 AI, 문제 유형별 기술 선택 기준']],
+    auto:[['웹 콘솔 업무 자동화',8,'웹 브라우저 기반 반복 업무 자동화와 화면 데이터 수집, 입력'],['PowerShell 업무 자동화',8,'파일과 데이터 처리 자동화, 예약 실행'],['문서 표준화, 자동 생성',8,'문서 양식 표준화와 보고서, 공문서 자동 생성'],['AI 에이전트, MCP 개념과 적용 범위',4,'에이전트와 MCP의 개념, 워크플로 자동화와의 차이, 적용 범위와 한계'],['MCP로 업무 도구 연결',16,'MCP로 에이전트를 파일, DB, 메일 등 업무 도구와 연결하고 접근 권한 설계'],['AI 에이전트 업무자동화 설계 및 구현',24,'업무를 에이전트 단위로 나누고 멀티에이전트와 사람 승인 단계를 포함해 구현']],
+    plan:[['문제 발굴과 AI 윤리',8,'개인정보, 저작권, 보안 기준과 공공부문 AI 가이드라인, 문제 유형 분류'],['문제 정의와 대화의 기술',8,'관계자 인터뷰와 요구사항 분석으로 진짜 문제 정의, 팀 협업 방법'],['PRD 작성 실무',8,'문제, 사용자, 범위, 성공 기준을 정의하는 서비스 기획서 작성'],['성숙도 단계와 일의 의미',4,'PoC, MVP, Production 판정 기준과 기술 변화 속 일의 의미'],['AI 특화 UX/UI 기획',8,'대화형 AI 서비스의 화면과 대화 흐름 설계'],['운영비, ROI와 사업화 전략',16,'AI 서비스 운영비와 도입 효과 산정, 수익 모델과 사업화 전략']],
+    pj:[['[P1] 개인업무 AX 해커톤',8,'개인 1일. 내 반복업무 1건을 생성형 AI로 자동화 (PoC)'],['[P2] 문제해결 AX 해커톤',16,'개인 2일. 기업, 공공 문제를 데이터로 분석한 해결 도구 시제품 (Prototype)'],['[P3] 협업 AX',40,'팀 5일. 현장 업무 문제를 데이터와 LLM 연동 자동화로 시범 적용 (Pilot)'],['[P4] AI Agent 업무자동화 1차',40,'개인 5일. 에이전트 기반 설계와 핵심 기능 구현, 사용자 테스트 (MVP 1차)'],['[P5] AI Agent 업무자동화 2차',40,'개인 5일. 고도화, 배포, 운영비와 사업계획 발표 (MVP)']]
+  };
+  function sum(k){return S[k].reduce(function(a,s){return a+s[1];},0);}
+
+  /* 60-day strip */
+  var strip=document.getElementById('strip'),info=document.getElementById('stripInfo'),legend=document.getElementById('legend');
+  ['ov','ai','data','auto','plan','pj'].forEach(function(k){
+    var s=document.createElement('span');s.innerHTML='<i style="background:'+CAT[k].c+'"></i>'+CAT[k].n+' <b class="mono" style="color:var(--fg);font-weight:500">'+sum(k)+'H</b>';legend.appendChild(s);
+  });
+  function show(i){
+    var d=D[i];
+    strip.querySelectorAll('.day').forEach(function(b,j){b.classList.toggle('sel',j===i);});
+    info.innerHTML='<span class="d">'+(i+1)+'일차 '+d[0]+'</span><span class="s">'+d[1]+'</span><span class="k">'+CAT[d[2]].n+' · 누적 '+((i+1)*8)+'H</span>';
+  }
+  D.forEach(function(d,i){
+    var b=document.createElement('button');b.type='button';b.className='day'+(d[2]==='pj'?' pj':'');b.style.background=CAT[d[2]].c;
+    b.setAttribute('role','listitem');b.setAttribute('aria-label',(i+1)+'일차 '+d[0]+' '+d[1]);
+    b.textContent=d[3]||'';
+    ['mouseenter','click','focus'].forEach(function(ev){b.addEventListener(ev,function(){show(i);});});
+    strip.appendChild(b);
+  });
+  show(8);
+
+  /* tabs */
+  var tabs=document.getElementById('tabs'),panel=document.getElementById('subjects');
+  var order=['ai','data','auto','plan','ov','pj'];
+  function render(k){
+    tabs.querySelectorAll('.tab').forEach(function(t){var on=t.dataset.k===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+    panel.innerHTML=S[k].map(function(s,i){return '<div class="subj"><span class="i">'+String(i+1).padStart(2,'0')+'</span><div><h4>'+s[0]+'</h4><p>'+s[2]+'</p></div><span class="h">'+s[1]+'H</span></div>';}).join('');
+  }
+  order.forEach(function(k,idx){
+    var t=document.createElement('button');t.type='button';t.className='tab';t.dataset.k=k;t.setAttribute('role','tab');
+    t.innerHTML='<i style="background:'+CAT[k].c+'"></i>'+CAT[k].n+' <small>'+sum(k)+'H</small>';
+    t.addEventListener('click',function(){render(k);});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var j=(idx+(e.key==='ArrowRight'?1:-1)+order.length)%order.length;render(order[j]);tabs.children[j].focus();}});
+    tabs.appendChild(t);
+  });
+  render('ai');
+
+  /* self check */
+  var boxes=document.querySelectorAll('#checks input'),res=document.getElementById('checkResult'),ring=document.getElementById('ring'),ringN=document.getElementById('ringN');
+  function chk(){
+    var n=0;boxes.forEach(function(b){if(b.checked)n++;});
+    ringN.textContent=n;ring.style.background='conic-gradient(var(--accent) '+(n/6*100)+'%,var(--surface-2) 0)';
+    var full=document.getElementById('c6').checked;
+    res.textContent=n===0?'해당하는 항목을 체크해 보세요.':
+      (!full?'전일제 참여(6번)가 가능한지 먼저 확인해 주세요. 나머지는 과정에서 채울 수 있습니다.':
+      (n>=5?'잘 맞습니다. 지금 지원해 보세요.':'전일제 참여가 가능하다면 충분히 도전할 수 있습니다.'));
+  }
+  boxes.forEach(function(b){b.addEventListener('change',chk);});
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- canvas: agent pipeline reel ---- */
+  var cv=document.getElementById('hxCanvas'),cx=cv.getContext('2d'),W,H,DPR,nodes=[],pk=[],prog=0,last=0;
+  var LAB=['01 찾고','02 모으고','03 고르고','04 만들고','05 잇고','06 잰다'];
+  function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    nodes=LAB.map(function(l,i){var mob=W<700,t=i/5;
+      return {l:l,x:mob?W*(0.10+0.78*t):W*(0.62+0.30*t),y:mob?96+Math.sin(t*Math.PI*2)*10:H*(0.20+0.60*t)+Math.sin(t*Math.PI*2)*H*0.05,p:0};});}
+  function curve(a,b,t){var mx=(a.x+b.x)/2;var x=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*b.x;var my=(a.y+b.y)/2+(b.x-a.x)*0.25;var y=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*b.y;return [x,y];}
+  function draw(ts){var dt=Math.min(50,ts-last||16);last=ts;cx.clearRect(0,0,W,H);
+    // dot grid
+    cx.fillStyle='rgba(15,23,18,.10)';var g=W<700?22:28;for(var x=g/2;x<W;x+=g)for(var y=g/2;y<H;y+=g){cx.fillRect(x,y,1.2,1.2);}
+    var a=0.35+0.65*prog;
+    // edges
+    for(var i=0;i<nodes.length-1;i++){var A=nodes[i],B=nodes[i+1];cx.beginPath();for(var k=0;k<=24;k++){var p=curve(A,B,k/24);k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);}cx.strokeStyle='rgba(10,122,74,'+(0.22*a+0.08)+')';cx.lineWidth=1.5;cx.setLineDash([4,6]);cx.lineDashOffset=-ts/60;cx.stroke();cx.setLineDash([]);}
+    // packets
+    if(!reduce){if(Math.random()<dt/420)pk.push({e:0,t:0,v:0.0009+Math.random()*0.0006});}
+    for(var j=pk.length-1;j>=0;j--){var q=pk[j];q.t+=q.v*dt*(1+prog*1.5);if(q.t>=1){nodes[q.e+1].p=1;q.e++;q.t=0;if(q.e>=nodes.length-1){pk.splice(j,1);continue;}}
+      var P=curve(nodes[q.e],nodes[q.e+1],q.t);cx.fillStyle='#0A7A4A';cx.beginPath();cx.arc(P[0],P[1],3.2,0,7);cx.fill();
+      var P2=curve(nodes[q.e],nodes[q.e+1],Math.max(0,q.t-0.06));cx.strokeStyle='rgba(10,122,74,.35)';cx.lineWidth=2;cx.beginPath();cx.moveTo(P2[0],P2[1]);cx.lineTo(P[0],P[1]);cx.stroke();}
+    // nodes
+    var mob=W<700;
+    nodes.forEach(function(n,i){n.p=Math.max(0,n.p-dt/600);var r=(mob?7:11)+n.p*6;
+      cx.fillStyle='rgba(200,241,105,'+(0.25+0.55*n.p)+')';cx.beginPath();cx.arc(n.x,n.y,r+8*n.p+4,0,7);cx.fill();
+      cx.fillStyle=i===5?'#0A7A4A':'#0B120E';cx.beginPath();cx.arc(n.x,n.y,mob?5:7,0,7);cx.fill();
+      cx.font=(mob?'600 10px ':'600 12px ')+'"JetBrains Mono",monospace';cx.fillStyle='rgba(15,23,18,'+(0.45+0.5*a)+')';
+      cx.textAlign=mob?'center':'left';cx.fillText(n.l,mob?n.x:n.x+18,mob?n.y+24:n.y+4);});
+    if(!reduce)requestAnimationFrame(draw);}
+  size();addEventListener('resize',size);
+  if(reduce){draw(0);}else{requestAnimationFrame(draw);setTimeout(function(){nodes[0].p=1},300);}
+
+  /* ---- kinetic intro + scroll scrub ---- */
+  var q=document.querySelector('.hx-q');
+  q.innerHTML=q.textContent.split('').map(function(c){return c===' '?' ':'<span class="ch">'+c+'</span>';}).join('');
+  if(reduce||!window.gsap){document.querySelector('.hx-strike').style.transform='scaleX(1)';return;}
+  gsap.registerPlugin(ScrollTrigger);
+  var tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.from('.hx-eyebrow',{y:16,opacity:0,duration:.8})
+    .from('.hx-q .ch',{yPercent:110,rotate:8,opacity:0,duration:1,stagger:.045},'-=.5')
+    .from('.hx-l2',{y:40,opacity:0,duration:1},'-=.6')
+    .to('.hx-l2 em',{'--u':1,duration:.9,ease:'power3.inOut'},'-=.4')
+    .from('.hx-sub,.hx-cta',{y:24,opacity:0,duration:.9,stagger:.12},'-=.7')
+    .from('.hx-ticker',{yPercent:100,duration:.8},'-=.8');
+  var st=gsap.timeline({scrollTrigger:{trigger:'.hx',start:'top top',end:'bottom bottom',scrub:.6,onUpdate:function(s){prog=s.progress;}}});
+  st.to('.hx-strike',{scaleX:1,ease:'none',duration:1})
+    .to('.hx-l1',{opacity:.28,scale:.9,ease:'none',duration:.8},'>-.2')
+    .to('.hx-l2',{scale:1.06,transformOrigin:'left center',ease:'none',duration:.8},'<')
+    .to('.hx-inner',{yPercent:-6,ease:'none',duration:1})
+    .to('#hxCanvas',{scale:1.08,ease:'none',duration:1.8},0);
+  /* h2 word fill scrub */
+  document.querySelectorAll('section .h2').forEach(function(h){
+    if(h.closest('.reel-sec'))return;
+    gsap.fromTo(h,{opacity:.18,y:18},{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:h,start:'top 92%',end:'top 55%',scrub:.5}});
+  });
+  /* project ladder: scrubbed stair rise */
+  gsap.utils.toArray('.ladder .pj').forEach(function(c,i){
+    gsap.fromTo(c,{y:60+i*30,opacity:.3},{y:0,opacity:1,ease:'none',scrollTrigger:{trigger:'.ladder',start:'top 95%',end:'top 35%',scrub:.6}});
+  });
+  /* curriculum split bar scrub */
+  var sp=document.querySelector('.split');
+  if(sp){gsap.fromTo(sp,{clipPath:'inset(0 100% 0 0 round 14px)'},{clipPath:'inset(0 0% 0 0 round 14px)',ease:'none',scrollTrigger:{trigger:sp,start:'top 90%',end:'top 50%',scrub:.5}});}
+  /* final CTA zoom */
+  var fin=document.querySelector('#apply');
+  addEventListener('load',function(){ScrollTrigger.refresh();});
+})();
+
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>

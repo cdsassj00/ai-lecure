@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>생성형AI 강사양성과정 이론편</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --surf:#ffffff; --tint:#e5e9ef; --tint2:#d7dde6;
+    --hair:#d7dee8; --hair2:#c3cedb;
+    --ink:#102139; --body:#3d4c60; --mut:#68758a; --faint:#93a1b3;
+    --blue:#b94a48; --cyan:#943539; --green:#2e7d5b; --amber:#c38424;
+    --coral:#b94a48; --navy:#101827;
+    --gG:#2e8a5c; --gB:#4266a3; --gK:#141b28;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#c8ccd3}
+  body{font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;
+       color:var(--ink);-webkit-font-smoothing:antialiased}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0}
+  body.shot .deck{padding:0;gap:0}
+
+  /* ---------- slide frame ---------- */
+  .slide{width:1280px;height:720px;position:relative;overflow:hidden;flex:none;
+    background:
+      radial-gradient(760px 380px at 88% -10%, rgba(185,74,72,.05), transparent 60%),
+      var(--bg);
+    display:grid;grid-template-rows:auto 1fr auto auto;row-gap:14px;
+    padding:28px 48px 0}
+  .slide::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;pointer-events:none;
+    background:linear-gradient(90deg,var(--gG) 0 33.3%,var(--gB) 33.3% 66.6%,var(--gK) 66.6% 100%)}
+
+  /* ---------- header ---------- */
+  .head{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;
+    margin:-28px -48px 0;padding:24px 48px 14px;
+    background:linear-gradient(180deg,#e5e9ef 0%,#eef1f5 100%);
+    border-bottom:2px solid #bdc7d4}
+  .slide{word-break:keep-all;overflow-wrap:break-word}
+  .kick{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .kick .no{font-weight:900;font-size:12px;letter-spacing:.1em;color:#fff;
+    background:var(--blue);padding:3px 9px;border-radius:3px}
+  .kick .lb{font-weight:800;font-size:12.5px;letter-spacing:.2em;color:var(--blue);text-transform:uppercase}
+  h1{font-size:32px;font-weight:900;letter-spacing:-1.2px;line-height:1.16;color:#102139}
+  h1 em{font-style:normal;color:var(--blue)}
+  h1 em.g{color:var(--green)} h1 em.a{color:var(--amber)} h1 em.c{color:var(--coral)} h1 em.f{color:var(--faint)}
+  .headsub{margin-top:7px;font-size:15px;color:var(--body);font-weight:500}
+  .headsub b{color:var(--ink);font-weight:800}
+  .brand{text-align:right;padding-bottom:3px}
+  .brand .t1{font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--ink)}
+  .brand .t1 span{color:var(--blue)}
+  .brand .t2{font-size:11px;color:var(--mut);margin-top:3px;letter-spacing:.04em}
+
+  /* ---------- open sections (no boxes) ---------- */
+  .main{display:grid;row-gap:14px;min-height:0}
+  .sec{display:grid;grid-template-rows:auto 1fr;min-height:0;row-gap:9px}
+  .sl{display:flex;align-items:center;gap:10px}
+  .sl .tx{flex:none;font-weight:900;font-size:13.5px;letter-spacing:.02em;color:var(--ink)}
+  .sl .tx i{font-style:normal;color:var(--blue)}
+  .sl .sx{flex:none;font-size:12px;color:var(--mut);font-weight:500}
+  .sl .ln{flex:1;border-top:1px solid var(--hair2)}
+  .sl .tag{flex:none;font-size:11px;font-weight:800;color:var(--coral);
+    border:1px solid rgba(185,74,72,.42);border-radius:20px;padding:2.5px 11px;letter-spacing:.03em;background:#faeeed}
+
+  /* open step (typography-led, no border) */
+  .flow{display:grid;min-height:0}
+  .step{display:flex;flex-direction:column;min-height:0;padding:4px 2px 0;position:relative}
+  .step .cno{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--mut);margin-bottom:5px}
+  .step .ct{font-weight:800;font-size:16.5px;letter-spacing:-.4px;line-height:1.28;color:var(--ink)}
+  .step .cs{font-size:13px;color:var(--body);line-height:1.55;margin-top:7px}
+  .step .cs b{color:var(--ink);font-weight:800}
+  .step .cf{margin-top:auto;padding-top:9px;font-size:11.5px;color:var(--mut)}
+  .step .cf b{color:var(--blue);font-weight:800}
+  .stepno{position:absolute;top:0;right:6px;font-size:30px;font-weight:900;color:var(--hair2);line-height:1}
+  .arrow{align-self:center;justify-self:center;color:var(--hair2);font-size:22px;font-weight:900}
+
+  /* highlighted step = only these get a surface */
+  .step.hot{background:linear-gradient(180deg,#f8ecea,#fbf4f3);border-radius:12px;
+    padding:12px 14px 12px;border:1px solid #e5c8c5}
+  .step.hot .cno{color:var(--blue)} .step.hot .stepno{color:#e8cfcc;top:8px;right:12px}
+  .step.hotg{background:linear-gradient(180deg,#e8f0ea,#f4f8f5);border-radius:12px;
+    padding:12px 14px 12px;border:1px solid #c8dcce}
+  .step.hotg .cno{color:var(--green)} .step.hotg .stepno{color:#bfd8c8;top:8px;right:12px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12px;font-weight:700;color:var(--body);background:var(--tint);
+    border:1px solid var(--hair);border-radius:20px;padding:4px 12px;white-space:nowrap}
+  .chip.on{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:800}
+
+  /* ---------- anchor bar (single strong element) ---------- */
+  .anchor{height:54px;border-radius:11px;display:flex;align-items:center;gap:14px;padding:0 20px;
+    background:linear-gradient(92deg,var(--navy),#1d2940);color:#fff;
+    box-shadow:0 8px 20px -10px rgba(16,28,51,.45)}
+  .anchor .k{flex:none;font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--navy);
+    background:#ffc9c5;border-radius:4px;padding:4px 10px}
+  .anchor .t{font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+  .anchor .t b{color:#ffc9c5}
+  .anchor .r{margin-left:auto;font-size:12px;color:#aab6ca;font-weight:600;text-align:right}
+  .anchor.coral{background:linear-gradient(92deg,#B23A24,var(--coral))}
+  .anchor.coral .k{background:#FFD9CF;color:#8F2D1B}
+  .anchor.coral .t b{color:#FFE1B8}
+  .anchor.coral .r{color:#FFD3C7}
+
+  /* ---------- footer ---------- */
+  .foot{height:34px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--hair);
+    font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+  .foot .pg{margin-left:auto;font-weight:900;color:var(--mut);font-size:11.5px}
+  .foot .pg b{color:var(--blue)}
+
+  /* ============ KEYNOTE v2 (s1~s5) — 편집본 V3 디자인 시스템 ============ */
+  .slide.key{display:flex;flex-direction:column;padding:0}
+  body.present .slide.key.cur{display:flex}   /* 발표 모드의 display:grid 오버라이드 방지 */
+  .slide.key::before{display:none}
+  .key .ktop{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;
+    padding:0 46px;background:var(--navy)}
+  .key .kt1{font-size:12.5px;font-weight:700;color:#f3ede2;letter-spacing:.2px}
+  .key .kt1 small{font-size:10px;color:rgba(243,237,226,.42);font-weight:600;letter-spacing:1px;margin-left:7px}
+  .key .kt2{font-size:10.5px;font-weight:600;letter-spacing:1.2px;color:rgba(243,237,226,.55)}
+  .key .khdr{flex:none;background:var(--tint);padding:20px 50px 18px;border-bottom:1.5px solid var(--hair2)}
+  .key .keyebrow{font-size:10.5px;font-weight:900;letter-spacing:1.7px;color:var(--cyan);
+    margin-bottom:6px;text-transform:uppercase}
+  .key .ktitle{font-size:30px;font-weight:900;color:#102139;letter-spacing:-1.15px;line-height:1.16}
+  .key .kbody{flex:1;display:flex;align-items:center;padding:0 96px 30px 50px;min-height:0}
+  .key .krow{display:grid;grid-template-columns:240px 1fr;align-items:start;width:100%}
+  .key .knum{font-size:110px;font-weight:900;color:#d3dae4;line-height:.9;text-align:center;
+    padding-top:6px;letter-spacing:-5px}
+  .key .ktxt{display:flex;flex-direction:column;gap:18px;max-width:880px}
+  .key .ktxt h2{font-size:33px;font-weight:900;color:#102139;line-height:1.38;letter-spacing:-1.2px}
+  .key .ktxt h2 em{font-style:normal;color:var(--blue)}
+  .key .ktxt h2 .h2tag{display:block;font-size:16px;font-weight:800;letter-spacing:-.3px;
+    color:#2e7d5b;margin-top:12px}
+  .key .ktxt h2 .h2tag i{font-style:normal;color:var(--mut);font-weight:600}
+  .key .ktxt h2 em.g{color:#2e7d5b} .key .ktxt h2 em.a{color:var(--amber)} .key .ktxt h2 em.c{color:var(--cyan)}
+  .key .ktxt p{font-size:15px;color:var(--body);line-height:1.8;font-weight:400}
+  .key .ktxt p b{color:var(--cyan);font-weight:700}
+  .key .kpg{position:absolute;right:30px;bottom:13px;font-size:13.5px;font-weight:700;color:var(--blue)}
+
+  /* ============ SLIDE 06 · 전수 현황 ============ */
+  .s6x-main{grid-template-rows:.66fr 1fr}
+  .s6x-top{display:grid;grid-template-columns:.9fr 1.15fr .8fr 1.5fr 1.45fr;gap:12px}
+  .stat6{background:var(--surf);border:1px solid var(--hair);border-radius:10px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;
+    box-shadow:0 4px 12px -9px rgba(16,33,57,.16)}
+  .stat6 .n{font-size:26px;font-weight:900;letter-spacing:-1px;color:#4266a3}
+  .stat6.g .n{color:#2e8a5c}.stat6.a .n{color:#c38424}
+  .stat6 .l{font-size:11.8px;color:var(--mut);font-weight:600;padding:0 8px}
+  .role{background:var(--tint);border:1px solid var(--hair);border-radius:10px;padding:11px 15px;
+    display:flex;flex-direction:column;gap:6px;justify-content:center}
+  .role .rt{font-size:14px;font-weight:800;color:var(--ink)}
+  .role .rt small{font-size:11px;color:var(--mut);font-weight:700;margin-left:6px}
+  .role .ri{font-size:11.8px;line-height:1.62;color:var(--body)}
+  .s6x-rows{display:grid;grid-template-rows:repeat(5,1fr);row-gap:8px;min-height:0}
+  .agrow{display:grid;grid-template-columns:158px 132px 1.18fr 1.12fr;gap:14px;align-items:center;
+    background:var(--surf);border:1px solid var(--hair);border-left:4px solid #4266a3;border-radius:8px;
+    padding:4px 16px;min-height:0;box-shadow:0 3px 10px -8px rgba(16,33,57,.14)}
+  .agrow .ag{font-size:15px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+  .agrow .sz{font-size:13px;font-weight:800}
+  .agrow .cfg{font-size:12.4px;color:var(--body);line-height:1.4}
+  .agrow .sch{font-size:11.8px;color:var(--mut);line-height:1.4}
+
+  /* ============ SLIDE 06 · 사례 상세 ============ */
+  .case6-main{grid-template-rows:1fr 1fr 1fr 46px;row-gap:10px}
+  .csrow{display:grid;grid-template-columns:148px repeat(4,1fr) 1.06fr;min-height:0;
+    background:var(--surf);border:1px solid var(--hair);border-radius:9px;overflow:hidden;
+    box-shadow:0 3px 10px -8px rgba(16,33,57,.14)}
+  .csrow .cshead{background:var(--tint);border-right:1px solid var(--hair);padding:10px 12px;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;border-left:4px solid #4266a3}
+  .csrow .cshead small{font-size:9px;font-weight:800;color:var(--mut);letter-spacing:.04em;line-height:1.35}
+  .csrow .cshead b{font-size:16.5px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+  .csrow .cscell{padding:9px 12px;border-right:1px solid var(--hair);display:flex;flex-direction:column;
+    gap:4px;justify-content:center;min-width:0}
+  .csrow .cscell:last-child{border-right:none;background:#f9f1e2}
+  .csrow .cscell em{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:var(--mut)}
+  .csrow .cscell:last-child em{color:#8f5f14}
+  .csrow .cscell p{font-size:11.8px;line-height:1.5;color:var(--body)}
+  .csrow .cscell.out p{font-weight:700;color:var(--ink)}
+  .dflow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1.02fr;align-items:stretch}
+  .dflow .dstep{background:var(--tint);border:1px solid var(--hair2);border-radius:8px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px 8px}
+  .dflow .dstep b{font-size:11.8px;font-weight:800;color:var(--ink)}
+  .dflow .dstep span{font-size:10px;color:var(--mut);font-weight:600}
+  .dflow .darr{align-self:center;justify-self:center;color:var(--blue);font-weight:900;font-size:15px}
+  .dflow .dstep.fin{background:#f8ecea;border-color:rgba(185,74,72,.45)}
+  .dflow .dstep.fin b{color:#943539}
+
+  /* ============ SLIDE 08 · 도구 오케스트레이션 맵 ============ */
+  .s7x-main{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;
+    column-gap:16px;row-gap:16px;position:relative;min-height:0}
+  .s7x-main::before{content:'';position:absolute;inset:-6px;border-radius:10px;
+    background-image:radial-gradient(#c3cddd 1.1px,transparent 1.1px);background-size:24px 24px;opacity:.55}
+  .npanel{background:rgba(255,255,255,.92);border:1px solid var(--hair);border-radius:11px;padding:11px 14px;
+    display:flex;flex-direction:column;gap:8px;min-height:0;z-index:2;
+    box-shadow:0 4px 12px -9px rgba(16,33,57,.18)}
+  .npanel .nh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:-.2px;color:var(--ink)}
+  .npanel .nh .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .npanel .nh small{margin-left:auto;font-size:9.5px;color:var(--mut);font-weight:700}
+  .npanel .nchips{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:center;min-height:0}
+  .npanel .chip{font-size:11.4px;font-weight:700;padding:3.5px 10px;border-radius:15px;
+    background:var(--tint);border:1px solid var(--hair2);color:var(--body);white-space:nowrap}
+  .nmidcol{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;min-height:0;z-index:2}
+  .nmidcol .npanel{flex:0 0 33.5%}
+  .nhubwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
+  .nethub{width:212px;height:212px;border-radius:50%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;gap:6px;padding:20px;
+    background:radial-gradient(circle at 36% 28%,#22314f,#0d1626 72%);
+    box-shadow:0 16px 36px -12px rgba(16,24,39,.6),0 0 0 9px rgba(16,24,39,.07),0 0 0 1px rgba(16,24,39,.3)}
+  .nethub .k{font-size:9px;font-weight:900;letter-spacing:2.2px;color:#ffc9c5}
+  .nethub .t{font-size:16.5px;font-weight:900;letter-spacing:-.5px;color:#fff;line-height:1.3}
+  .nethub .s{font-size:10px;color:#b9c2d4;line-height:1.5}
+  .nethub .s b{color:#e8b571;font-weight:800}
+
+  /* ============ COVER ============ */
+  .slide.cover{grid-template-rows:auto 1fr auto auto}
+  .cover .head{margin:0;padding:0;background:none;border-bottom:none}
+  .cover h1{font-size:70px;letter-spacing:-2.4px;line-height:1.12}
+  .cv-mid{display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .cv-sub{font-size:19px;color:var(--body);font-weight:500;line-height:1.6;max-width:980px}
+  .cv-sub b{color:var(--ink);font-weight:800}
+  .cv-agenda{display:grid;grid-template-columns:1fr 1fr 1fr 1.12fr;gap:12px}
+  .cv-item{background:var(--surf);border:1px solid var(--hair);border-radius:12px;
+    padding:16px 18px;display:flex;flex-direction:column;gap:6px;
+    box-shadow:0 6px 18px -12px rgba(16,28,51,.18)}
+  .cv-item .k{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--blue)}
+  .cv-item .t{font-size:17.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+  .cv-item .s{font-size:12px;color:var(--mut);line-height:1.45}
+  .cv-item.ask{background:linear-gradient(160deg,#faeeed,#FFFFFF);border-color:rgba(185,74,72,.5)}
+  .cv-item.ask .k{color:var(--coral)}
+  .cv-stats{display:flex;gap:40px;padding-top:6px}
+  .cv-stats .st{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:2px solid var(--hair2)}
+  .cv-stats .n{font-size:27px;font-weight:900;letter-spacing:-.5px;color:var(--blue)}
+  .cv-stats .n i{font-style:normal;font-size:15px;color:var(--body);font-weight:800}
+  .cv-stats .l{font-size:12px;color:var(--mut);font-weight:600}
+
+  /* ============ SLIDE 1 ============ */
+  .s1-main{grid-template-rows:1.04fr 1fr}
+  .s1-models{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--hair);padding-bottom:2px}
+  .s1-models .lb{font-weight:800;font-size:13.5px;flex:none;color:var(--ink)}
+  .s1-models .lb i{font-style:normal;color:var(--blue)}
+  .s1-models .note{margin-left:auto;font-size:12px;color:var(--mut);font-weight:600;flex:none}
+  .s1-steps{grid-template-columns:1fr 34px 1fr 34px 1.14fr;column-gap:0}
+  .s1-steps .step:not(.hot):not(.hotg){border-top:2px solid var(--hair2);padding-top:10px}
+
+  /* ============ SLIDE 2 ============ */
+  .s2-main{grid-template-rows:1fr 1.02fr}
+  .s2-eq{grid-template-columns:1fr 40px 1fr 40px 1.3fr 46px .74fr}
+  .s2-eq .step:not(.hotg){border-top:2px solid var(--hair2);padding-top:10px}
+  .op{align-self:center;justify-self:center;font-size:28px;font-weight:900;color:var(--hair2)}
+  .s2-sum{background:linear-gradient(165deg,var(--green),#1f5c42);border-radius:12px;color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;
+    box-shadow:0 10px 22px -12px rgba(46,125,91,.45)}
+  .s2-sum .b{font-size:20px;font-weight:900;letter-spacing:-.3px}
+  .s2-sum .s{font-size:11.5px;color:#d5ead9;margin-top:6px;line-height:1.45;font-weight:600}
+  .s2-low{grid-template-columns:1.18fr 1fr 1fr;column-gap:24px}
+
+  /* ============ SLIDE 3 ============ */
+  .s3-main{grid-template-rows:1.12fr 1fr}
+  .s3-cycle{grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1.08fr}
+  .s3-cycle .step:not(.hot){border-top:2px solid var(--hair2);padding-top:10px}
+  .s3-cycle .step .ct{font-size:15px}
+  .s3-cycle .step .cs{font-size:12.2px;margin-top:5px}
+  .loopnote{grid-column:1 / -1;display:flex;align-items:center;gap:10px;font-size:12px;
+    color:var(--mut);font-weight:600;padding-top:8px}
+  .loopnote .ln{flex:1;border-top:1.5px dashed var(--hair2);position:relative}
+  .loopnote .ln::before{content:'◀';position:absolute;left:-2px;top:-8px;color:var(--faint);font-size:10px}
+  .s3-low{grid-template-columns:1fr 1fr;column-gap:24px}
+  .s3-low .step:not(.hot){border-top:2px solid var(--hair2);padding-top:10px}
+
+  /* ============ SLIDE 4 ============ */
+  .s4-main{grid-template-rows:1fr 1.05fr}
+  .s4-domains{grid-template-columns:1fr 1fr 1fr;column-gap:24px}
+  .s4-domains .step:not(.hot){border-top:2px solid var(--hair2);padding-top:10px}
+  .s4-verify{grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr}
+  .s4-verify .step:not(.hot){border-top:2px solid var(--hair2);padding-top:10px}
+  .s4-trend{display:flex;align-items:center;gap:11px;border-top:1px solid var(--hair);padding-top:10px}
+  .s4-trend .lb{font-weight:800;font-size:13px;flex:none}
+  .s4-trend .lb i{font-style:normal;color:var(--green)}
+
+  /* ============ SLIDE 5 ============ */
+  .s5-main{grid-template-rows:1.55fr .45fr}
+  .s5-cases{grid-template-columns:1fr 1fr 1fr;column-gap:16px}
+  .case{display:grid;grid-template-rows:auto 1fr 1.3fr auto;background:var(--surf);
+    border:1px solid var(--hair);border-radius:14px;padding:14px 17px;gap:6px;min-height:0;
+    box-shadow:0 6px 18px -12px rgba(16,28,51,.18)}
+  .case .nm{display:flex;align-items:baseline;gap:9px;padding-bottom:8px;border-bottom:1px solid var(--hair)}
+  .case .nm .t{font-size:19px;font-weight:900;letter-spacing:-.4px}
+  .case .nm .e{font-size:11px;color:var(--mut);font-weight:700}
+  .case .row{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;min-height:0}
+  .case .row .k{font-size:11px;font-weight:900;letter-spacing:.05em;align-self:center}
+  .case .row.pb .k{color:var(--coral)} .case .row.sv .k{color:var(--green)} .case .row.hm .k{color:var(--amber)}
+  .case .row .v{font-size:12.8px;color:var(--body);line-height:1.5;
+    border-left:1px solid var(--hair);padding-left:11px}
+  .case .row .v b{color:var(--ink);font-weight:800}
+  .case .tech{display:flex;align-items:center;gap:6px;font-size:10.8px;color:var(--mut);font-weight:700;
+    padding-top:9px;border-top:1px solid var(--hair);flex-wrap:wrap}
+  .case .tech b{color:var(--blue);font-weight:800}
+  .s5-demo{grid-template-columns:1fr 1fr 1fr;column-gap:24px}
+  .s5-demo .dm{display:flex;align-items:center;gap:15px;border-top:2px solid var(--hair2);padding-top:12px}
+  .s5-demo .dn{font-size:30px;font-weight:900;color:var(--blue);flex:none;line-height:1}
+  .s5-demo .dt{font-size:14px;font-weight:600;line-height:1.5;color:var(--body)}
+  .s5-demo .dt b{color:var(--ink);font-size:15.5px;font-weight:800}
+
+  /* ============ SLIDE 6 ============ */
+  .s6-main{grid-template-columns:330px 30px 1fr 30px 296px;position:relative;min-height:0}
+  .col{display:grid;grid-template-rows:26px 1fr;min-height:0;row-gap:9px}
+  .colh{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.02em;
+    border-bottom:2px solid var(--ink);padding-bottom:7px}
+  .colh .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  .colh small{color:var(--mut);font-weight:600;font-size:11px;margin-left:auto}
+  .colbody{display:grid;row-gap:0;min-height:0}
+  .cap{display:flex;flex-direction:column;justify-content:center;min-height:0;
+    border-bottom:1px solid var(--hair);padding:2px 2px}
+  .cap:last-child{border-bottom:none}
+  .cap .t{font-size:12.8px;font-weight:800;letter-spacing:-.3px;line-height:1.22;color:var(--ink)}
+  .cap .t i{font-style:normal;color:var(--blue);font-weight:900;font-size:10px;letter-spacing:.06em;margin-right:6px}
+  .cap .s{font-size:9.8px;color:var(--mut);margin-top:1px;line-height:1.3}
+  .colbody.trks{row-gap:9px}
+  .trk{background:var(--surf);border:1px solid var(--hair);border-radius:11px;
+    display:grid;grid-template-columns:96px 1fr;min-height:0;overflow:hidden;
+    box-shadow:0 4px 12px -9px rgba(16,28,51,.16)}
+  .trk .tl{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;
+    border-right:1px solid var(--hair)}
+  .trk .tl .t{font-size:13.5px;font-weight:900;letter-spacing:-.2px}
+  .trk .tl .s{font-size:9.8px;color:var(--mut);font-weight:700;line-height:1.32}
+  .trk .tr{display:grid;gap:6px;padding:8px 10px;align-content:center}
+  .sub3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .sub2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .subj{background:var(--tint);border-radius:8px;padding:6px 9px;min-width:0}
+  .subj .c{font-size:9.6px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+  .subj .t{font-size:11.8px;font-weight:800;line-height:1.24;letter-spacing:-.2px;margin-top:1px;
+    word-break:keep-all;color:var(--ink)}
+  .subj .r{font-size:9.4px;color:var(--mut);margin-top:2px;font-weight:700}
+  .subj .r b{color:var(--amber)}
+  .colbody.grds{row-gap:9px}
+  .grade{border-radius:12px;padding:12px 15px;display:flex;flex-direction:column;min-height:0;color:#fff}
+  .grade .g{font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1}
+  .grade .r{font-size:12px;font-weight:800;margin-top:4px;opacity:.92}
+  .grade .d{font-size:11.4px;line-height:1.45;margin-top:6px;opacity:.88}
+  .grade .ev{margin-top:auto;padding-top:7px;border-top:1px solid rgba(255,255,255,.3);
+    font-size:10.8px;font-weight:800;letter-spacing:.01em}
+  .grade.G{background:linear-gradient(160deg,#2e8a5c,#1f6644);box-shadow:0 10px 22px -13px rgba(46,138,92,.4)}
+  .grade.B{background:linear-gradient(160deg,#4266a3,#2f4c85);box-shadow:0 10px 22px -13px rgba(66,102,163,.4)}
+  .grade.K{background:linear-gradient(160deg,#1c2331,#0d1320);box-shadow:0 10px 22px -13px rgba(20,27,40,.5)}
+  svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+
+  /* ============ SLIDE 7 ============ */
+  .s7-main{grid-template-rows:48px 1fr 64px}
+  .s7-score{display:grid;grid-template-columns:210px 96px 186px 186px 210px 1fr;align-items:stretch;
+    border-radius:11px;overflow:hidden;background:var(--navy);color:#fff;
+    box-shadow:0 8px 20px -12px rgba(16,28,51,.5)}
+  .s7-score>div{display:flex;flex-direction:column;justify-content:center;padding:0 15px;
+    border-right:1px solid rgba(255,255,255,.14)}
+  .s7-score .h{background:rgba(255,255,255,.08);font-weight:900;font-size:13.5px}
+  .s7-score .h small{font-size:10px;color:#9aa8c0;font-weight:700}
+  .s7-score .p .n{font-size:15.5px;font-weight:900}
+  .s7-score .p .l{font-size:10px;color:#9aa8c0;font-weight:700}
+  .s7-score .p.i .n{color:#cdd6e4} .s7-score .p.a .n{color:#ffc9c5}
+  .s7-score .p.b .n{color:#a8d8b9} .s7-score .p.c .n{color:#e7c17c}
+  .s7-score .cond{border-right:none;align-items:flex-end}
+  .s7-score .cond .n{font-size:14.5px;font-weight:900}
+  .s7-score .cond .l{font-size:10px;color:#9aa8c0;font-weight:700}
+  .mtx{display:grid;grid-template-columns:116px 1.18fr 1.18fr 1.18fr 1.02fr;
+    grid-template-rows:24px 1fr 1fr 1fr;column-gap:14px;row-gap:0;min-height:0}
+  .mh{display:flex;align-items:center;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--mut)}
+  .mrow-line{border-bottom:1px solid var(--hair)}
+  .mg{display:flex;flex-direction:column;justify-content:center;min-height:0;padding:6px 0}
+  .mg .g{font-size:17px;font-weight:900;letter-spacing:.02em}
+  .mg .s{font-size:10px;font-weight:700;margin-top:3px;line-height:1.35;color:var(--mut)}
+  .mg.G .g{color:var(--gG)} .mg.B .g{color:var(--gB)} .mg.K .g{color:var(--gK)}
+  .mc{display:flex;flex-direction:column;justify-content:center;min-height:0;padding:6px 0}
+  .mc .t{font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1.32;color:var(--ink)}
+  .mc .s{font-size:11px;color:var(--mut);line-height:1.4;margin-top:3px}
+  .mc .m{font-size:10.2px;font-weight:800;color:var(--faint);margin-top:5px;letter-spacing:.01em}
+  .mc .m b{color:var(--amber)}
+  .mc.ev .t{color:var(--amber);font-size:12.2px}
+  .mc.ev{border-left:1px solid var(--hair);padding-left:14px}
+  .s7-relay{display:grid;grid-template-columns:1.3fr 28px 1fr 28px 1.2fr;min-height:0}
+  .relay{display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--hair2);padding-top:9px}
+  .relay .t{font-size:14px;font-weight:900;letter-spacing:-.2px;color:var(--ink)}
+  .relay .t b{color:var(--green)}
+  .relay .s{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.35;font-weight:600}
+
+  /* ---------- presentation mode ---------- */
+  .ptools{position:fixed;right:18px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;user-select:none}
+  .ptools .hintxt{font-size:11px;color:#7d8698;font-weight:700;margin-right:4px;letter-spacing:.02em;
+    background:rgba(255,255,255,.8);border-radius:14px;padding:4px 10px}
+  .ptools button{appearance:none;border:none;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 16px;
+    font-size:12.5px;font-weight:800;letter-spacing:.02em;
+    background:rgba(16,28,51,.9);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .ptools button:hover{background:#1d2940}
+  .ptools button.primary{background:#b94a48}
+  .ptools button.primary:hover{background:#943539}
+  .ptools button.on{background:#B23A24}
+  body.shot .ptools,body.present .ptools{display:none}
+  @media print{.ptools{display:none}}
+  body.editing .slide{outline:2px dashed #b94a48;outline-offset:-3px;cursor:text}
+  body.editing .slide:focus{outline:2px dashed #b94a48}
+  body.present{overflow:hidden;background:#070d18}
+  body.present .phint{display:none}
+  body.present .deck{padding:0;gap:0}
+  body.present .slide{display:none}
+  body.present .slide.cur{display:grid;position:fixed;left:50%;top:50%;margin:0;
+    transform:translate(-50%,-50%) scale(var(--sc,1));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  body.present .slide.cur .a-el{opacity:0;transform:translateY(16px)}
+  body.present .slide.cur .a-el.anchor{transform:translateY(24px)}
+  body.present .slide.cur.reveal .a-el{opacity:1;transform:none;
+    transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1);
+    transition-delay:var(--d,0ms)}
+
+  /* ---------- print / PDF ---------- */
+  @page{size:1280px 720px;margin:0}
+  @media print{
+    html,body{background:var(--bg)}
+    .deck{padding:0;gap:0}
+    .slide{page-break-after:always;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ================= COVER ================= -->
+<section class="slide cover" id="s0">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">이론편</span><span class="lb">공공기관 강사양성 · 본문 36장 · 실습 모듈 100선 연계</span></div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA · AI데이터 역량강화</div></div>
+  </div>
+  <div class="cv-mid">
+    <h1>공공기관 <em>생성형 AI 강사</em> 양성과정 <em class="c">이론편</em></h1>
+    <div class="cv-sub">각 기관 거점에서 강사로 활동할 공무원을 대상으로 한다. 구성은 두 부분이다 — <b>① 강사로서의 자세·관점</b>, <b>② 모듈 카탈로그와 시연</b>.<br>강사의 운영 6축(M.A.S.T.E.R), 강사가 설명할 수 있어야 하는 기술 구조, 난이도·환경 배치, 모듈 조합 순으로 다룬다.</div>
+    <div class="cv-stats">
+      <div class="st"><span class="n">M.A.S.T.E.R</span><span class="l">강사 운영 6축</span></div>
+      <div class="st"><span class="n">Context <i>Engineering</i></span><span class="l">프롬프트 다음 단계 · 2025~26</span></div>
+      <div class="st"><span class="n">폐쇄망 8기술</span><span class="l">Receive Code, Run Local</span></div>
+      <div class="st"><span class="n">100선</span><span class="l">모듈 1개 = 60~90분</span></div>
+    </div>
+  </div>
+  <div class="cv-agenda">
+    <div class="cv-item"><span class="k">1부 · 13장</span><span class="t">강사</span><span class="s">강의와 강연 · 포지셔닝 맵 · M.A.S.T.E.R · 자료조사 7단계 · 도구함</span></div>
+    <div class="cv-item"><span class="k">2부 · 11장</span><span class="t">기술 구조</span><span class="s">LLM 원리 · 컨텍스트 · 에이전트 · 하네스 · RAG · MCP</span></div>
+    <div class="cv-item"><span class="k">3부 · 3장</span><span class="t">데이터와 문제 정의</span><span class="s">인지편향 · DX와 X-Y 게임 · 엑셀·SQL 어시스트</span></div>
+    <div class="cv-item ask"><span class="k">4·5부 · 9장</span><span class="t">환경과 모듈</span><span class="s">폐쇄망 8기술 · PoC 10개 기관 · 공통 4항목 · 조합</span></div>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>신성진 · 한국데이터사이언티스트협회(CDSA)</span><span class="pg">표지</span></div>
+</section>
+
+<section class="slide" id="s1">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">01</span><span class="lb">과정 구성</span></div>
+      <h1>이 과정의 두 부분 — <em>강사의 관점</em>과 <em class="c">모듈 카탈로그</em></h1>
+      <div class="headsub">수강생은 각 기관에서 강사로 활동할 공무원이다. 도구 사용법은 온라인 무료 콘텐츠로 대체 가능하므로 다루지 않는다. 다루는 것은 기관 환경에 맞는 과정을 설계하는 방법과, 그 과정에 넣을 모듈이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">13장</div><div class="l">1부 · 강사</div></div>
+      <div class="stat6 g"><div class="n">11장</div><div class="l">2부 · 기술 구조</div></div>
+      <div class="stat6 a"><div class="n">12장</div><div class="l">3·4·5부 · 데이터 · 환경 · 모듈</div></div>
+      <div class="role"><div class="rt">이론편과 실습 100선의 관계<small>용도 구분</small></div>
+        <div class="ri">· 이론편 — 강사가 과정을 설계할 때 쓰는 판단 근거<br>· 실습 모듈 100선 — 강의실에서 <b>수강생에게 주는 실습 단위</b></div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">부별 내용과 사용 시점</span><span class="sx">1부는 강사 자신, 2부는 설명 능력, 3~5부는 과정 조립</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">1부 · 강사 (13장)</b><span class="sz" style="color:#4266a3">자세와 관점</span><span class="cfg">강의와 강연의 구분, 포지셔닝 맵(4분면) · 트렌드 7, M.A.S.T.E.R 6축(메시지·몰입·자료·설계·시각화·연습), 자료조사 7단계, 지식창고, 상비 도구</span><span class="sch">산출 — 내 메시지 1문장 · 모듈 라이브러리</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">2부 · 기술 구조 (11장)</b><span class="sz" style="color:#2e8a5c">설명 능력</span><span class="cfg">AI 밸류체인에서 강사의 자리, 거시·미시 두 축, 컨텍스트 엔지니어링, 소스 기반 AI, 에이전트·하네스·RAG·MCP, 백엔드와 API 키</span><span class="sch">산출 — 수강생 질문 대응 근거</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">3부 · 데이터와 문제 정의 (3장) · 4부 · 난이도와 환경 (6장)</b><span class="sz" style="color:#c38424">판단 기준</span><span class="cfg">3부 — 인지편향, 데이터 분석의 본질(DX)과 X-Y 게임, 엑셀·SQL 어시스트 / 4부 — 난이도 L1~L5, Receive Code Run Local, 민첩한 AI 8기술, AI PoC 10개 기관, 분야×난이도, 실무적용 지도</span><span class="sch">산출 — 문제 정의 1건 · 대상별 난이도 배치안</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">5부 · 모듈 (3장)</b><span class="sz" style="color:#141b28">조립</span><span class="cfg">전 실습 공통 적용 4항목(컨텍스트 설계·산출물·검증·책임 경계), 선택 기준과 조합 레시피, 현장 장애 대응과 정리</span><span class="sch">산출 — 담당 기관용 커리큘럼 1건</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">강사가 대체되지 않는 지점: <b>기관 환경에 맞는 과정 설계</b> — 기능 시연은 유튜브로 대체 가능</span>
+    <span class="r">실습 모듈 W-001~W-100 · 분야 6종 × L1~L4</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>01</b> / 36</span></div>
+</section>
+
+<section class="slide key" id="s2">
+  <div class="ktop">
+    <span class="kt1">생성형AI 강사양성과정 이론편<small>GENERATIVE AI INSTRUCTOR</small></span>
+    <span class="kt2">1부 · 강사</span>
+  </div>
+  <div class="khdr">
+    <div class="keyebrow">1부 · 강사 · 간지 01</div>
+    <div class="ktitle">講師 — 말하는 사람과 가르치는 사람의 구분</div>
+  </div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">01</div>
+    <div class="ktxt">
+      <h2>講(강): 강론할 강 · 말하다 · 설명하다<br>師(사): 스승 사 · <em>가르치는 사람</em></h2>
+      <p><b>강연(講演)</b>은 특정 주제에 대한 연설이나 발표다 — Address · Speech · Pitch · Presentation. <b>강의(講義)</b>는 일정한 내용을 체계적으로 설명하여 가르치는 행위다 — lecture. 두 글자를 풀면 "배우고 익힌 내용을 풀다"가 된다.</p>
+      <p>이 과정이 다루는 것은 강연이 아니라 강의다. 발표는 한 번의 전달로 끝나지만, 강의는 <b>학습 설계 · 자료 · 실습 · 검증이 갖춰져야 성립</b>한다. 1부는 그 설계를 여섯 축으로 나눈 M.A.S.T.E.R 구조를 따라 진행한다.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">02</span><span class="lb">1부 · 강사</span></div>
+      <h1>AI 분야의 강사 — <em>포지셔닝 맵</em></h1>
+      <div class="headsub">가로축은 <b>전문성(기술과 스킬을 알려주는 분야)</b>과 <b>대중성(경험과 아이디어를 알려주는 분야)</b>, 세로축은 <b>돈버는법</b>과 <b>역량증대</b>다. 원본 지도의 항목을 그대로 옮겼다 — 자기 강의 주제의 좌표를 이 위에 놓는다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main" style="display:grid;grid-template-columns:1.18fr .74fr 1.18fr;grid-template-rows:1fr .92fr 1fr;gap:8px;min-height:0;position:relative">
+    <div style="position:absolute;inset:-6px;border-radius:10px;background-image:radial-gradient(#c3cddd 1.1px,transparent 1.1px);background-size:24px 24px;opacity:.55;pointer-events:none"></div> <div style="position:absolute;left:50%;top:6px;bottom:6px;width:0;border-left:1.5px dashed var(--hair2);z-index:1"></div> <div style="position:absolute;top:50%;left:6px;right:6px;height:0;border-top:1.5px dashed var(--hair2);z-index:1"></div>
+    <div class="npanel" style="z-index:2"><div class="nh"><span class="dot" style="background:#b94a48"></span>수익형 에이전트<small>전문성 × 돈버는법</small></div>
+      <div class="nchips"><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">주식매매 프로그램</span><span class="chip">업무자동화 프로그램</span><span class="chip">프로필만들기 프로그램</span></div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:2;padding-top:2px"><span style="font-size:15px;font-weight:900;color:var(--ink)">↑ 돈버는법</span></div>
+    <div class="npanel" style="z-index:2"><div class="nh"><span class="dot" style="background:#c38424"></span>쇼츠 · 블로그 · 책쓰기<small>대중성 × 돈버는법</small></div>
+      <div class="nchips"><span class="chip" style="background:#f7efe0;border-color:rgba(195,132,36,.55);color:#8f5f14;font-weight:800">쇼츠</span><span class="chip" style="background:#f7efe0;border-color:rgba(195,132,36,.55);color:#8f5f14;font-weight:800">블로그</span><span class="chip" style="background:#f7efe0;border-color:rgba(195,132,36,.55);color:#8f5f14;font-weight:800">책쓰기</span></div></div>
+    <div class="npanel" style="z-index:2"><div class="nh"><span class="dot" style="background:#141b28"></span>기술 — 축의 왼쪽 끝<small>기술과 스킬을 알려주는 분야</small></div>
+      <div class="nchips"><span class="chip" style="background:#e6e9ee;border-color:rgba(20,27,40,.5);color:#141b28;font-weight:800">양자컴</span><span class="chip" style="background:#e6e9ee;border-color:rgba(20,27,40,.5);color:#141b28;font-weight:800">GPU</span><span class="chip" style="background:#e6e9ee;border-color:rgba(20,27,40,.5);color:#141b28;font-weight:800">Transformer</span></div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;z-index:2">
+      <div style="width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#22314f,#0d1626 72%);box-shadow:0 0 0 5px rgba(16,24,39,.1)"></div>
+      <span style="font-size:12px;font-weight:900;color:var(--ink)">전문성 ↔ 대중성</span>
+    </div>
+    <div class="npanel" style="z-index:2"><div class="nh"><span class="dot" style="background:#6f5aa8"></span>활용 — 축의 오른쪽 끝<small>경험과 아이디어를 알려주는 분야</small></div>
+      <div class="nchips"><span class="chip" style="background:#eeeaf6;border-color:rgba(111,90,168,.5);color:#5a4694;font-weight:800">AI 미래트렌드</span><span class="chip">AI 대전환</span><span class="chip">AI 동기부여</span><span class="chip">AI 학습법</span></div></div>
+    <div class="npanel" style="z-index:2"><div class="nh"><span class="dot" style="background:#4266a3"></span>전문 기술 스택<small>전문성 × 역량증대</small></div>
+      <div class="nchips"><span class="chip" style="background:#e9eef7;border-color:rgba(66,102,163,.55);color:#2f4c85;font-weight:800">Fine Tuning</span><span class="chip" style="background:#e9eef7;border-color:rgba(66,102,163,.55);color:#2f4c85;font-weight:800">RAG — LangChain · Flowise</span><span class="chip" style="background:#e9eef7;border-color:rgba(66,102,163,.55);color:#2f4c85;font-weight:800">AI Agent — LangGraph · Bubble</span><span class="chip">Local LLM — AnythingLLM · LM Studio · Ollama · vLLM · MSTY</span></div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;z-index:2;padding-bottom:2px"><span style="font-size:15px;font-weight:900;color:var(--ink)">역량증대 ↓</span></div>
+    <div class="npanel" style="z-index:2"><div class="nh"><span class="dot" style="background:#2e8a5c"></span>업무 결합 "+"<small>대중성 × 역량증대</small></div>
+      <div class="nchips"><span class="chip" style="background:#e7f1ea;border-color:rgba(46,138,92,.5);color:#1f6644;font-weight:800">업무자동화 +</span><span class="chip" style="background:#e7f1ea;border-color:rgba(46,138,92,.5);color:#1f6644;font-weight:800">큐레이션 +</span><span class="chip">문서작성 +</span><span class="chip">데이터분석 +</span><span class="chip">기획·콘텐츠 +</span><span class="chip">엑셀 +</span></div></div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">원본 표기 <b>"+" = 기존 분야에 생성형 AI를 결합</b> — 좌표가 정해져야 메시지(05장)가 정해진다</span>
+    <span class="r">출처 — 강사양성과정 원본 p005 (항목 전부 수록)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>02</b> / 36</span></div>
+</section>
+<section class="slide" id="s3t">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">03</span><span class="lb">1부 · 강사</span></div>
+      <h1>AI 분야의 강사 트렌드 <em>7</em>과 모수 계산</h1>
+      <div class="headsub">일곱 항목은 원문 그대로다. 상단 모수 계산은 원문의 "파이썬을 가르친다면? 나의 고객은" 예시 — 대상 인구를 단계별로 좁혀 "누가 실제로 쓸 것인가"에 답한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main" style="grid-template-rows:auto 1fr">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div class="stat6"><div class="n">5,100만</div><div class="l">2024 총인구 → 20~50대 2,800만</div></div>
+      <div class="stat6 g"><div class="n">100만~150만</div><div class="l">IT·소프트웨어 종사자</div></div>
+      <div class="stat6 a"><div class="n">10만~20만</div><div class="l">데이터 분석 전문 직군</div></div>
+      <div class="stat6"><div class="n">25만~50만</div><div class="l">실무 활용 수준 (0.5~1%)</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">트렌드 7 — 원문 전문</span><span class="sx">보조 수치 — 기초 분석 가능(Pandas·Matplotlib 포함) 50만~100만(1~3%) · 국비·온라인 학습자 연간 수십만 명</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(7,1fr)">
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">① 자기만의 퍼스널 브랜딩</b><span class="sz" style="color:#b94a48">이름 · 품질</span><span class="cfg">"AI 강의 시장은 진입 장벽이 낮아 누구나 접근할 수 있음. 기존 강의와 차별화를 위해 강사의 이름(Named)과 전문성을 강조해야 함"</span><span class="sch">"강의자료(슬라이드·영상)의 퀄리티가 높아야 신뢰도를 확보"</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">② AI와 기존 레거시 분야의 통합</b><span class="sz" style="color:#4266a3">결합</span><span class="cfg">"AI를 단독 기술로 가르치는 것보다 기존 분야(기획·글쓰기·리더십·커뮤니케이션)와 결합하면 더 많은 학습자에게 어필 가능"</span><span class="sch">"기존 업무를 개선하는 방향이 실무 적용도가 높음"</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">③ 기술보다 바로 적용할 수 있는 영역으로 확장</b><span class="sz" style="color:#2e8a5c">대중 타겟</span><span class="cfg">"AI 학습자의 주요 타겟이 대중으로 확대. <b>'오빠두엑셀', 'AI 유튜버'</b>처럼 실무에서 바로 활용할 수 있는 AI 강의가 인기가 많음"</span><span class="sch">"실생활·업무에 쉽게 적용하도록 가이드하는 것이 중요"</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">④ AI를 선별하여 자기만의 Tool로 활용</b><span class="sz" style="color:#c38424">큐레이션</span><span class="cfg">"강사는 허깅페이스(Hugging Face) · Toolify · ProductHunt 등을 통해 자신만의 최적의 AI 도구를 선정해야 함"</span><span class="sch">"다양한 AI 툴을 비교·적용하는 방법을 가르치는 것이 경쟁력"</span></div>
+        <div class="agrow" style="border-left-color:#6f5aa8"><b class="ag">⑤ 기술보다 경험을 공유하며 노하우를 강의</b><span class="sz" style="color:#6f5aa8">실습 템플릿</span><span class="cfg">"AI 기술의 깊이를 가르치는 것보다 실습 템플릿과 적용 아이디어를 제공하는 것이 효과적"</span><span class="sch">"학습자가 직접 경험하도록 유도하는 강의 방식이 더 인기"</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">⑥ 단순한 기술은 Niche 시장을 겨냥</b><span class="sz" style="color:#141b28">고가 · 개발자</span><span class="cfg">"일반적인 AI 기술 강의는 경쟁이 치열하기 때문에, 특정 개발자 시장을 타겟으로 하는 고급 강의가 유리함"</span><span class="sch">"개발자 대상 AI 자동화 · API 활용 강의는 높은 가격으로 판매 가능"</span></div>
+        <div class="agrow" style="border-left-color:#93a1b3"><b class="ag">⑦ AI의 미래상, 트렌드와 호흡을 같이</b><span class="sz" style="color:#93a1b3">지속 학습</span><span class="cfg">"AI 분야는 빠르게 변화하고 있어, 최신 트렌드를 계속 학습해야 함. AI 관련 검색도구로 새로운 기술과 사례를 지속적으로 탐색"</span><span class="sch">→ 08장 자료조사 7단계가 이 항목의 실행 루틴</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">강의 기획의 첫 질문: <b>"누가 실제로 쓸 것인가"</b> — 모수를 계산해 대상을 정의</span>
+    <span class="r">출처 — 강사양성과정 원본 p006~p007 (원문 전문)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>03</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">04</span><span class="lb">1부 · 강사</span></div>
+      <h1><em>M.A.S.T.E.R</em> — 강사 운영 6축</h1>
+      <div class="headsub">강의 기획부터 전달·디자인·실전 퍼포먼스까지를 여섯 축으로 나눈다. 1부의 나머지 장(04~11)은 이 여섯 축을 순서대로 다룬다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1fr 1fr 1fr">
+      <div class="role"><div class="rt">정의<small>원문</small></div>
+        <div class="ri">"훌륭한 강사는 단순한 정보 전달자가 아니라, <b>메시지를 전달하고, 청중을 사로잡으며, 체계적으로 가르치는</b> 마스터(MASTER)이다."</div></div>
+      <div class="stat6"><div class="n">M · A</div><div class="l">나와 청중 — 05~07장</div></div>
+      <div class="stat6 g"><div class="n">S · T</div><div class="l">자료와 설계 — 08~10장</div></div>
+      <div class="stat6 a"><div class="n">E · R</div><div class="l">전달 — 11~12장</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">6축의 원문 명칭과 산출물</span><span class="sx">각 축은 확인 가능한 산출물을 가진다</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(5,1fr)">
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">M — Message &amp; Branding</b><span class="sz" style="color:#b94a48">05장</span><span class="cfg">나만의 프로필과 컨셉 정의. 강사 정체성과 브랜드 메시지 구축. "나는 어떤 강사인가?"에 대한 명확한 답을 가질 것</span><span class="sch">산출 — 페르소나 1개 + 메시지 1문장</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">A — Attention &amp; Storytelling</b><span class="sz" style="color:#c38424">06~07장</span><span class="cfg">트리거 메시지와 몰입 유도. 명언 · 사자성어 · 사물 · 영화 · 유머(쇼츠)로 청중의 관심 유도. 스토리텔링 기법 적용</span><span class="sch">산출 — 명제·인용문·사례 레퍼토리</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">S — Structure &amp; Tools</b><span class="sz" style="color:#2e8a5c">08~09장</span><span class="cfg">커리큘럼 활용툴 모듈화. 내가 활용할 수 있는 툴, 관심·공부 분야를 정리해 <b>라이브러리화</b>. 강의 준비 최적화</span><span class="sch">산출 — 자료조사 루틴 + 지식창고</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">T — Training Design</b><span class="sz" style="color:#4266a3">10장</span><span class="cfg">커리큘럼 조합과 강의 흐름 설계. 개별 콘텐츠를 체계적 커리큘럼으로 조합. 논리적 흐름과 학습 경험 설계</span><span class="sch">산출 — 시간표 + 커리큘럼 1건</span></div>
+        <div class="agrow" style="border-left-color:#6f5aa8"><b class="ag">E — Engagement &amp; Visuals · R — Rehearsal &amp; Performance</b><span class="sz" style="color:#6f5aa8">11~12장</span><span class="cfg">E — 폰트(Noto·Pretendard) · 컬러 그라디언트 · 템플릿 · 슬라이드마스터로 강의안 시각화 / R — 실전 연습과 피드백 적용</span><span class="sch">산출 — 템플릿 3종 + 리허설 기록. "첨이라도 10년을 해왔던 것처럼"</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">6축의 순서가 곧 강의 준비 순서: <b>메시지 → 몰입 → 자료 → 설계 → 시각화 → 연습</b></span>
+    <span class="r">출처 — 강사양성과정 원본 p008~p010</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>04</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">05</span><span class="lb">1부 · M — Message &amp; Branding</span></div>
+      <h1>메시지 정의 — 두 개의 질문과 <em class="c">페르소나</em></h1>
+      <div class="headsub">"무엇을 가르칠 것인가"보다 "어떤 문제를 해결할 것인가"를 먼저 답한다. 아래 네 페르소나는 실제 수강생이 이 두 질문에 답해 만든 결과다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">질문 1<small>무엇을</small></div>
+        <div class="ri">· <b>"무엇을 가르치고, 알려주고 싶으세요?"</b><br>· 답이 도구명이면(예: "ChatGPT 사용법") 아직 메시지가 아님</div></div>
+      <div class="role"><div class="rt">질문 2<small>누구의 문제를</small></div>
+        <div class="ri">· <b>"사람들의 어떤 문제를 해결하면 좋겠나요?"</b><br>· 이 답이 페르소나와 강의 범위를 결정</div></div>
+      <div class="stat6 a"><div class="n">1문장</div><div class="l">첫 10분 자기소개에 사용</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">두 질문에 대한 답 → 페르소나 (실제 산출 예시)</span><span class="sx">왼쪽이 문제 인식, 오른쪽이 그 인식에서 도출된 강사 정체성</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">데이터기반 문제해결 퍼실리테이터</b><span class="sz" style="color:#4266a3">인문학적 접근</span><span class="cfg">문제 인식 — "기술에 치중한 분석이 아닌 문제해결을 했으면 좋겠습니다"</span><span class="sch">→ 인문학적 접근의 데이터분석을 지향</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">AI 코디네이터</b><span class="sz" style="color:#2e8a5c">스마트워킹</span><span class="cfg">문제 인식 — "저로 인해 단순노동의 업무에서 벗어났으면 좋겠습니다"</span><span class="sch">→ AI 스마트워킹의 경험을 공유</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">아이디어 커뮤니케이터</b><span class="sz" style="color:#c38424">표현 지원</span><span class="cfg">문제 인식 — "아이디어는 있는데 표현하지 못하는 사람을 위해 대신 그려주고 싶습니다"</span><span class="sch">→ 아이디어를 커뮤니케이션하도록 도움</span></div>
+        <div class="agrow" style="border-left-color:#6f5aa8"><b class="ag">아이디어 아티스트</b><span class="sz" style="color:#6f5aa8">사업 전환</span><span class="cfg">문제 인식 — "가지고 있는 자원의 사업을 다른 관점으로 접근하여 사업을 전환시켜 주고 싶습니다"</span><span class="sch">→ 경험과 노하우를 아이디어로 전환</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">공공 강사의 재해석: 시장·수익이 아니라 <b>기관의 문제를 해결하는 강사</b>로 페르소나를 정의</span>
+    <span class="r">보조 도구 — Padlet(의견 수집) · flaticon.com(아이콘)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>05</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">06</span><span class="lb">1부 · A — Attention &amp; Storytelling</span></div>
+      <h1>메시지 자산 3종 — <em>명제 · 인용문 · 사례</em></h1>
+      <div class="headsub">강사는 트렌드와 기술을 공부한 뒤 느낀 바를 계속 문장으로 적어 자기 레퍼토리를 만든다. 아래 명제는 고정 목록이 아니라 실제로 축적해 강의에서 반복 사용하는 예시다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">① 명제 레퍼토리<small>내가 만든 문장</small></div>
+        <div class="ri">· "에이전트는 LLM과의 오케스트레이션이다"<br>· "AI 활용은 <b>업무를 이해하는 사람</b>이 전문가가 된다"<br>· "AI에는 교과서도 매뉴얼도 없다"<br>· "AI 구독료는 통신비처럼 자연스러워야 한다"</div></div>
+      <div class="role"><div class="rt">① 명제 레퍼토리 (계속)<small>강의 중 반복 사용</small></div>
+        <div class="ri">· "AI는 모든 일을 대체하지 않는다 — <b>업무 분해가 중요하다</b>"<br>· "프롬프트보다 맥락 — AI에게 나의 맥락을 이해시켜라"<br>· "폐쇄망도 AI 활용의 무대 — 밖에서 만들어 안으로 옮긴다"<br>· "브라우저를 재발견합시다" · "파이썬은 처음이어도 15분이면 된다"</div></div>
+      <div class="stat6 a"><div class="n">1문장</div><div class="l">공부한 뒤 반드시 남기는 것</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">② 인용문 · ③ 사례 — 명제를 뒷받침하는 재료</span><span class="sx">명제는 내 문장, 인용문은 권위, 사례는 현장</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(5,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">② 인용문 — 권위자의 말</b><span class="sz" style="color:#4266a3">몰입 유도</span><span class="cfg">아인슈타인 문제정의 — "1시간 중 55분은 문제 정의에" / Karim Lakhani(하버드) — "AI는 일자리를 대체하지 않는다. AI를 쓰는 사람이 쓰지 않는 사람을 대체한다"</span><span class="sch">매슬로우의 망치 — "If all you have is a hammer, everything looks like a nail" (1966, <i>The Psychology of Science</i>)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">③ 사례 — 강의를 편하게 만드는 현장 이야기</b><span class="sz" style="color:#2e8a5c">공감</span><span class="cfg">농촌진흥청 — 할아버지들이 갈겨 쓴 글씨를 직원들이 못 읽어 음성으로 받아 파싱. 기술이 아니라 현장의 불편에서 출발한 사례</span><span class="sch">공공 실명 사례 5건은 다음 장(07장)</span></div>
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">기술 과대포장 대비 사례</b><span class="sz" style="color:#b94a48">경계</span><span class="cfg">엘리자베스 홈즈(테라노스) — "나노테크놀로지·마이크로플루이딕스" 용어로 현혹, 실제 기술은 없었음. FTX·메이도프도 같은 구조</span><span class="sch">대비 — Transcript Glass: AI 음성 인식 + AR 디스플레이 <b>기존 기술 조합</b>으로 새 가치 창출</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">시각화 사례 5종 — 기본 통계의 힘</b><span class="sz" style="color:#c38424">도입 몰입</span><span class="cfg">인구피라미드 · 나이팅게일 로즈차트 · 순창 아토피 · 머니볼 · 지하철 유동인구 — "복잡한 AI나 머신러닝이 아니라 <b>기본적인 통계와 시각화만으로도 강력한 인사이트</b>"</span><span class="sch">→ 25장 앤스컴 콰르텟·심슨의 역설과 한 세트</span></div>
+        <div class="agrow" style="border-left-color:#6f5aa8"><b class="ag">미래 전망 서사 — 트랜지스터</b><span class="sz" style="color:#6f5aa8">전망 트리거</span><span class="cfg">"트랜지스터는 한때 획기적인 발견이었지만 현재는 모든 경제 영역에 스며들어 있다 — <b>AI도 공기처럼 당연한 존재가 될 것</b>" · "2025년의 하루는 2024년과 비슷할 것"</span><span class="sch">"2035년의 누구나 2025년의 모든 사람을 합친 것보다 더 많은 지적 역량을 활용" · "AI will not replace you, who using AI will"</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">혁신의 출처: <b>최첨단 기술이 아니라 적절한 활용</b> — 강사의 사례 선택도 같은 기준</span>
+    <span class="r">출처 — 강사양성과정 원본 p014 · 음성 구술 노트</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>06</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">07</span><span class="lb">1부 · A — Attention &amp; Storytelling</span></div>
+      <h1>공공 실명 사례 5건 — <em class="c">AI는 자격이 아니라 시도가 만든다</em></h1>
+      <div class="headsub">다섯 건 모두 비개발 직렬 공무원이 자기 업무의 반복 불편에서 출발했다. 강의 도입부에서 수강생 직군과 가장 가까운 사례 1건을 골라 쓴다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div class="stat6"><div class="n">800일</div><div class="l">남해군 · 1만 시간 혼자 코딩</div></div>
+      <div class="stat6 g"><div class="n">5개월</div><div class="l">광진구 · GenAI 첫 사용 후</div></div>
+      <div class="stat6 a"><div class="n">2시간 → 1분</div><div class="l">서울시청 · 코딩 0줄</div></div>
+      <div class="stat6"><div class="n">1만 5,000명</div><div class="l">군산시 · 누적 방문자</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">사례별 배경과 결과</span><span class="sx">출처를 함께 제시해야 수강생이 직접 검색해 확인할 수 있다</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">경남 남해군 이경수 주무관 — 「범피스」(범정부오피스)</b><span class="sz" style="color:#4266a3">간호직 출신</span><span class="cfg">보고서 편집의 반복 노동을 줄이려고 800일째 혼자 한글 자동화를 코딩. 클릭 한 번에 글머리표·서체·내어쓰기·줄간격·차트·회의명패까지 일괄 처리</span><span class="sch">행안부가 2023년부터 표준 도구로 배포 → 20여 기관 이식(외교부·병무청·인천·광주·제주시·서울교통공사). 현재 행안부 디지털정부혁신실 파견 · <i>정부혁신24 / 참여와혁신 2025.10</i></span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">서울 광진구 류승인 주무관 — 「kordoc」 · 「korean-law-mcp」</b><span class="sz" style="color:#2e8a5c">8급 7년차 · 경영학과</span><span class="cfg">소식지 「아차산메아리」 편집에 매호 200건 넘는 HWP를 받던 일행정직. 2024년 10월 GenAI를 처음 써본 5개월 만에 두 도구를 개발해 깃허브에 무료 공개</span><span class="sch">kordoc — HWP·HWPX·PDF를 AI가 읽는 마크다운으로 변환(한컴오피스 불필요) / korean-law-mcp — 법령·판례 <b>17만 5,064건을 MCP 서버 64개 도구로 통합</b>. 행안부 'AI 챔피언 블루' 인증 · <i>전자신문 2026.3.31</i></span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">서울시청 B 주무관 — 엑셀 → 공문서 서식 자동화</b><span class="sz" style="color:#c38424">코딩 0줄</span><span class="cfg">Claude에 업무 상황을 설명하고 파이썬 코드를 받아 프로그램을 직접 제작해 행정망에 공유. 처리 시간 2시간 → 1분</span><span class="sch"><i>노컷뉴스 · 뉴시스 2025.3.11 / 서울시 425건 사례집</i></span></div>
+        <div class="agrow" style="border-left-color:#6f5aa8"><b class="ag">군산시 「서무실록」 · 광주광역시 「AI 여비몬」</b><span class="sz" style="color:#6f5aa8">지자체</span><span class="cfg">서무실록 — 인사이동 시 인수인계 어려움을 해결하는 업무 매뉴얼 챗봇 / AI 여비몬 — 스마트폰 영수증 사진 한 장으로 출장비 자동 계산과 명세서 생성</span><span class="sch"><i>전자신문 2026.4.15</i></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">다섯 사례의 공통점: <b>비개발 직렬 · 자기 업무의 반복 불편에서 출발 · 결과물이 기관 밖으로 확산</b></span>
+    <span class="r">출처 — 통합교재 p611</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>07</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">08</span><span class="lb">1부 · S — Structure &amp; Tools</span></div>
+      <h1>자료조사 7단계 <em>①~④</em> — 딥리서치에서 권위자까지</h1>
+      <div class="headsub">"정보와 자료, 지식을 모으기 정말 힘들었던 시간이 있었습니다. 원하는 걸 검색하고 찾고 잘라 붙이던 시간. 이제는 한 번이면 끝납니다." 단, 딥리서치도 주제가 있어야 수집된다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1fr 1fr">
+      <div class="role"><div class="rt">딥리서치 조합 순서<small>하나만 쓰지 않는다</small></div>
+        <div class="ri">· Step 1 <b>Perplexity</b> (10~30개 출처, 매우 빠름) — 지형 파악<br>· Step 2 <b>ChatGPT · Claude</b> (50~200+개, 5~45분) — 정밀 보고서<br>· Step 3 <b>Grok</b> (138+개, X 실시간) — 여론 보완<br>· Step 4 <b>Skywork · Genspark</b> — 슬라이드·시트 산출물</div></div>
+      <div class="stat6"><div class="n">600개</div><div class="l">Skywork 최대 출처 · 인용 정확도 98.7%</div></div>
+      <div class="stat6 g"><div class="n">5~45분</div><div class="l">정밀 도구 소요 — 시간이 곧 품질</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">단계 ①~④</span><span class="sx">뒤로 갈수록 남들이 하지 않는 영역 — 강사의 차별점이 여기서 생긴다</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">① 자료조사</b><span class="sz" style="color:#4266a3">딥리서치</span><span class="cfg">작동 — 질문 분해 → 웹 자율 탐색(수십~수백 소스) → 교차 검증 후 인용 포함 보고서. 2025년 이후 모든 주요 LLM에 탑재됨</span><span class="sch">조건 — <b>주제가 있어야 수집된다.</b> 막연한 "AI 트렌드 알려줘"로는 안 나옴</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">② 최신 논문 리뷰</b><span class="sz" style="color:#2e8a5c">전문성의 분기점</span><span class="cfg">"논문은 일반인과 전문가를 가름하는 아주 좋은 도구"</span><span class="sch">arxiv · SciSpace · Google Scholar · Genspark</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">③ 원본 소스로 직접 들어간다</b><span class="sz" style="color:#c38424">2차 정보 회피</span><span class="cfg">"누구나 알고 있는 서비스나 사이트를 알려주는 일보다, 좀 더 깊이 있는 연구를 하여 전달하는 강사가 되려면"</span><span class="sch">aiagentsdirectory.com/landscape 등 원본 랜드스케이프</span></div>
+        <div class="agrow" style="border-left-color:#6f5aa8"><b class="ag">④ 권위자에게 직접 접속</b><span class="sz" style="color:#6f5aa8">1차 소스</span><span class="cfg">권위자들의 SNS나 블로그에 직접 들어가 서치한다. AI사 공식 계정·홈페이지 소식은 쓰레드·X로 제공됨</span><span class="sch">X · Threads · Instagram · LinkedIn · Facebook · 자체 블로그 · AI타임즈</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">딥리서치 사용 조건: <b>빠른 것 → 정밀한 것 → 산출물</b> 순으로 조합. 단일 도구 사용은 비효율</span>
+    <span class="r">출처 — 강사양성과정 원본 p018~p022 · 통합교재 p031 (2026.04 기준)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>08</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s9">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">09</span><span class="lb">1부 · S — Structure &amp; Tools</span></div>
+      <h1>자료조사 7단계 <em>⑤~⑦</em> — 쉬운 설명 · 큐레이션 · <em class="c">지식창고</em></h1>
+      <div class="headsub">강사의 핵심 역량은 알게 된 지식을 쉽고 이해하기 쉬운 형태로 도식화하는 것이다. ⑤는 그 재료를 모으는 단계이고, ⑦은 모은 것을 자산으로 바꾸는 단계다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">⑤ 어려운 걸 쉽게 설명하기<small>재료 수집처</small></div>
+        <div class="ri">· setosa.io/ev — 머신러닝·딥러닝 시각 이해 · distill.pub — 그래픽 논문<br>· playground.tensorflow.org — 딥러닝 애니메이션 · paperswithcode.com<br>· cs231n.stanford.edu · aikorea.org/cs231n · 모두를 위한 딥러닝</div></div>
+      <div class="role"><div class="rt">⑥ 큐레이터의 역할<small>도구 탐색 일상화</small></div>
+        <div class="ri">· producthunt.com · huggingface.co · lifearchitect.ai<br>· aitoolsarena.com · topapps.ai · saas.relate.kr · reviewinsight.blog<br>· "쏟아지는 AI의 트렌드를 <b>먼저 선점</b>하고 탐색하는 일을 일상화"</div></div>
+      <div class="stat6 a"><div class="n">지식 그래프</div><div class="l">⑦ 수집물의 최종 형태</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">⑦ 지식창고 — 수집한 자료를 정리할 곳</span><span class="sx">모으기만 하고 정리하지 않으면 재사용 시점에 찾지 못한다</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">캡처</b><span class="sz" style="color:#4266a3">화면 보존</span><span class="cfg">윈도우 캡처 · 알캡처 · ShareX. 도구 화면은 반년이면 바뀌므로 캡처 시점 기록이 필요</span><span class="sch">규칙 — 캡처는 원본 링크 메모와 한 세트</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">메모 · 위키</b><span class="sz" style="color:#2e8a5c">연결</span><span class="cfg">Obsidian · Notion · Slash. 링크로 문서를 연결해 지식 그래프 형태로 축적</span><span class="sch">→ 강사 본인의 NotebookLM 소스가 됨 (17장)</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">공개 채널</b><span class="sz" style="color:#c38424">축적의 강제</span><span class="cfg">티스토리 등 블로그 · YouTube Studio. 공개를 전제로 정리하면 정리 품질이 올라감</span><span class="sch">→ 퍼스널 브랜딩(M 축)과 직결</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">모듈 라이브러리</b><span class="sz" style="color:#141b28">강의 자산</span><span class="cfg">주제별(모델·도구·사례·정책)로 분류한다. 강의별로 나누지 않는다. 성공한 프롬프트는 입력·출력 예시와 한 세트로 보관</span><span class="sch">→ 실습 모듈 100선이 이 형태 (34장)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">강사의 핵심 역량: <b>지식을 도식화하는 것</b> — AI가 도와주지만, 내 이해가 정확해야 AI도 잘 그린다</span>
+    <span class="r">출처 — 강사양성과정 원본 p023~p026 · 음성 구술 노트</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>09</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">10</span><span class="lb">1부 · T — Training Design</span></div>
+      <h1>커리큘럼 설계 — <em>모듈화</em>와 구성 프롬프트</h1>
+      <div class="headsub">커리큘럼을 매번 새로 만들지 않는다. 모듈로 잘라 라이브러리에 넣고, 발주 요건이 오면 조합한다. 아래는 실제 사용하는 커리큘럼 구성 프롬프트 전문이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1fr">
+      <div class="role"><div class="rt">커리큘럼 구성 프롬프트 — 전문<small>그대로 복사해 사용</small></div>
+        <div class="ri">{강의주제}에 대해서 {수강생}에 맞는 아래와 같은 내용을 포함하는 커리큘럼 짜주세요<br>· 수강대상의 구체화(난이도 파악) &nbsp;· 강의주제와 목표 구체화<br>· <b>시간단위 시간표: 모듈명, 세부학습내용(4줄 줄바꿈 불릿), 학습방법, 학습도구</b><br>· 시간별 학습방법(실습·강의안·이론) &nbsp;· 활용툴 구체적 프로그램 기능(키워드화)<br>· <b>실습데이터 예시(가상데이터 생성)</b> &nbsp;· 강의산출물(팀/개인 결과산출물)<br>· 강의게시판(Notion, Slash, Padlet) &nbsp;&nbsp;|&nbsp;&nbsp; {강의주제} = &nbsp;&nbsp; {수강생} =</div></div>
+      <div class="stat6 a"><div class="n">60~90분</div><div class="l">모듈 1개 = 활동 1개</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">프롬프트의 각 항목이 강제하는 것</span><span class="sx">항목을 빼면 AI가 일반론으로 답한다 — 항목 자체가 설계 규율</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">수강대상 구체화 · 난이도 파악</b><span class="sz" style="color:#4266a3">먼저 정할 것</span><span class="cfg">대상이 정해지지 않으면 도구 선택도 난이도도 정해지지 않는다. AI 미경험(★) / 실무자(★~★★) / 파워유저(★★~★★★)</span><span class="sch">→ 난이도 사다리 L1~L5로 배치 (28장)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">활용툴을 기능 키워드까지 구체화</b><span class="sz" style="color:#2e8a5c">도구 병기</span><span class="cfg">"ChatGPT 활용"이 아니라 "파일 업로드 → 고급 데이터 분석 → 차트 해석 요청"처럼 기능 단위로 적는다</span><span class="sch">→ 활동 중심 분류, 도구는 병기 (간지 04)</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">실습데이터 예시 — 가상데이터 생성</b><span class="sz" style="color:#c38424">공공 필수</span><span class="cfg">실제 민원·인사 데이터를 쓸 수 없으므로 가상 데이터를 먼저 만든다. 이것이 보안 문제의 기본 회피 경로</span><span class="sch">→ Receive Code, Run Local (29장)</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">강의산출물 · 강의게시판</b><span class="sz" style="color:#141b28">마무리 조건</span><span class="cfg">산출물을 미리 정의해야 수업 품질 편차가 줄어든다. 게시판(Notion · Slash · Padlet)은 산출물 제출과 공유 채널</span><span class="sch">원칙 — 모듈이 끝나면 <b>학습자 손에 뭔가가 남아야 한다</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">모든 모듈에 동일한 흐름을 강제: <b>문제정의 → 도구선정 → 결과물</b></span>
+    <span class="r">출처 — 강사양성과정 원본 p027~p030</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>10</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s11">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">11</span><span class="lb">1부 · E — Engagement &amp; Visuals</span></div>
+      <h1>강의안 시각화 <em>10원칙</em></h1>
+      <div class="headsub">강의안 품질은 디자인 감각이 아니라 템플릿 운영 규율에서 나온다. 아래 열 개는 감각 없이도 일정 수준을 내기 위한 규칙이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">5배</div><div class="l">슬라이드 마스터의 시간 절약</div></div>
+      <div class="stat6 g"><div class="n">10배</div><div class="l">단축키의 시간 절약</div></div>
+      <div class="stat6 a"><div class="n">템플릿 3개</div><div class="l">보유하고 돌려쓰기</div></div>
+      <div class="role"><div class="rt">폰트·아이콘 고정<small>선택을 없앤다</small></div>
+        <div class="ri">· 폰트 — <b>Noto 계열 · Pretendard 계열</b> (파일 저장이 잘 됨). Google Fonts<br>· 아이콘 — 일관성이 생명. PPT 기본 아이콘도 훌륭. flaticon.com</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">10원칙 — 제작 순서대로</span><span class="sx">"첫째도 모방, 둘째도 모방, 셋째도 모방"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">① 모방 · ② 템플릿 3개 · ③ 슬라이드 마스터</b><span class="sz" style="color:#4266a3">기반</span><span class="cfg">우수 레퍼런스를 빠르게 흡수한다 — 구글 검색 · 미리캔버스 · 캔바 · 망고보드. 템플릿 3개를 보유해 돌려쓰고, 슬라이드 마스터로 반복 작업을 없앤다</span><span class="sch">슬라이드 마스터 = 시간 5배 절약</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">④ 단축키 · ⑩ 캡처 프로그램</b><span class="sz" style="color:#2e8a5c">속도</span><span class="cfg">Shift+Ctrl+C / Shift+Ctrl+V(서식 복사·붙여넣기), 빠른 실행 도구 모음 등록. 캡처는 ShareX</span><span class="sch">단축키 = 시간 10배 절약</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">⑤ 그라디언트 · ⑥ 흑백 · ⑦ 폰트 · ⑧ 아이콘</b><span class="sz" style="color:#c38424">시각 규칙</span><span class="cfg">컬러를 써야 한다면 그라디언트(구글 검색 '컬러 팔레트'). 강박적으로 색을 통일한다. <b>자신 없으면 흑백, 자신 없으면 심플</b></span><span class="sch">폰트 Noto · Pretendard / 아이콘 flaticon</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">⑨ 레이아웃 하이어러키</b><span class="sz" style="color:#141b28">전달력</span><span class="cfg">레이아웃에 강박증이 될 것. <b>강의명 → 대제목 → 중제목 → 소제목</b> 위계만 확실히 하면 전달력이 올라간다</span><span class="sch">도식화 보조 — Napkin · Mermaid · Infographic</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">강의안 품질의 결정 요인: <b>디자인 감각이 아니라 템플릿 운영 규율</b></span>
+    <span class="r">출처 — 강사양성과정 원본 p031</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>11</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s12">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">12</span><span class="lb">1부 · R — Rehearsal &amp; Performance</span></div>
+      <h1>리허설 — <em>반복 연습</em>과 강사의 기술 스택</h1>
+      <div class="headsub">전달력은 재능이 아니라 반복의 결과다. 그리고 강사는 자기 기술 스택을 직접 깊이 파본 경험이 있어야 한다. 그 경험이 곧 강의의 재료가 된다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1fr">
+      <div class="role"><div class="rt">연습의 근거 — 인용 재료<small>A 축과 연결</small></div>
+        <div class="ri">· 마이클 조던 — "나는 계속 실패했다. 그래서 나는 성공할 수 있었다" (9,000번 이상 슛 실패, 300경기 이상 패배, 26번 결정적 슛 실패)<br>· 다빈치 — "끝없는 노력 없이는 결코 아무것도 이룰 수 없다" (시체 30구 이상 해부)<br>· 피카소 — "<b>영감은 존재한다. 하지만 그것은 일을 하고 있을 때만 찾아온다</b>" (작품 5만 점, 하루 3점)</div></div>
+      <div class="stat6 a"><div class="n">10년처럼</div><div class="l">"첨이라도 10년을 해왔던 것처럼"</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">리허설에서 점검하는 것 · 강사의 기술 스택</span><span class="sx">말하기 흐름 · 사례 배치 · 시간 배분을 반복 점검</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(3,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">전일 리허설 — 화면 변경 확인</b><span class="sz" style="color:#4266a3">필수</span><span class="cfg">도구 화면과 정책은 강의 전날에도 바뀐다. 강의안 캡처와 실제 화면이 다르면 해당 캡처를 교체하거나 구두로 안내</span><span class="sch">→ 장애 유형별 대응 절차 (36장)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">강사 본인의 기술 스택 심화</b><span class="sz" style="color:#2e8a5c">재료 생산</span><span class="cfg">직접 파본 경험이 강의 재료가 된다 — 웹페이지 3D 스크럽 애니메이션, 미니 하네스 제작, 브라우저 재발견 테스트 등</span><span class="sch">"강사는 기능을 외우는 사람이 아니라 <b>기술이 어디서 실행되고 무엇과 연결되는지</b> 설명할 수 있어야 한다"</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">수강생(예비 강사)의 도달 단계</b><span class="sz" style="color:#c38424">3단계</span><span class="cfg">① 알려준 모듈을 직접 해본다 → ② 자기만의 모듈로 변형한다 → ③ 스스로 새 모듈을 개발한다</span><span class="sch">→ 2~3일 강사양성 과정의 마무리 = 모듈 조립 실습 + 시강</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">1부 결론 — 강사의 자산 4종: <b>메시지 1문장 · 레퍼토리 3종 · 모듈 라이브러리 · 템플릿 3개</b></span>
+    <span class="r">출처 — 강사양성과정 원본 p033 · 음성 구술 노트</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>12</b> / 36</span></div>
+</section>
+<section class="slide" id="s12t">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">13</span><span class="lb">1부 · 강사</span></div>
+      <h1>강사의 <em>상비 도구</em> — 시연 · 수집 · 제작</h1>
+      <div class="headsub">실제 강의에서 반복 사용하는 도구 목록이다. 시연 도구는 2부 원리 장에서, 수집 채널은 08장 자료조사 루틴에서, 제작 도구는 09장 지식창고와 11장 시각화 원칙에서 사용 시점이 정해진다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">브라우저 2종</div><div class="l">원리 시연 — 설치·로그인 불요</div></div>
+      <div class="stat6 g"><div class="n">채널 4곳</div><div class="l">수집 — 08장 ④ 권위자 접속</div></div>
+      <div class="stat6 a"><div class="n">프로그램 5종</div><div class="l">제작·진행 — 캡처·확대·도식·정리</div></div>
+      <div class="role"><div class="rt">이 덱과의 연결<small>사용 시점</small></div>
+        <div class="ri">· 시연 2종 — <b>15장 LLM 원리 · 22장 RAG</b> 설명 시 화면에 띄움<br>· 도식 도구 — "강사의 핵심 역량 = 도식화"(09장)의 실행 수단</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">도구별 용도와 연계 장</span><span class="sx">전부 무료 또는 무료 범위에서 강의 사용 가능</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">원리 시연 — 임베딩 프로젝터 · 트랜스포머 익스플레이너</b><span class="sz" style="color:#4266a3">브라우저</span><span class="cfg">projector.tensorflow.org — 임베딩 공간을 3D로 회전·탐색, "문장이 숫자 벡터가 된다"를 화면으로 확인(14·22장) / transformer-explainer(poloclub) — GPT-2가 브라우저에서 실제 구동, attention·다음 토큰 확률을 실시간 시각화(15장)</span><span class="sch">설치·로그인 불요 — 강의장에서 즉시 시연</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">수집 채널 — lifearchitect · AI News · Threads · X</b><span class="sz" style="color:#2e8a5c">일상 루틴</span><span class="cfg">lifearchitect.ai — 모델 지형·파라미터 정리(09장 큐레이션 목록과 동일) / artificialintelligence-news.com — 영문 AI 뉴스 / Threads — <b>'aithreads' 검색</b> / X — 대표 빅테크·AI업체 공식 계정 팔로우</span><span class="sch">AI사 공식 소식은 Threads·X로 제공됨 — 08장 ④의 실전 목록</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">화면 · 도식 — ShareX · ZoomIt · Excalidraw</b><span class="sz" style="color:#c38424">진행 보조</span><span class="cfg">ShareX — 화면 캡처(원본 링크 메모와 한 세트) / ZoomIt — 강의 중 화면 확대·펜 메모 / Excalidraw — 도식도 제작, 이 덱의 손그림 도식 원본 제작 도구</span><span class="sch">도식 먼저 그리고 슬라이드는 나중 — 11장 시각화 원칙과 연결</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">정리 · 창고 — Notion · LLM 위키</b><span class="sz" style="color:#141b28">지식창고</span><span class="cfg">Notion — 강의 요약·준비자료 정리 / LLM 위키 — 강의안·재현 기록을 지식 그래프로 축적</span><span class="sch">09장 ⑦ 지식창고의 실행 형태 · 축적본이 NotebookLM 소스가 됨(17장)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">도구함의 기준: <b>시연은 브라우저에서 즉시, 수집은 매일, 도식·창고는 강의 자산으로 축적</b></span>
+    <span class="r">출처 — 강사 실사용 목록 · 2026.07 기준</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>13</b> / 36</span></div>
+</section>
+<section class="slide key" id="s13">
+  <div class="ktop">
+    <span class="kt1">생성형AI 강사양성과정 이론편<small>GENERATIVE AI INSTRUCTOR</small></span>
+    <span class="kt2">2부 · 기술 구조</span>
+  </div>
+  <div class="khdr">
+    <div class="keyebrow">2부 · 기술 구조 · 간지 02</div>
+    <div class="ktitle">프롬프트는 AI가 보는 것 중 하나에 불과하다</div>
+  </div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">02</div>
+    <div class="ktxt">
+      <h2>강사는 기능을 외우는 사람이 아니라<br>기술이 <em>어디서 실행되고 무엇과 연결되는지</em> 설명하는 사람이다</h2>
+      <p>수강생의 질문은 기능이 아니라 구조에서 나온다. "내부 문서를 넣어도 되나요", "왜 없는 논문을 만들어내나요", "우리 기관 서버에 깔 수 있나요". 이 질문에 답하려면 <b>모델·컨텍스트·검색·도구·실행 환경이 어떻게 연결되는지</b>를 알아야 한다.</p>
+      <p>2부는 그 연결 구조를 도식으로 다룬다. 밸류체인에서 강사의 자리와 거시·미시(14장), LLM 원리와 환각(15장), 컨텍스트 엔지니어링(16~17장), 에이전트·하네스(18~21장), RAG·MCP(22~23장), 백엔드와 API 키(24장) 순이다.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" id="s14">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">14</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>AI 밸류체인과 강사의 자리 — <em>고속도로</em>와 <em class="c">골목길</em></h1>
+      <div class="headsub">AI 산업은 네 구간으로 나뉘고, 공공 강사의 자리는 세 번째인 활용단이다. 같은 구분을 정책 언어로 옮기면 국가가 까는 고속도로와, 그 고속도로가 닿지 못하는 골목길이 된다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1.45fr 1fr">
+      <div class="stat6"><div class="n">① 기반</div><div class="l">GPU · 데이터센터 · 에너지</div></div>
+      <div class="stat6 g"><div class="n">② 개발</div><div class="l">파운데이션 모델 · 딥러닝</div></div>
+      <div class="role"><div class="rt">③ 활용 — 우리의 자리<small>AI 오케스트레이션</small></div>
+        <div class="ri">· LLM에 <b>정보를 가져오는 촉수</b>와 <b>액션을 하는 촉수</b>를 결합<br>· "에이전트는 LLM과의 오케스트레이션이다" — 이 조합을 가르치는 것이 강사의 역할</div></div>
+      <div class="stat6 a"><div class="n">④ 영향</div><div class="l">교육 · 사회 · 산업 · 고용</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">구간별 취급과 거시·미시 두 축</span><span class="sx">밸류체인 전 구간이 강의 '재료'로는 쓰인다 — 단, 실습 대상은 ③ 활용단뿐</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#93a1b3"><b class="ag">① 기반 · ② 개발단</b><span class="sz" style="color:#93a1b3">배경 설명</span><span class="cfg">GPU·데이터센터·에너지 / 파운데이션 모델·LLM 개발. 트랜스포머 원리·파인튜닝·증류·LoRA가 여기 속함(난이도 L5)</span><span class="sch">강의 취급 — 3분 이내. 실습은 시연 수준 (28장)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">③ 활용단 — AI 오케스트레이션 · ④ 영향 끝단</b><span class="sz" style="color:#2e8a5c">실습 대상 전부</span><span class="cfg">③ 모델에 무엇을 연결해 어떤 업무를 처리할지 설계하는 구간. 실습 모듈 100선 전체가 여기 속함 / ④ 교육·사회·산업·의료·고용에 미치는 영향 — 미래 특강·인문교양</span><span class="sch">③ 과정의 본체 · ④ 도입부 트리거 재료(A 축)</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">거시 축 — 소버린 AI / MACRO</b><span class="sz" style="color:#4266a3">국가</span><span class="cfg">"거시적 축은 국가가 전국에 <b>고속도로를 까는 작업</b>입니다. 소버린 AI · GPU 인프라 · 파운데이션 모델 · 공공 공통기반." 하드웨어 자산 확보, K-AI 파운데이션 모델, 조선·제조·방산·식량 보안을 AX와 결합해 역수출</span><span class="sch">주체 — 정부·대기업·구축업체. 실무자 개인이 통제할 수 없음</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">미시 축 — 아래에서부터의 혁신 / MICRO</b><span class="sz" style="color:#c38424">실무자 · 실습 대상</span><span class="cfg">"미시적 축은 그 고속도로가 <b>결코 닿지 못하는 작은 골목길의 문제들</b>입니다. 대규모 시스템이 행정 전반의 균형적 효율을 추구하는 동안 — 현장에는 반복적으로 발생하는 세밀한 불편과 불합리가 쌓입니다"</span><span class="sch">"<b>손끝에서 벌어지는 전환의 문제</b>" · 07장 실명 사례 5건이 전부 이 축</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">실습 대상 기준: <b>실무자가 결재 없이 수행 가능한 반복 업무</b> — 로컬 AI 설치 자체가 아니라 업무 흐름이 바뀌어야 혁신</span>
+    <span class="r">"진정한 소버린 AI는 모델 자체가 아니라, 이미 작동하는 국가적 자원들과 연계될 때" · 통합교재 p612 · 음성 구술 노트 도식 1</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>14</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s15">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">15</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>LLM 원리 — <em>다음 토큰 예측</em>과 <em class="c">환각</em></h1>
+      <div class="headsub">"왜 없는 논문을 만들어내나요"는 강의마다 나오는 질문이다. 답은 구조에 있다. LLM은 지식 데이터베이스가 아니라 다음 토큰을 예측하는 확률 모델이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">TOKEN</div><div class="l">모델이 다루는 최소 텍스트 단위<br>한글은 대체로 1~2글자 = 1토큰</div></div>
+      <div class="stat6 g"><div class="n">CONTEXT<br>WINDOW</div><div class="l">한 번에 다룰 수 있는 토큰 수<br>GPT-4 기본 8K · Gemini 1M 수준</div></div>
+      <div class="stat6 a"><div class="n">ATTENTION</div><div class="l">각 토큰이 다른 토큰에<br>얼마나 주목할지 결정하는 메커니즘</div></div>
+      <div class="role"><div class="rt">HALLUCINATION<small>환각</small></div>
+        <div class="ri">· "사실과 다른 내용을 그럴듯하게 생성하는 현상.<br>· <b>확률 기반 모델의 구조적 한계로, 완전 제거는 불가능</b>"</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">원리와 트랜스포머 파이프라인</span><span class="sx">입력 예문 — "행정 업무에 생성형 AI를 활용하면"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">원리 — 다음 토큰 예측의 누적</b><span class="sz" style="color:#4266a3">확률 모델</span><span class="cfg">"모든 문장을 작은 단위(토큰)로 쪼갠 뒤, 지금까지의 맥락을 보고 가장 가능성 높은 다음 토큰을 반복적으로 생성하는 방식임. 이 과정이 수십억~수조 개 파라미터 규모에서 일어나기에, 단순한 확률 예측이 인간 수준의 언어·추론·창작처럼 보이는 결과를 만들어냄"</span><span class="sch">결론 — LLM은 <b>"세상에 대한 압축된 통계 모델"</b></span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">트랜스포머 4단계</b><span class="sz" style="color:#2e8a5c">도식</span><span class="cfg">① 토크나이제이션 [행정][업무][에][생성형][AI][를][활용][하면] → ② 임베딩: 각 토큰을 수백~수천 차원의 수치 벡터로 → ③ 트랜스포머: Self-Attention으로 토큰 간 관계를 수십 층 반복 → ④ 디코딩: 다음 토큰의 확률 분포 → 샘플링 → 문장 생성</span><span class="sch">② 임베딩은 RAG의 벡터화와 같은 원리 (22장)</span></div>
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">환각이 생기는 이유</b><span class="sz" style="color:#b94a48">수강생 질문 1순위</span><span class="cfg">모델 안에 사실을 저장한 데이터베이스가 없다. 학습한 문장의 패턴으로 다음 토큰을 이어 붙일 뿐이므로, 존재하지 않는 논문 제목도 <b>형식만 정확하게</b> 생성된다. 학습 데이터가 적은 주제(최신 소식·지역 정보·기관 내부 규정)에서 발생 빈도가 올라간다</span><span class="sch">감소 수단 — 소스 지정(17장) · RAG(22장) · 웹검색 결합. <b>제거가 아니라 감소</b></span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">실무 시사점</b><span class="sz" style="color:#141b28">강사가 반복할 문장</span><span class="cfg">"<b>LLM은 지식 데이터베이스가 아님. '확률적으로 그럴듯한' 답을 만드는 도구임.</b>"</span><span class="sch">"따라서 <b>사실 검증과 출처 확인은 언제나 사용자의 몫</b>" — 수치·인명·법령은 사람이 원문 대조</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">환각 대응의 순서: <b>소스 지정 → RAG → 사람의 원문 대조</b> — 구조적 한계이므로 완전 제거를 약속하면 안 된다</span>
+    <span class="r">출처 — 통합교재 p008 (LLM 원리 · 트랜스포머 파이프라인)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>15</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s16">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">16</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1><em>Context Engineering</em> — 프롬프트 다음 단계</h1>
+      <div class="headsub">"뭘 물어볼까"에서 "뭘 보여줄까"로. 프롬프트를 잘 쓰는 시대가 지나고, AI에게 보여주는 맥락 전체를 설계하는 시대가 열렸다. 강사가 프롬프트 기법만 가르치면 3년 전 강의가 된다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">2022~23</div><div class="l">Prompt Engineering<br>"잘 물어보기" · 기법 암기</div></div>
+      <div class="stat6 g"><div class="n">2024</div><div class="l">Agentic Workflow<br>"도구 연결하기" · 실행 루프</div></div>
+      <div class="stat6 a"><div class="n">2025~26 NOW</div><div class="l">Context Engineering<br>"뭘 보여줄까" · 맥락 설계</div></div>
+      <div class="role"><div class="rt">핵심 전환<small>병목의 이동</small></div>
+        <div class="ri">· <b>"모델 성능은 충분해짐. 병목은 이제 프롬프트가 아니라 맥락임."</b><br>· 안드레이 카파시 — "Context window에 <b>적절한 정보를 적절한 순간에 채우는 기술</b>이다"</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">Context Window의 8대 구성요소 — AI가 보는 것 = AI의 한계</span><span class="sx">토큰 한도 안에 들어가는 모든 것. 이 8가지가 합쳐진 것이 AI가 실제로 "보는" 전부다</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">01 System Prompt · 06 Conversation</b><span class="sz" style="color:#b94a48">기본</span><span class="cfg">System Prompt — 역할 · 규칙 · 제약 조건 · 응답 형식 지정 / Conversation — 현재 대화 맥락 · 이전 메시지 히스토리</span><span class="sch">→ 흔히 "프롬프트"라 부르는 것은 이 둘뿐</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">02 Memory · 08 User Preferences</b><span class="sz" style="color:#4266a3">누적</span><span class="cfg">Memory — 과거 대화에서 학습한 사용자 정보 · 선호 / User Preferences — 톤 · 포맷 · 언어 · 전문 분야 설정</span><span class="sch">→ 한 번 세팅하면 매번 안 써도 됨</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">03 Skills · Rules · 07 Files · Artifacts</b><span class="sz" style="color:#2e8a5c">주입</span><span class="cfg">Skills·Rules — 사용자 정의 행동 패턴 · 반복 워크플로우 / Files·Artifacts — 업로드 파일 · 코드 · 이미지 · 스프레드시트</span><span class="sch">→ 강의안 모음이 곧 맥락 자산</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">04 MCP · Tools · 05 RAG · Knowledge</b><span class="sz" style="color:#c38424">연결</span><span class="cfg">MCP·Tools — 외부 서비스 연결(Slack · Drive · DB · API) / RAG·Knowledge — 문서 · DB 검색 기반 지식 주입</span><span class="sch">→ 22~23장에서 상세히</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t"><b>"프롬프트는 그중 하나에 불과함"</b> — 입문자는 Project 지식 · Memory · MCP 연결을 세팅하면 프롬프트가 짧아져도 된다</span>
+    <span class="r">출처 — 통합교재 p020 (AI TREND)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>16</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s17">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">17</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>Source-Grounded AI — <em>내 문서가 곧 AI가 되는</em> 구조</h1>
+      <div class="headsub">소스를 지정하면 AI가 그 안에서만 작동한다. 코딩이 필요 없고 세팅이 10분 이내라, 컨텍스트 엔지니어링을 수강생이 가장 쉽게 체험하는 입구다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">작동 원리<small>3단계</small></div>
+        <div class="ri">· <b>소스 업로드 → AI 작동 범위 한정 → 출처 기반 응답</b><br>· 입력 — PDF 정책문서 · 법령·지침 · 연구보고서 · 회의록 · 영상·오디오·URL<br>· 출력 — 오디오 요약(팟캐스트) · 학습 가이드 · FAQ 봇 · 브리핑 · 연표 · 출처 응답</div></div>
+      <div class="role"><div class="rt">Before / After<small>환각 대비</small></div>
+        <div class="ri">· Before — "이 보고서 요약해줘" → 일반 지식으로 답변 (<b>환각 위험</b>)<br>· After — 소스 5건 업로드 → <b>그 안에서만 답변 + 출처 번호 표기</b></div></div>
+      <div class="stat6 a"><div class="n">10분</div><div class="l">세팅 소요 · 코딩 불필요</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">같은 패턴, 다른 도구 — "도구는 달라도 구조는 동일함"</span><span class="sx">모두 Context Engineering 원리의 가장 쉬운 실현 형태</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(3,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">NotebookLM (Google · 플래그십)</b><span class="sz" style="color:#4266a3">공공 1순위</span><span class="cfg">PDF · Google 문서 · 슬라이드 · 웹페이지 링크 · 유튜브 URL 업로드 → 팟캐스트 · FAQ · 스터디 가이드 · 플래시카드 · 퀴즈 자동 생성. 답변 시 인라인 인용으로 출처 표시</span><span class="sch">공공 적용 — <b>정책 문서 50건 → 즉시 질의응답 가능한 정책 도우미</b></span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">Claude Projects · ChatGPT Projects · Perplexity Spaces</b><span class="sz" style="color:#2e8a5c">동일 구조</span><span class="cfg">Claude Projects — 프로젝트 지식 + Memory + MCP 연결 기반 응답 / ChatGPT Projects·Custom GPTs — 파일 업로드 + Knowledge 기반 맞춤 에이전트 / Perplexity Spaces — 소스 큐레이션 리서치 공간</span><span class="sch">공공 적용 — 법령·지침 PDF → <b>근거 조항 번호까지 포함된 답변</b></span></div>
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">한계와 전제</b><span class="sz" style="color:#b94a48">강사 고지 사항</span><span class="cfg">노트북 단위로만 소스를 관리해 여러 노트북을 넘나드는 통합 조회는 어려움 · 모델 오류(환각) 가능성은 여전히 존재 · <b>업로드한 문서의 품질·형식이 성능에 큰 영향</b></span><span class="sch"><b>민감 데이터는 로컬·기관 전용 RAG로 분리 운영</b> (22장)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">환각 대응의 1차 수단: <b>소스 지정으로 AI 작동 범위를 한정</b> — 출처 추적 가능 + 조직 전용 지식 AI 즉시 구축</span>
+    <span class="r">출처 — 통합교재 p021~p022 · 오픈소스 대안 Dify · LangChain · Flowise · AnythingLLM</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>17</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s7x">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">18</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>에이전트 — LLM에 <em>촉수</em>를 결합한 구조</h1>
+      <div class="headsub">LLM은 단어들의 조합으로 대답한다. 수많은 인간의 글을 학습한 노하우로 그럴듯한 답을 내지만, <b>학습한 시점의 데이터만 가지고 있고 손발이 없다.</b> 왼쪽 촉수가 눈(정보 인풋)을, 오른쪽 촉수가 손발(액션 아웃풋)을 붙인다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s7x-main" id="netmap">
+    <svg class="wires" id="wires8" style="z-index:1"></svg>
+    <div class="npanel" id="np1" style="grid-column:1;grid-row:1">
+      <div class="nh"><span class="dot" style="background:#b94a48"></span>정보 촉수 · 문서<small>INPUT</small></div>
+      <div class="nchips"><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">외부문서 · 파일 첨부</span><span class="chip">RAG — 청크→임베딩→벡터DB 검색</span><span class="chip">근거 쪽수 인용</span></div>
+    </div>
+    <div class="npanel" id="np2" style="grid-column:1;grid-row:2">
+      <div class="nh"><span class="dot" style="background:#4266a3"></span>정보 촉수 · 웹 · 데이터<small>INPUT</small></div>
+      <div class="nchips"><span class="chip" style="background:#e9eef7;border-color:rgba(66,102,163,.55);color:#2f4c85;font-weight:800">웹서치</span><span class="chip">API · 외부 데이터</span><span class="chip">DB 조회</span><span class="chip">공공데이터포털</span></div>
+    </div>
+    <div class="nmidcol">
+      <div class="npanel" id="np6">
+        <div class="nh"><span class="dot" style="background:#6f5aa8"></span>컨텍스트 · 지침<small>GUIDE</small></div>
+        <div class="nchips"><span class="chip" style="background:#eeeaf6;border-color:rgba(111,90,168,.5);color:#5a4694;font-weight:800">시스템 프롬프트</span><span class="chip">지침·가이드 문서</span><span class="chip">스킬 · 규칙</span></div>
+      </div>
+      <div class="npanel" id="np3">
+        <div class="nh"><span class="dot" style="background:#2e8a5c"></span>컨텍스트 · 기억<small>MEMORY</small></div>
+        <div class="nchips"><span class="chip" style="background:#e7f1ea;border-color:rgba(46,138,92,.5);color:#1f6644;font-weight:800">메모리 — 대화 기록</span><span class="chip">프로젝트 지식</span></div>
+      </div>
+    </div>
+    <div class="nhubwrap"><div class="nethub" id="nethub">
+      <span class="k">AGENT</span>
+      <span class="t">LLM<br>추론 · 멀티모달</span>
+      <span class="s">정보 인풋 + 액션 아웃풋<br>촉수의 <b>결합 = 에이전트</b><br>손발은 촉수가 만든다</span>
+    </div></div>
+    <div class="npanel" id="np4" style="grid-column:3;grid-row:1">
+      <div class="nh"><span class="dot" style="background:#c38424"></span>액션 촉수 · 프로그램<small>ACTION</small></div>
+      <div class="nchips"><span class="chip" style="background:#f7efe0;border-color:rgba(195,132,36,.55);color:#8f5f14;font-weight:800">파이썬 · Node.js</span><span class="chip">외부 프로그램 · 레거시 연결</span><span class="chip">엑셀 · 문서 생성</span></div>
+    </div>
+    <div class="npanel" id="np5" style="grid-column:3;grid-row:2">
+      <div class="nh"><span class="dot" style="background:#141b28"></span>액션 촉수 · OS · 확장<small>ACTION</small></div>
+      <div class="nchips"><span class="chip" style="background:#e6e9ee;border-color:rgba(20,27,40,.5);color:#141b28;font-weight:800">PC 명령 제어(OS) · bash</span><span class="chip">에이전트를 API로 호출</span><span class="chip">피지컬 AI</span></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">작동 — <b>① 목표·권한 지정 → ② 촉수(도구) 호출 → ③ 결과 재입력 → ④ 종료 조건까지 반복</b> · 이 루프의 구조가 하네스(20장)</span>
+    <span class="r">실패 요인 — 반복 미종료(비용 급증) · 오류 증폭 → <b>중간 검토 지점</b> 필수</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>18</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s19">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">19</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>에이전트 서비스 — <em class="c">챗봇은 검색엔진, 에이전트는 신입 직원</em></h1>
+      <div class="headsub">질문에 답하는 것과 업무를 맡겨서 결과를 받는 것은 다른 레벨이다. 채팅이 아니라 위임이며, 사람은 목표를 정의하고 결과를 검수하는 역할로 이동한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">BEFORE — 대화형 AI (챗봇)<small>결과물은 텍스트</small></div>
+        <div class="ri">· 사용자가 질문 → AI가 답변 → <b>사용자가 실행</b><br>· 실제 업무 완료는 사람 몫</div></div>
+      <div class="role"><div class="rt">AFTER — AI Agent 서비스<small>결과물은 산출물</small></div>
+        <div class="ri">· 사용자가 업무를 맡김 → AI가 <b>계획·실행·납품</b><br>· PLANNING(하위 작업 분해) · EXECUTION(웹검색·코드실행·파일생성·API호출) · DELIVERY(완성 결과물, 사람은 검수만)</div></div>
+      <div class="stat6 a"><div class="n">9개 LLM<br>80개 도구</div><div class="l">Genspark 오케스트레이션</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">주요 서비스와 공공 접점</span><span class="sx">공통 패턴 — 자연어로 업무 지시 → 자율 계획·실행 → 완성된 산출물 납품</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(3,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">Manus · Genspark · Skywork AI</b><span class="sz" style="color:#4266a3">범용 · 딥리서치</span><span class="cfg">Manus — 가상 컴퓨터 안에서 웹검색·코드실행·파일관리 자율 수행, 리서치→분석→보고서 일괄(Monica→META 인수 $2B) / Genspark — "Call for Me"로 AI가 실제 전화를 걸어 예약까지 / Skywork — 최대 600개 소스 딥리서치, 인용 포함 보고서·슬라이드 자동 생성</span><span class="sch">공공 접점 — 시장조사·벤치마크·경쟁 분석 위임 / 법령·정책 자료 기반 보고서 초안</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">Operator(OpenAI) · Claude Cowork · Perplexity Computer</b><span class="sz" style="color:#2e8a5c">컴퓨터·데스크톱 제어</span><span class="cfg">Operator — ChatGPT 내 브라우저 자동화 에이전트, 웹 UI 직접 조작 / Claude Cowork — 비개발자용 데스크톱 자동화(파일 시스템 + MCP + 플러그인) / Perplexity Computer — 브라우저 기반 자율 에이전트</span><span class="sch">→ 난이도 L3 에이전트 서비스 (28장)</span></div>
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">현재 한계</b><span class="sz" style="color:#b94a48">강사 고지 사항</span><span class="cfg">다단계 작업의 안정성 미흡 · 환각 위험 · <b>비용 예측 어려움</b> · 보안 과제</span><span class="sch"><b>"단, 민감 업무는 검수·보안 체계가 전제 조건임"</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">역할 이동: <b>채팅이 아니라 위임</b> — 사람은 목표를 정의하고 결과를 검수하는 자리로</span>
+    <span class="r">출처 — 통합교재 p023</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>19</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s20">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">20</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>하네스 — AI가 <em class="c">내 PC에 닿는</em> 세 가지 경로</h1>
+      <div class="headsub">에이전트 하네스는 도구 호출과 결과로 다음 행동을 결정하는 <b>반복 루프의 메타-구조</b>다. LLM은 같아도 하네스 설계가 다르면 결과가 달라진다. 클라우드의 LLM과 내 PC 사이에는 브릿지가 필요하다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main" style="display:grid;grid-template-rows:auto 1fr 1fr 1fr auto;row-gap:9px;min-height:0;position:relative">
+    <div style="position:absolute;inset:-6px;border-radius:10px;background-image:radial-gradient(#c3cddd 1.1px,transparent 1.1px);background-size:24px 24px;opacity:.55;pointer-events:none"></div>
+    <div style="display:grid;grid-template-columns:1.12fr 30px .95fr 30px 1.12fr;column-gap:4px;min-height:0;position:relative;z-index:2;align-items:end">
+      <div style="grid-column:1;font-size:10.5px;font-weight:900;letter-spacing:1.4px;color:var(--cyan)">AI가 있는 곳 — 클라우드 · 기관 서버</div>
+      <div style="grid-column:3;font-size:10.5px;font-weight:900;letter-spacing:1.4px;color:var(--cyan);text-align:center">브릿지</div>
+      <div style="grid-column:5;font-size:10.5px;font-weight:900;letter-spacing:1.4px;color:var(--cyan);text-align:right">내 PC — 자동화 대상</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.12fr 30px .95fr 30px 1.12fr;column-gap:4px;min-height:0;position:relative;z-index:2">
+      <div class="npanel"><div class="nh"><span class="dot" style="background:#b94a48"></span>외부망 — 브라우저의 LLM<small>chatgpt.com · gemini</small></div>
+        <div class="nchips"><span class="chip">도움 요청 → 코드 생성</span><span class="chip">파이썬 · JS · VBA · HTML</span></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#c38424;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">복붙</small></div>
+      <div class="npanel" style="background:repeating-linear-gradient(135deg,#f7efe0,#f7efe0 9px,#f1e5cb 9px,#f1e5cb 18px);border-color:rgba(195,132,36,.55)"><div class="nh"><span class="dot" style="background:#c38424"></span>망분리 벽<small>L2 어시스트 ★</small></div>
+        <div class="nchips"><span class="chip">코드를 사람이 들고 통과</span></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#c38424;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">실행</small></div>
+      <div class="npanel"><div class="nh"><span class="dot" style="background:#141b28"></span>내 PC — 붙여넣어 실행<small>폐쇄망 기본 경로</small></div>
+        <div class="nchips"><span class="chip">메모장 · CMD</span><span class="chip">파이썬 · 엑셀 VBA</span><span class="chip">단일 HTML → 자동화</span></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.12fr 30px .95fr 30px 1.12fr;column-gap:4px;min-height:0;position:relative;z-index:2">
+      <div class="npanel"><div class="nh"><span class="dot" style="background:#4266a3"></span>클라우드 LLM<small>GPT · Claude · Gemini</small></div>
+        <div class="nchips"><span class="chip">모델은 교체 가능한 엔진</span></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#4266a3;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">API</small></div>
+      <div class="npanel" style="border-color:rgba(66,102,163,.55)"><div class="nh"><span class="dot" style="background:#4266a3"></span>하네스 — 반복 루프<small>코딩 에이전트</small></div>
+        <div class="nchips"><span class="chip" style="background:#e9eef7;border-color:rgba(66,102,163,.55);color:#2f4c85;font-weight:800">기억 · 규칙 · 반복</span><span class="chip">도구 호출 → 결과 → 다음 행동</span></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#4266a3;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">제어</small></div>
+      <div class="npanel"><div class="nh"><span class="dot" style="background:#141b28"></span>내 PC — 에이전트가 직접<small>로컬 파일 접근</small></div>
+        <div class="nchips"><span class="chip">파일 읽기·수정</span><span class="chip">OS 명령 · 브라우저 제어</span></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.12fr 30px .95fr 30px 1.12fr;column-gap:4px;min-height:0;position:relative;z-index:2">
+      <div class="npanel"><div class="nh"><span class="dot" style="background:#2e8a5c"></span>기관 서버 sLM<small>공통 AI · 검증 모델</small></div>
+        <div class="nchips"><span class="chip">Ollama 1~2B · CPU 구동</span></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#2e8a5c;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">내부망</small></div>
+      <div class="npanel" style="border-color:rgba(46,138,92,.5)"><div class="nh"><span class="dot" style="background:#2e8a5c"></span>기관 하네스<small>폐쇄망 상주</small></div>
+        <div class="nchips"><span class="chip" style="background:#e7f1ea;border-color:rgba(46,138,92,.5);color:#1f6644;font-weight:800">검증 모델 결합</span><span class="chip">스킬·MCP 저장소</span></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#2e8a5c;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">제어</small></div>
+      <div class="npanel"><div class="nh"><span class="dot" style="background:#141b28"></span>업무망 PC<small>보안 경계 안</small></div>
+        <div class="nchips"><span class="chip">웹사이트 · 문서 · DB</span></div></div>
+    </div>
+    <div class="npanel" style="position:relative;z-index:2;flex-direction:row;align-items:center;gap:10px">
+      <div class="nh" style="flex:none"><span class="dot" style="background:#b94a48"></span>코딩 에이전트 — LLM별 하네스 제품</div>
+      <div class="nchips" style="align-content:center"><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">ChatGPT → Codex</span><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">Claude → Claude Code</span><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">Google → Antigravity</span><span class="chip">Cursor</span><span class="chip">Windsurf</span><span class="chip">OpenClaw</span><span class="chip">Hermes</span><span class="chip">OpenCode · Gemini CLI (무료 CLI)</span></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">세 경로: <b>복붙(폐쇄망 기본) · 하네스(코딩 에이전트) · 기관 하네스(sLM)</b> — 환경 확인 결과가 경로를 정한다</span>
+    <span class="r">"진짜 핵심은 모델을 둘러싼 구조 — 기억·반복 스케줄링·검색의 일관성" (30장 ⑦)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>20</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s21">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">21</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>RPA와 AI 에이전트의 <em>차이</em></h1>
+      <div class="headsub">기관에는 이미 RPA가 도입돼 있는 경우가 많다. "AI 에이전트가 RPA와 뭐가 다르냐"는 질문이 반드시 나온다. 아래 표가 답변 근거다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr">
+      <div class="role"><div class="rt">RPA (Robotic Process Automation)<small>규칙 기반</small></div>
+        <div class="ri">· <b>사람이 정해준 고정된 규칙과 절차에 따라 반복 업무를 자동화하는 소프트웨어 봇</b><br>· 목표 — 반복적인 작업을 빠르고 정확하게 수행</div></div>
+      <div class="role"><div class="rt">AI 에이전트<small>목표 지향</small></div>
+        <div class="ri">· <b>주어진 환경에서 데이터를 수집·분석하고, 의사결정을 내린 후 목표를 달성하는 인공지능 시스템</b><br>· 목표 — 자율적인 문제 해결과 최적의 의사결정 수행</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">항목별 비교</span><span class="sx">둘은 대체 관계가 아니다 — 정형·고정 업무는 RPA가 여전히 안정적</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#93a1b3"><b class="ag">작동 방식 · 기술 기반</b><span class="sz" style="color:#93a1b3">RPA</span><span class="cfg">정해진 규칙 기반으로 프로세스를 자동화. 스크립트 · 워크플로우 엔진</span><span class="sch">AI 에이전트 — 머신러닝과 추론으로 목표 지향적 행동 수행. NLP · 강화학습 · 지식 그래프</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">학습 가능 여부 · 환경 적응성</b><span class="sz" style="color:#4266a3">RPA</span><span class="cfg">학습 불가(사전 프로그래밍된 스크립트에 의존). 특정 프로세스에 최적화되지만 환경 변화에는 취약</span><span class="sch">AI 에이전트 — 학습 가능(데이터 기반 점진적 개선). 환경 변화에 적응해 최적 해결책을 찾아 실행</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">처리 데이터 · 비정형 작업</b><span class="sz" style="color:#2e8a5c">RPA</span><span class="cfg">정형 데이터 중심(엑셀 · DB · 양식화된 문서). 비정형 작업 불가능 — 사전 정의된 규칙이 필요</span><span class="sch">AI 에이전트 — 정형 + 비정형(텍스트·이미지·음성·영상). 자율적 의사결정으로 유동적 문제 해결</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">업무 적용 예시</b><span class="sz" style="color:#c38424">RPA</span><span class="cfg">단순 반복 업무 자동화 — 데이터 입력, 양식 변환, 보고서 생성</span><span class="sch">AI 에이전트 — 고객 응대 AI, 연구 가설 생성, 자율주행, 추천 시스템</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">판단 기준: <b>규칙이 고정되고 데이터가 정형이면 RPA</b> / <b>판단이 필요하고 데이터가 비정형이면 에이전트</b></span>
+    <span class="r">출처 — 강사양성과정 원본 p019</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>21</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s22">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">22</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>RAG — 청킹 · 임베딩 · 검색 · <em class="c">재순위</em> · 컨텍스트 주입</h1>
+      <div class="headsub">기관 문서를 근거로 답하게 하는 구조다. 17장의 NotebookLM이 완제품이라면, RAG는 그 안에서 실제로 일어나는 일이다. 강사는 이 흐름을 설명할 수 있어야 한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div class="stat6"><div class="n">① 청크 분할</div><div class="l">문서를 조각으로 · overlap</div></div>
+      <div class="stat6 g"><div class="n">② 임베딩</div><div class="l">조각을 숫자 벡터로</div></div>
+      <div class="stat6 a"><div class="n">③ 검색 · 재순위</div><div class="l">질문 벡터와 가까운 조각</div></div>
+      <div class="stat6"><div class="n">④ 컨텍스트 주입</div><div class="l">근거로 붙여 응답 생성</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">단계별 내용과 강의에서 설명하는 법</span><span class="sx">임베딩 예시 — "책상 위에 놓인 물을 마신 뒤 마이크를 켰다" → -0.115, 0.604, 0.092, -0.381, 0.718 …</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">① 청크 분할(chunking) · 오버랩</b><span class="sz" style="color:#4266a3">전처리</span><span class="cfg">문서를 통째로 넣을 수 없으므로 일정 길이로 자른다. 자르는 지점에서 문맥이 끊기지 않도록 앞뒤를 겹쳐 자르는 것이 오버랩</span><span class="sch">품질 결정 요인 — <b>문서의 품질·형식</b>. 표가 깨진 PDF는 여기서부터 실패</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">② 임베딩(embedding)</b><span class="sz" style="color:#2e8a5c">벡터화</span><span class="cfg">각 조각을 숫자 벡터로 바꾼다. 의미가 비슷한 문장은 벡터 공간에서 가까이 놓인다. 이 벡터를 벡터DB에 저장</span><span class="sch">벡터DB — <b>Chroma · pgvector</b></span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">③ 검색 + 재순위(reranking)</b><span class="sz" style="color:#c38424">선별</span><span class="cfg">질문도 벡터로 바꿔 가까운 조각을 찾는다. 1차 검색 결과를 다시 정렬해 정확도를 올리는 단계가 재순위</span><span class="sch">한계 — 검색이 틀리면 답도 틀린다. <b>관건은 문서 최신화</b></span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">④ 컨텍스트 주입 → 응답</b><span class="sz" style="color:#141b28">생성</span><span class="cfg">찾은 조각을 프롬프트에 근거로 붙여 응답을 생성. 16장 Context Window의 "05 RAG·Knowledge" 칸을 채우는 것이 이 단계</span><span class="sch">실습 — 부서 PDF 다수를 벡터DB에 적재 → 챗봇에서 자연어 검색·답변 / 회의록 검색·요약 시스템</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">선택 기준: 말투 조정은 <b>프롬프트</b> / 기관 문서 기반 응답은 <b>RAG</b> / 인터넷 차단은 <b>로컬 sLM</b> — 파인튜닝은 마지막</span>
+    <span class="r">파인튜닝 — LoRA·QLoRA, 데이터셋(JSONL), unsloth. "언제 파인튜닝이고 언제 RAG인가" · 출처 통합교재 p609(M8·M9)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>22</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s23">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">23</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>MCP — <em>표준 플러그</em>와 3사 생태계 전략</h1>
+      <div class="headsub">MCP(Model Context Protocol)는 LLM에 도구를 노출하는 표준이다. N개 모델 × M개 도구를 각각 연결하던 것을 N+M으로 줄인다. 광진구 사례의 법령 MCP가 이 구조다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1.45fr 1.45fr">
+      <div class="stat6"><div class="n">N×M → N+M</div><div class="l">MCP = 표준 플러그</div></div>
+      <div class="role"><div class="rt">MCP 서버의 구조<small>tools · resources · prompts</small></div>
+        <div class="ri">· <b>tools</b>(도구 호출) · <b>resources</b>(자원 노출) · <b>prompts</b>(프롬프트 제공)<br>· 실습 — 부서 DB 조회 MCP 서버 자작 / 사내 문서 검색 MCP 서버 자작</div></div>
+      <div class="role"><div class="rt">인접 개념<small>혼동 주의</small></div>
+        <div class="ri">· <b>Skill</b> = AI용 SOP(업무 매뉴얼) — HWPX 자동 생성 사례<br>· <b>슬래시 명령</b> = 프롬프트 단축키 · <b>서브에이전트</b> = 위임</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">같은 MCP를 쓰되 생태계 설계 방식은 전혀 다르다 — 앱 마켓 vs 수직 흡수 vs 개방 프로토콜</span><span class="sx">강사가 "어느 서비스를 쓰라"고 답하기 전에 알아야 할 구도</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(3,1fr)">
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">ChatGPT (OpenAI) — 앱 마켓플레이스</b><span class="sz" style="color:#2e8a5c">"앱 스토어 모델 — 트래픽이 곧 플랫폼"</span><span class="cfg">플러그인 → 앱(Apps) 리브랜딩(2025.12) · MCP 기반 커넥터로 서드파티 실시간 연결 · Custom GPTs + Actions · Deep Research · ACP 인챗 결제</span><span class="sch">파트너 — Booking · Canva · Figma · Spotify · Stripe · Vercel</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">Gemini (Google) — 자체 생태계 흡수</b><span class="sz" style="color:#4266a3">"내 생태계에서 나갈 이유를 없앤다"</span><span class="cfg">Workspace 앱 GA(Gmail·Drive·Docs·Sheets) · Workspace Studio 자동화 오케스트레이션 · Gemini Enterprise(에이전트 + MCP + A2A) · NotebookLM</span><span class="sch">생태계 — Gmail · Drive · Docs · Sheets · Meet · Calendar · Vertex AI</span></div>
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">Claude (Anthropic) — 개방 프로토콜</b><span class="sz" style="color:#b94a48">"표준을 내가 만들면, 생태계가 따라온다"</span><span class="cfg"><b>MCP 오픈소스 표준화 → Linux Foundation 기증</b> · Cowork(비개발자용 데스크톱 에이전트) · Excel·PowerPoint 사이드바 + 공유 컨텍스트 · Claude Code · Skills</span><span class="sch">커넥터 — Slack · Drive · Notion · Jira · Confluence · Zapier</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">공공 적용 사례: 광진구 <b>korean-law-mcp</b> — 법령·판례 17만 5,064건을 MCP 서버 64개 도구로 통합 (07장)</span>
+    <span class="r">출처 — 통합교재 p019 · p609(M6) · 모듈 카탈로그 MH-2</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>23</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s24">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">24</span><span class="lb">2부 · 기술 구조</span></div>
+      <h1>백엔드 · 프론트엔드 — <em>배포</em>와 <em class="c">API 키의 자리</em></h1>
+      <div class="headsub">바이브코딩으로 만든 앱을 남에게 주는 순간 이 구조가 시작된다. 사용자는 URL로 프론트엔드에 접속하고, 키·데이터·인증은 사용자가 볼 수 없는 백엔드에 있어야 한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main" style="display:grid;grid-template-rows:1fr auto;row-gap:10px;min-height:0;position:relative">
+    <div style="position:absolute;inset:-6px;border-radius:10px;background-image:radial-gradient(#c3cddd 1.1px,transparent 1.1px);background-size:24px 24px;opacity:.55;pointer-events:none"></div>
+    <div style="display:grid;grid-template-columns:1.15fr 34px 1.15fr 34px .78fr;column-gap:4px;min-height:0;position:relative;z-index:2">
+      <div class="npanel" style="gap:10px;justify-content:space-evenly">
+        <div class="nh"><span class="dot" style="background:#6f5aa8"></span>백엔드<small>사용자가 볼 수 없는 곳</small></div>
+        <div class="nchips" style="align-content:flex-start"><span class="chip" style="background:#eeeaf6;border-color:rgba(111,90,168,.5);color:#5a4694;font-weight:800">서버 — API 키 저장(환경변수)</span><span class="chip">DB — 데이터 저장</span><span class="chip">인증 — 로그인 · 로그아웃</span></div>
+        <div class="nh" style="font-size:11.5px"><span class="dot" style="background:#4266a3"></span>구현 도구</div>
+        <div class="nchips" style="flex:none"><span class="chip">FastAPI (Python)</span><span class="chip">Node.js · Express</span><span class="chip">JWT 인증 · 환경변수</span><span class="chip">프록시 — 요청 제한 · 로깅</span></div>
+        <div class="nh" style="font-size:11.5px"><span class="dot" style="background:#b94a48"></span>서버가 대신 호출하는 외부 API</div>
+        <div class="nchips" style="flex:none"><span class="chip">ChatGPT model</span><span class="chip">Gemini model</span><span class="chip">공공데이터포털</span></div>
+        <div class="nchips" style="flex:none"><span class="chip" style="background:#e9eef7;border-color:rgba(66,102,163,.55);color:#2f4c85;font-weight:800">묶음 서비스 — Supabase (DB·인증·Edge Functions)</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#6f5aa8;line-height:1"><span style="font-size:21px">⇄</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">요청·응답</small></div>
+      <div class="npanel" style="gap:10px;justify-content:space-evenly">
+        <div class="nh"><span class="dot" style="background:#2e8a5c"></span>프론트엔드 — 배포(deploy)<small>사용자 브라우저에서 실행</small></div>
+        <div style="border:1.5px dashed var(--hair2);border-radius:9px;padding:8px 12px;background:var(--tint)">
+          <div style="font-size:13px;font-weight:900;color:var(--ink)">index.html <span style="font-weight:700;color:var(--mut);font-size:11px">+ CSS · JS</span></div>
+          <div style="font-size:10.5px;color:var(--mut);font-weight:700">업로드하면 주소(URL)가 발급된다</div>
+        </div>
+        <div class="nh" style="font-size:11.5px"><span class="dot" style="background:#c38424"></span>배포처</div>
+        <div class="nchips" style="flex:none"><span class="chip" style="background:#e7f1ea;border-color:rgba(46,138,92,.5);color:#1f6644;font-weight:800">Netlify</span><span class="chip" style="background:#e7f1ea;border-color:rgba(46,138,92,.5);color:#1f6644;font-weight:800">Cloudflare</span><span class="chip">cdsa.site</span><span class="chip">웹서버 · 호스팅 서버 · FTP</span></div>
+        <div class="nh" style="font-size:11.5px"><span class="dot" style="background:#4266a3"></span>브라우저에서 실행되는 것</div>
+        <div class="nchips" style="flex:none"><span class="chip">HTML · CSS · JS</span><span class="chip">Tailwind CSS · TypeScript</span><span class="chip">React · Next.js</span><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">file:// CORS — 단일 HTML은 외부 호출 차단 가능</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#2e8a5c;line-height:1"><span style="font-size:21px">→</span><small style="font-size:8.5px;font-weight:800;color:var(--mut)">URL</small></div>
+      <div style="display:flex;flex-direction:column;gap:9px;min-height:0">
+        <div class="npanel" style="flex:1"><div class="nh"><span class="dot" style="background:#141b28"></span>브라우저 A</div><div class="nchips"><span class="chip">주소 입력 → 화면 실행</span><span class="chip" style="background:#f6e7e6;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">F12 — 프론트 코드 전부 열람 가능</span></div></div>
+        <div class="npanel" style="flex:1"><div class="nh"><span class="dot" style="background:#141b28"></span>브라우저 B</div><div class="nchips"><span class="chip">같은 URL · 같은 화면</span><span class="chip">동시 접속 — 상태는 DB가 공유</span></div></div>
+      </div>
+    </div>
+    <div class="npanel" style="position:relative;z-index:2;flex-direction:row;align-items:center;gap:10px;background:#f6e7e6;border-color:rgba(185,74,72,.5)">
+      <div class="nh" style="flex:none"><span class="dot" style="background:#b94a48"></span>금지 경로 — API 키를 index.html에 기입</div>
+      <div class="nchips" style="align-content:center"><span class="chip" style="background:#fff;border-color:rgba(185,74,72,.5);color:#943539;font-weight:800">접속자 전원이 F12로 키 열람 → 무단 사용 · 요금 청구</span><span class="chip">대응 — 키는 백엔드 · 프론트는 프록시 호출(요청 제한·로깅)</span><span class="chip">단일 HTML 배포 전 키 포함 여부 검수</span></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">배포 원칙: <b>키는 백엔드에, 프론트는 프록시 호출</b> — 내부 시범 운영 후 전문 개발자 인수가 현실적</span>
+    <span class="r">출처 — 통합교재 p609(M7·M10·M11) · 나의 기록들(API 키 노출 문제)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>24</b> / 36</span></div>
+</section>
+<section class="slide key" id="s90">
+  <div class="ktop">
+    <span class="kt1">생성형AI 강사양성과정 이론편<small>GENERATIVE AI INSTRUCTOR</small></span>
+    <span class="kt2">3부 · 데이터와 문제 정의</span>
+  </div>
+  <div class="khdr">
+    <div class="keyebrow">3부 · 데이터와 문제 정의 · 간지 03</div>
+    <div class="ktitle">코딩보다 문제 정의 역량이 더 중요하다</div>
+  </div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">03</div>
+    <div class="ktxt">
+      <h2>기술은 변하지만 <em>사고는 변하지 않는다</em></h2>
+      <p>교재는 데이터 분석 교육의 중심이 "기술과 도구 중심"에서 "문제 중심 사고"로 전환되어야 하는 이유를 네 문장으로 정리한다. <b>"코딩 실력은 도구적이고 일시적이지만, 문제정의와 해결 역량은 영구적이고 본질적입니다."</b> 생성형 AI가 코딩을 대신하는 지금, 남는 것은 무엇을 물을지 정하는 능력이다.</p>
+      <p>3부는 그 앞단을 다룬다. 판단이 어디서 틀어지는지(25장), 현실의 불편을 데이터로 번역하는 법(26장), 엑셀과 SQL을 AI에게 부탁하는 법(27장). <b>"분석은 질문을 명확히 정의하는 순간부터 이미 절반 이상 성공한 것"</b>이다.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" id="s91">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">25</span><span class="lb">3부 · 데이터와 문제 정의</span></div>
+      <h1><em class="c">Don't Trust Your Gut</em> — 인지편향과 데이터 리터러시</h1>
+      <div class="headsub">"우리는 매일 수백 건의 판단을 내리지만, 그 대부분은 직감에 기반합니다." 행동경제학은 인간의 직감이 구조적으로 편향돼 있음을 입증해왔다. 데이터 리터러시는 이 편향을 인식하는 데서 출발한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">도입 퀴즈 — 야구방망이와 야구공<small>강의 첫 5분</small></div>
+        <div class="ri">· 대부분의 사람이 "<b>1,000원</b>"이라고 답하지만 정답은 <b>500원</b><br>· "이 간단한 퀴즈가 보여주는 것은 <b>인간의 뇌가 빠른 판단을 위해 정확성을 희생한다</b>는 사실"</div></div>
+      <div class="role"><div class="rt">이콘(ECON)과 제한된 합리성<small>전제의 붕괴</small></div>
+        <div class="ri">· <b>HOMO ECONOMICUS</b> — 전통경제학이 가정한 인간. "모든 인간은 합리적 이기심을 바탕으로 <b>같은 실수를 두 번 하지 않는</b> 존재"<br>· <b>Bounded Rationality</b> — "인간은 최적의 솔루션이 아니라, <b>만족스러운 해법을 편하게</b> 찾는다"</div></div>
+      <div class="stat6 a"><div class="n">휴리스틱</div><div class="l">행동경제학이 부르는 이름<br>직감에 기반한 판단</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">3대 편향과 시각화 함정 — 강의 재료</span><span class="sx">데이터 리터러시 정의 — "분석툴을 다루거나 통계문제를 계산하는 기술적 관점보다, 분석 프로세스 전반에서 지녀야 할 사고방식·지식·역량을 아우르는 개념"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">01 가용성 휴리스틱</b><span class="sz" style="color:#b94a48">최근·인상</span><span class="cfg">"최근에 본 정보, 인상 깊었던 사례를 <b>실제 확률보다 과대평가</b>하는 경향. 뉴스에서 비행기 사고를 보면 자동차보다 비행기가 더 위험하다고 느끼는 것"</span><span class="sch">행정 적용 — 민원 1건의 강한 인상이 정책 우선순위를 왜곡</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">02 확증 편향</b><span class="sz" style="color:#c38424">선택적 수집</span><span class="cfg">"자신의 기존 믿음을 확인해주는 정보만 선택적으로 수집하는 경향. <b>테라노스 사례 — 실리콘밸리 전체가 '혁신'이라는 서사에 매몰되어 데이터를 확인하지 않았음</b>"</span><span class="sch">→ 06장 기술 과대포장 사례와 같은 축</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">03 데이터 기반 사고</b><span class="sz" style="color:#4266a3">습관</span><span class="cfg">"'느낌이 그렇다'가 아니라 '<b>데이터가 이렇다</b>'로 판단하는 습관". 부바키키 테스트(1929, 볼프강 쾰러 — 언어와 무관하게 둥근 형태는 '부바', 뾰족한 형태는 '키키'), 생존자 편향</span><span class="sch">"인지편향을 인식하는 것이 첫 번째 역량"</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">숫자만 보면 놓치는 것 — 시각화의 근거</b><span class="sz" style="color:#2e8a5c">통계 함정</span><span class="cfg"><b>앤스컴 콰르텟</b>(1973, 프란시스 앤스컴) — "기술통계량은 유사하지만 분포나 그래프는 매우 다른 4개의 데이터셋". 평균·분산이 같아도 그림은 전혀 다르다 / <b>심슨의 역설</b> — "세부 그룹별로 일정한 추세가 나타나지만, 전체로 보면 그 추세가 사라지거나 <b>반대 방향</b>이 되는 현상"</span><span class="sch">"숫자를 조작한 것도 아니고 단지 <b>고려해야만 하는 변수를 무시</b>했을 뿐" — 통계를 정반대로 해석할 위험</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">데이터 리터러시의 출발점: <b>도구 사용법이 아니라 내 판단이 어디서 틀어지는지 아는 것</b></span>
+    <span class="r">출처 — 통합교재 p066~p078 (M1. Don't Trust Your Gut) · XAI 도구 LIME · SHAP</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>25</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s92">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">26</span><span class="lb">3부 · 데이터와 문제 정의</span></div>
+      <h1>데이터 분석의 본질은 <em>DX</em> — 현실을 데이터로 번역하는 <em class="c">X-Y 게임</em></h1>
+      <div class="headsub">"보고·듣고·읽고·만지고 사고하던 일을 디지털로 옮기는 노력이 곧 DX이고, 그 노력이 지능에 이르면 AX가 된다." 분석은 현실의 불편을 변수로 바꾸는 데서 시작한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">측정되지 않던 것이 측정되는 순간<small>비디지털 → 디지털</small></div>
+        <div class="ri">· 어르신의 안위 → <b>TV 시청 로그</b> &nbsp;· 전조 없는 빙판 → <b>노면 온도·습도·기압</b><br>· 시민의 불안 → <b>민원 발생 좌표·시간</b> &nbsp;· 범죄자의 음성 → <b>100만 건 음성 임베딩</b></div></div>
+      <div class="role"><div class="rt">X-Y 게임 — 현실 문장을 통계 문장으로<small>문제 정의의 첫 단추</small></div>
+        <div class="ri">· 현실적인 문장 — "화장품이 잘 팔리는 이유가 뭘까?"<br>· 통계적인 문제 — "<b>X(근속년수)가 높으면 Y(화장품 판매량)가 높을 것이다</b>"<br>· "이게 안 되면 엑셀을 아무리 잘 써도 <b>'무엇을 분석할지' 모른 채 시트만 넘기게 됨</b>"</div></div>
+      <div class="stat6 a"><div class="n">X → Y</div><div class="l">원인·조건·설명 변수(독립변수·Feature)<br>→ 결과·목표 변수(종속변수·Target)</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">생성형 AI 시대의 데이터 분석 — 4개 명제 (원문)</span><span class="sx">"데이터 분석 교육의 중심이 '기술과 도구 중심'에서 '문제 중심 사고'로 전환되어야 하는 이유"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">01 기술이 아니라 질문이 분석의 출발점이다</b><span class="sz" style="color:#4266a3">질문</span><span class="cfg">"데이터 분석의 핵심은 최신 기술이나 코딩 언어가 아니라 '올바른 질문을 던지는 능력'에 있습니다. <b>분석은 질문을 명확히 정의하는 순간부터 이미 절반 이상 성공한 것</b>이며, 기술은 질문을 풀기 위한 수단에 불과합니다."</span><span class="sch">→ 아인슈타인 "1시간 중 55분은 문제 정의에" (06장)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">02 코딩보다 문제정의 역량이 더 중요하다</b><span class="sz" style="color:#2e8a5c">지속성</span><span class="cfg">"코딩 실력은 도구적이고 일시적이지만, 문제정의와 해결 역량은 영구적이고 본질적입니다. <b>기술은 빠르게 진부화되지만, 정확한 문제 설정과 가설 수립 능력은 지속가능한 경쟁력</b>을 제공합니다."</span><span class="sch">→ 활동 중심 분류, 도구는 병기 (간지 05)</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">03 기술은 변하지만 사고는 변하지 않는다</b><span class="sz" style="color:#c38424">적응</span><span class="cfg">"기술과 도구는 계속 변화하고 발전하지만, 데이터로부터 의미를 발견하는 분석적 사고 방식은 변하지 않습니다. 사고력과 문제해결 관점을 갖춘 분석가는 <b>어떤 기술 변화에도 유연하게 적응</b>할 수 있습니다."</span><span class="sch">→ 강사 자신에게도 적용되는 명제</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">04 코딩 없는 데이터 분석의 시대가 이미 시작됐다</b><span class="sz" style="color:#141b28">전제</span><span class="cfg">"생성형 AI가 발전하면서 코딩이나 특정 기술이 없어도 누구나 데이터 분석을 수행할 수 있는 환경이 조성되고 있습니다. 데이터 분석 교육은 코딩 자체보다 <b>문제를 어떻게 바라보고 정의하며 접근할지에 대한 본질적 사고력 함양</b>에 초점을 맞춰야 합니다."</span><span class="sch">모델 선택 기준 — GPT는 범용, Claude는 코드·글쓰기, Gemini는 장문 분석·가성비</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t"><b>"데이터 분석의 본질은 DX다"</b> — 현상을 변수로, 변수를 패턴으로. 그 노력이 지능에 이르면 AX</span>
+    <span class="r">출처 — 통합교재 p090~p093 (M2. See the Unseen) · p153 (X-Y 게임) · p163</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>26</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s93">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">27</span><span class="lb">3부 · 데이터와 문제 정의</span></div>
+      <h1>엑셀 · SQL 어시스트 — <em class="c">외울 언어가 아니라 부탁할 언어</em></h1>
+      <div class="headsub">공무원은 매일 DB에서 조회해 온 화면을 보고 업무한다. 민원접수시스템·인사관리·예산회계·재난안전이 모두 DB 위에서 돈다. 그 화면 뒤를 열어보는 것이 이 장의 내용이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">DB는 엑셀과 무엇이 다른가<small>원문 3가지</small></div>
+        <div class="ri">· "엑셀은 한 사람이 열고 닫음 / DB는 <b>수천 명이 동시에 접근</b>"<br>· "엑셀은 100만 행 넘으면 버벅 / DB는 <b>수억 행도 끄떡없음</b>"<br>· "엑셀은 파일 1개 / DB는 <b>수십 개 표가 서로 연결</b>"</div></div>
+      <div class="role"><div class="rt">SQL 문장의 단순함<small>세 가지면 90%</small></div>
+        <div class="ri">· <code>SELECT 시설명</code> ← 무엇을 (뽑아 올지)<br>· <code>FROM 시설목록</code> ← 어디서 (어느 표에서)<br>· <code>WHERE 시도 = '서울'</code> ← 어떤 조건으로</div></div>
+      <div class="stat6 a"><div class="n">1970년대</div><div class="l">SQL 표준 제정 — 한번 배우면 평생<br>Oracle·MySQL·PostgreSQL·SQLite 공통</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">AI에게 부탁하는 표준 패턴</span><span class="sx">"엑셀이 느려지는 순간, SQL이 시작된다" · "SELECT(뽑기) · WHERE(거르기) · GROUP BY(묶기) — 이것도 AI가 써 줌"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">엑셀 함수·수식 요청</b><span class="sz" style="color:#4266a3">표준 패턴</span><span class="cfg"><b>데이터 샘플·헤더 구조를 프롬프트에 담는다.</b> 셀 범위를 지정해 요청 — "E13:E19 규격, F13:F19 수량으로 공급가액 함수". VLOOKUP · XLOOKUP · INDEX/MATCH · SUMPRODUCT · 배열 수식. 롱 포맷·와이드 포맷 변환</span><span class="sch">오류 시 — <b>수식 오류의 디버깅 재질의 루프</b> (34장 항목 ③)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">SQL 쿼리 요청</b><span class="sz" style="color:#2e8a5c">스키마 전달</span><span class="cfg"><b>"SQL은 외울 언어가 아니라, AI에게 부탁할 언어임."</b> 데이터 스키마를 프롬프트에 전달해야 정확한 쿼리가 나온다. 복잡한 다중 JOIN과 서브쿼리도 LLM과 단계적으로 푼다</span><span class="sch">검증 — 로컬 <b>SQLite · DBeaver</b>에서 실행해 확인</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">파워쿼리 — 전처리 전문 도구</b><span class="sz" style="color:#c38424">엑셀 2016+ 내장</span><span class="cfg">"엑셀은 더 이상 표 만드는 도구가 아닙니다. <b>엄연히 강력한 데이터 전처리 도구</b>입니다." 클릭만으로 탐색·연결·병합. 파일·DB·클라우드·온라인 서비스에서 가져오고, 웹·폴더 크롤링, 비정형을 테이블로 정리</span><span class="sch">별도 설치 불요 — <b>망분리 환경에서 성립</b> (30장)</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">머신러닝 — Y값이 있나 없나</b><span class="sz" style="color:#141b28">4분면</span><span class="cfg"><b>지도학습</b>(맞춰야 할 Y값이 있다) — 숫자값을 맞추면 <b>회귀</b>, 카테고리를 맞추면 <b>분류</b> / <b>비지도학습</b>(Y값이 없다) — 행데이터를 묶으면 <b>군집</b>, 열데이터를 묶으면 <b>차원축소</b></span><span class="sch">딥러닝 — "데이터를 여러 층(layer)으로 통과시키며 각 층이 스스로 특징을 학습"</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">VBA·SQL의 위치: <b>"비개발자 관점에서는 코딩이 아닌 매크로로 체감됨"</b> — 코드를 쓰는 게 아니라 받아서 실행한다</span>
+    <span class="r">출처 — 통합교재 p118~p136 · p144~p146 · p160~p162 (M3~M8)</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>27</b> / 36</span></div>
+</section>
+<section class="slide key" id="s25">
+  <div class="ktop">
+    <span class="kt1">생성형AI 강사양성과정 이론편<small>GENERATIVE AI INSTRUCTOR</small></span>
+    <span class="kt2">4부 · 난이도와 환경</span>
+  </div>
+  <div class="khdr">
+    <div class="keyebrow">4부 · 난이도와 환경 · 간지 04</div>
+    <div class="ktitle">폐쇄망도 AI 활용의 무대다</div>
+  </div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">04</div>
+    <div class="ktxt">
+      <h2>밖에서 만들어 안으로 옮기는 <em>간접 활용</em><br>— 이것이 공공 강의의 기본 경로다</h2>
+      <p>망분리 환경에서는 AI가 업무 PC의 OS 안으로 들어오지 못한다. 그렇다고 강의가 성립하지 않는 것은 아니다. <b>브라우저에서 어시스트를 받아 코드·프로그램을 만들고, 복붙으로 내 컴퓨터에 옮기는 구조</b>가 성립한다. 교재는 이를 「Receive Code, Run Local」 원칙으로 부른다.</p>
+      <p>4부는 난이도를 다섯 단계로 나누고(28장), 폐쇄망에서 성립하는 경로를 상세히 다룬 뒤(29~30장), 기관별 실제 스택(31장)과 분야·난이도 배치(32~33장)를 본다. 커리큘럼 원칙은 <b>「폐쇄망 먼저, 클라우드 마지막」</b>이다.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" id="s26">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">28</span><span class="lb">4부 · 난이도와 환경</span></div>
+      <h1>난이도 사다리 <em>L1~L5</em>와 보정 요인</h1>
+      <div class="headsub">같은 주제도 어느 단계로 다루느냐에 따라 도구와 진입 장벽이 달라진다. 수강생 진단 결과를 이 사다리 위에 놓으면 커리큘럼이 정해진다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1fr 1fr 1fr">
+      <div class="role"><div class="rt">난이도 보정 요인<small>같은 L도 이걸로 달라진다</small></div>
+        <div class="ri">· <b>MCP 연결 여부</b> · <b>API 연결 여부</b><br>· <b>워크플로우 단계 수</b> · <b>스킬·플러그인 장착 여부</b></div></div>
+      <div class="stat6"><div class="n">L1~L2</div><div class="l">AI 미경험 · 입문 (★)</div></div>
+      <div class="stat6 g"><div class="n">L2~L3</div><div class="l">실무자 (★~★★)</div></div>
+      <div class="stat6 a"><div class="n">L4~L5</div><div class="l">파워유저 (★★~★★★)</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">단계별 내용과 도구</span><span class="sx">L5는 별도 영역 — 활용단이 아니라 개발단(14장 밸류체인 ②)</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">L1 — 기능 사용법 · 프롬프트</b><span class="sz" style="color:#4266a3">채팅창</span><span class="cfg">ChatGPT · Gemini · Claude 기본 사용, 파일 첨부, 메타 프롬프트(프롬프트를 대신 짜게 하기), 브라우저 팁</span><span class="sch">→ 실습 L1 · 결과를 복사해 문서에 반영</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">L2 — 어시스트 워크플로우 ★ 폐쇄망 핵심</b><span class="sz" style="color:#2e8a5c">복붙 구조</span><span class="cfg">망분리로 AI가 OS에 못 들어올 때 — <b>밖(브라우저)에서 어시스트를 받아 코드·프로그램을 만들어 복붙으로 내 컴퓨터에 옮긴다.</b> 브라우저 기반 바이브 코딩</span><span class="sch">→ 29장에서 상세. 공공 과정의 기본 경로</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">L3 — 에이전트 서비스</b><span class="sz" style="color:#c38424">위임</span><span class="cfg">Genspark · Skywork · Manus · 웍스AI(국산). 업무를 맡기면 계획·실행·납품 (19장)</span><span class="sch">→ 인터넷 가능 환경 전제</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">L4 — 코딩 에이전트 · L5 — 모델 엔지니어링</b><span class="sz" style="color:#141b28">하네스 · 개발단</span><span class="cfg">L4 — Claude Code · Codex · Antigravity · OpenCode · Cursor · Grok. 로컬 파일 접근, 하네스 (20장) / L5 — 트랜스포머 원리 · 파인튜닝 · 증류 · LoRA(어댑터)</span><span class="sch">L5는 별도 영역 — 대부분의 공공 과정은 여기까지 가지 않음</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">배치 원칙: <b>과제는 동일하게, 도구와 난이도만 트랙별로 분리</b> — 결과 공유는 전체 단위로</span>
+    <span class="r">출처 — 음성 구술 노트 도식 3</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>28</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s27">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">29</span><span class="lb">4부 · 난이도와 환경</span></div>
+      <h1><em class="c">Receive Code, Run Local</em> — 민감 데이터를 올리지 않고 분석하는 법</h1>
+      <div class="headsub">"공공 업무의 데이터는 외부 AI 서비스에 직접 업로드하지 않는 것이 원칙입니다. 대신 다음과 같은 흐름으로 업무를 분리합니다." 민감 정보 보호와 AI 활용을 동시에 만족하는 운영 방식이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">01 — 샘플·컬럼명만 LLM에 공유<small>실제 데이터는 안 올림</small></div>
+        <div class="ri">· 실제 데이터 대신 <b>컬럼명 · 데이터 형태 · 샘플 3~5행</b>만 공유<br>· 프롬프트 예 — "다음과 같은 구조의 데이터가 있어: [접수일, 민원유형, 처리일, 담당부서, 만족도]. 이 데이터로 유형별 처리 소요시간 분석과 만족도 하위 유형 탐색을 하는 파이썬 코드를 작성해줘."</div></div>
+      <div class="role"><div class="rt">02 — LLM이 분석 코드 생성<small>코드만 받는다</small></div>
+        <div class="ri">· pandas · matplotlib · seaborn 활용 완성 코드<br>· 코드에는 데이터 로드·전처리·분석·시각화·저장까지 포함<br>· "코드 각 부분에 <b>주석을 달아달라</b>고 요청하면 이해와 수정이 쉬워짐"</div></div>
+      <div class="stat6 a"><div class="n">03 — 로컬 실행</div><div class="l">Google Colab(무료) 또는 로컬 파이썬<br>파일 경로만 바꿔 넣으면 동일 분석</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">이 원칙이 해결하는 것과 남기는 것</span><span class="sx">L2 어시스트 워크플로우(28장)의 데이터분석판</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(3,1fr)">
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">결과 해석은 다시 LLM에게 가능</b><span class="sz" style="color:#2e8a5c">허용 범위</span><span class="cfg">"결과만 LLM에 다시 보여주며 해석을 요청하는 것은 가능 — <b>수치·그래프 이미지만 공유</b>". 원본 데이터는 끝까지 로컬에 남는다</span><span class="sch">도구 — Google Colab(설치 불필요) · Jupyter Notebook · VS Code</span></div>
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">해석 → 정책 언어로 번역</b><span class="sz" style="color:#4266a3">마지막 단계</span><span class="cfg">"이 분석 결과를 해석하고, 주요 특징·트렌드·이상점을 요약해줘" → "우리 기관의 민원 서비스 개선에 주는 시사점 3가지" → "단기(3개월)/중기(1년) 구분 실행 방안" → "A4 3매 보고서. 서론·분석결과·제언 구조"</span><span class="sch"><b>"분석은 AI가, 판단은 공무원이. 숫자를 정책 언어로 번역하는 것이 분석의 완성임."</b></span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">실습 설계에 주는 함의</b><span class="sz" style="color:#c38424">강사용</span><span class="cfg">실제 민원·인사 데이터를 쓸 수 없으므로 <b>가상 데이터를 먼저 만들어</b> 실습한다(커리큘럼 프롬프트의 "실습데이터 예시" 항목이 이것)</span><span class="sch">→ 10장 커리큘럼 구성 프롬프트와 연결</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">공공 실습의 기본형: <b>데이터는 안 올리고 코드만 받아 로컬에서 실행</b> — 보안과 활용을 동시에 만족</span>
+    <span class="r">출처 — 통합교재 p056~p057</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>29</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s28">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">30</span><span class="lb">4부 · 난이도와 환경</span></div>
+      <h1>민첩한 AI를 위한 <em>여덟 가지 기술</em> — 폐쇄망에서 돌아가는 것들</h1>
+      <div class="headsub">"현실을 정확히 인식시켜드리기 위해 여덟 가지 예시를 준비했습니다. <b>모두 폐쇄망 환경에서 작동합니다.</b>" 강사가 "폐쇄망이라 안 됩니다"라는 말을 듣고도 강의를 설계할 수 있게 하는 목록이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">외부 통신 0</div><div class="l">여덟 가지 공통 조건</div></div>
+      <div class="stat6 g"><div class="n">1~2B · CPU</div><div class="l">Ollama 로컬 소형 모델</div></div>
+      <div class="role"><div class="rt">외부망에서 만들어 내부망에서 실행<small>공통 경로</small></div>
+        <div class="ri">· 외부망 — <code>pip install --target ./libs pandas openpyxl</code><br>· <b>그 폴더째 폐쇄망으로 옮겨</b> → <code>python main.py</code><br>· 라이브러리를 <b>파일 형태로</b> 가져오면 보안에 위배되지 않음</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">여덟 가지 기술 (EIGHT EVIDENCES)</span><span class="sx">"여덟 가지 모두 — 폐쇄망 안에서, 외부 통신 없이, 우리 손으로 만들 수 있습니다"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">① HTML·CSS·JS 단일 파일 · ② 파이썬 · ③ Electron · ④ Node.js</b><span class="sz" style="color:#4266a3">만들기</span><span class="cfg">① 브라우저만 있으면 계산기·시뮬레이터·자동화 도구 — 수천 개 JS 라이브러리를 파일로 반입 / ② 기본 기능만으로 운영체제 제어, 엑셀·PPT·PDF 텍스트 추출 / ③ 외부망에서 개발 후 <b>실행 파일(.exe)로 묶어</b> 설치만 하면 작동 / ④ 브라우저 없이 JS로 파일 제어·대량 처리</span><span class="sch">③ 예시 — 파일 통합 · 개인정보 마스킹 · 민원 분류. "Claude Code가 주어진다면 한 시간 안에 열 개 이상"</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">⑤ Ollama 로컬 소형 모델 · ⑥ Ollama × 레거시 결합</b><span class="sz" style="color:#2e8a5c">AI 자체를 안으로</span><span class="cfg">⑤ "1B·2B 규모의, CPU에서 돌아가는 모델만 가지고도 <b>엑셀 작업, 간단한 문장 요약, SQL 조회 코드 구현</b>을 충분히 수행" / ⑥ 소형 모델을 <b>엑셀·파워포인트 안에서 호출</b>해 쓰던 도구를 확장. 모델은 Hugging Face에서 오픈소스로 수급</span><span class="sch">"폐쇄망 로컬에서 AI가 돌아가면서 보안에 안정적으로 시스템·DB와 결합해 AX 전환을 촉진"</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">⑦ 에이전틱 AI</b><span class="sz" style="color:#c38424">구조가 핵심</span><span class="cfg">Claude Code · OpenCode · Codex · Antigravity — "내 컴퓨터 안에 AI 에이전트가 들어와 파일을 제어·수정하고 작업을 자율적으로 어시스트". <b>"모델 자체의 성능도 중요하지만, 진짜 핵심은 그 모델을 둘러싼 구조 — 기억과 메모리, 반복 작업 스케줄링, 검색의 일관성"</b></span><span class="sch">= 하네스 (20장). 공공 기반 모델·검증 모델과 결합 가능</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">⑧ 오픈소스 생태계 그 자체</b><span class="sz" style="color:#141b28">LIBRARY · SKILL · MCP · API</span><span class="cfg">"깃허브에는 수없이 많은 라이브러리·스킬·MCP·API가 끊임없이 쏟아지고 있습니다." 공공에서 검증된 오픈소스 에이전트·라이브러리를 모아 <b>'생태계 저장소'</b>로 구축하면, 로컬 에이전트가 이를 활용해 보안 위배 없이 도구를 만들 수 있음</span><span class="sch">"공공의 실무자들이, <b>큰 시스템이 결코 해결해 주지 못하는 '작은 골목길의 문제들'을 스스로 풀어낼 수 있는 국가적 역량</b>으로"</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">강의 전 담당자 확인 4항목: <b>망분리·외부 접속 · 설치 권한 · 계정·요금제 · 기관 보안 지침</b> — 결과가 커리큘럼을 바꾼다</span>
+    <span class="r">출처 — 통합교재 p228~p236 (M5. 오픈소스·로컬 AI 생태계) · 실습 100선의 ★ = 폐쇄망 수행 가능</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>30</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s29">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">31</span><span class="lb">4부 · 난이도와 환경</span></div>
+      <h1>AI PoC 10개 기관 — <em class="c">기관별 문제상황과 기술 스택</em></h1>
+      <div class="headsub">같은 "AI 도입"이라도 기관의 문제가 다르면 답이 다르다. 아래는 실제 컨설팅에서 나온 기관별 산출물이다. 강의 설계는 AI 제품이 아니라 기관 업무를 기준으로 한다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">행정안전부 재난정보통신과 — 하이브리드 번역<small>속도와 품질의 분리</small></div>
+        <div class="ri">· 문제 — 구글 번역의 오역(긴급성 약화·직역) / <b>LLM 직접 적용 시 10초 이상 지연</b>되어 재난 상황에 부적합<br>· 답 — ① 구글 API로 초안 생성(속도) → ② <b>LLM이 중요 오역만 교정(May→Must)</b> → ③ 표준 번역 사전(Rule) 강제 적용</div></div>
+      <div class="role"><div class="rt">부산 사하구 — 내부망 전용 sLLM '사하아이'<small>보안 제약이 설계를 결정</small></div>
+        <div class="ri">· 문제 — 잦은 인사이동으로 업무 연속성 저하 / <b>보안 문제로 외부 상용 AI 사용 불가</b> 및 예산 제약<br>· 답 — 외부망 차단 환경에서 <b>Ollama(sLLM) + Qdrant(벡터DB)</b> 구동. 사용자 PC에 데이터 저장(<b>Zero Trust</b>) · 문서 기반 RAG 챗봇</div></div>
+      <div class="stat6 a"><div class="n">600만 건</div><div class="l">부산 온천천 수위 예측<br>상-하류 지연 37~42분 규명</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">기관별 문제상황 → 산출물</span><span class="sx">"공공기관 AI 교육은 AI 제품을 기준으로 나누는 것이 아니라 기관 업무를 기준으로 설계해야 한다"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">경기도 김포시 — 이원화 전략 (Dual System)</b><span class="sz" style="color:#4266a3">보안/비보안 분리</span><span class="cfg">문제 — 부서별 AI 도입 기준 부재 / 방대한 내부 규정 확인 지연 / 설문 분석 수작업 비효율</span><span class="sch">답 — ① 업무별(보안/비보안) AI 활용 표준 절차 수립 ② (보안) <b>Ollama+ChromaDB</b> 내부망 규정 검색 챗봇 ③ (비보안) <b>Supabase+OpenAI API</b> 설문 자동 분석 웹</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">병무청 · 조달청 · 고용노동부 — RAG 고도화</b><span class="sz" style="color:#2e8a5c">검색 정확도</span><span class="cfg">병무청 — <b>Semantic Chunking</b>으로 법령을 의미 단위 분할, <b>Llama 3.3 70B + 리랭커(Reranker)</b>로 출처 제시 / 조달청 — 법령·제품을 <b>별도 컬렉션(Multi-Collection)</b>으로 나눠 AI가 질문 의도에 맞는 DB 선택 / 고용노동부 — PDF 구조 분석으로 판정서 유형 자동 감지, <b>Llama 3.1</b> 기반 태그 생성</span><span class="sch">→ RAG 4단계와 재순위 (22장)</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">대구 군위군 · 경기 고양시 — 웹 도구와 서버리스</b><span class="sz" style="color:#c38424">저비용</span><span class="cfg">군위군 — <b>React</b> 웹에서 엑셀 업로드 시 즉시 시각화, <b>GPT-4o</b>가 문항 유형 분류·주관식 감성 분석, <b>한글(HWP) 보고서 자동 생성</b> / 고양시 — <b>키워드+벡터 하이브리드 검색</b>으로 매뉴얼 검색 정확도 향상, Supabase+OpenAI 서버리스</span><span class="sch">→ 바이브코딩·노코드 (20장) · 백엔드 구성 (24장)</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">대전 중구 — 양방향 AI 인수인계</b><span class="sz" style="color:#141b28">인사이동 대응</span><span class="cfg">문제 — 형식적인 인수인계로 업무 지식 단절 / 인계자의 문서 작성 부담과 인수자의 업무 파악 지연</span><span class="sch">답 — (인계자) 업로드 문서를 AI가 분석해 <b>인계서 초안 자동 첨삭</b> / (인수자) 인계 내용 기반 <b>AI 챗봇과 대화하며 업무 파악</b>(RAG). 군산시 「서무실록」(07장)과 같은 문제</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">기관별 설계의 갈림길: <b>보안 등급 · 데이터 형식 · 응답 속도 요구</b> — 이 셋이 스택을 결정한다</span>
+    <span class="r">출처 — 통합교재 p188 [CASE STUDY] AI PoC 컨설팅 기관별 문제상황과 산출물</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>31</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s29">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">32</span><span class="lb">4부 · 난이도와 환경</span></div>
+      <h1>분야 4축 × 난이도 — <em>포지셔닝 맵</em></h1>
+      <div class="headsub">분야를 네 축으로 나누고 난이도와 교차하면 태스크 단위 포지셔닝 맵이 된다. 실습 모듈 100선의 분야 6종이 이 네 축에서 파생됐다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div class="stat6"><div class="n">A 문서</div><div class="l">작성 · 검토 · 요약</div></div>
+      <div class="stat6 g"><div class="n">B 콘텐츠</div><div class="l">멀티모달 · 이미지 · 영상</div></div>
+      <div class="stat6 a"><div class="n">C 데이터</div><div class="l">엑셀 · 파이썬 · 통계</div></div>
+      <div class="stat6"><div class="n">D 바이브코딩</div><div class="l">웹 · 업무자동화</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">분야별 내용과 대표 도구</span><span class="sx">실습 모듈 100선 분야 — A 문서·행정(22) / B 콘텐츠·디자인(18) / C 데이터·분석(20) / D 바이브코딩(22) / E 에이전트·자동화(12) / F 공통·기반(6)</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">A · 문서</b><span class="sz" style="color:#4266a3">L1~L2</span><span class="cfg">작성·검토·요약. 5대 업무 — ① 정리(비정형 자료 구조화) ② 근거(귀납·연역) ③ 양식(격식체·문체 변환) ④ 콘텐츠(스토리보드) ⑤ 검토(계획 vs 실행, 루브릭 채점)</span><span class="sch">ChatGPT · Claude · Gemini · NotebookLM(슬라이드) · Napkin(도식화)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">B · 콘텐츠 (멀티모달)</b><span class="sz" style="color:#2e8a5c">L1~L3</span><span class="cfg">이미지 프롬프트(스타일·조명·구도), 카드뉴스, 영상 스크립트(훅·본문·CTA), 나레이션, 자막. Google Flow는 프롬프트→영상에 컷·프레임 개념 도입</span><span class="sch">Higgsfield · Krea · Midjourney · ElevenLabs · GPT Voice · Google Flow · Canva · Vrew</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">C · 데이터 분석</b><span class="sz" style="color:#c38424">L2~L4</span><span class="cfg">엑셀 어시스트(롱·와이드 포맷, VLOOKUP·XLOOKUP·INDEX/MATCH·SUMPRODUCT·배열 수식), 피벗·조건부서식·차트, VBA 매크로, SQL(SELECT·WHERE·GROUP BY·JOIN), EDA·기술통계(평균·중앙값·분산·표준편차·IQR)</span><span class="sch">Excel · PowerQuery · ChatGPT · SQLite · DBeaver · Colab</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">D · 바이브 코딩 업무자동화</b><span class="sz" style="color:#141b28">L2~L4</span><span class="cfg">웹 개발·웹 서비스 중심, 파이썬 업무자동화, JS·브라우저·HTML. 개발자 밸류체인 요소를 일반인 관점에서 재해석 (러스트는 난이도 과함)</span><span class="sch">Lovable · Bolt · v0 · Replit / Claude Code · Cursor · Antigravity / Playwright · openpyxl · pdfplumber</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">과정 편성 판단: <b>대상 직군이 다루는 자료의 형식</b> — 표 중심이면 C, 문서 중심이면 A</span>
+    <span class="r">출처 — 음성 구술 노트 도식 4 · 모듈카드 라이브러리 분류축</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>32</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s30">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">33</span><span class="lb">4부 · 난이도와 환경</span></div>
+      <h1>생성형 AI 실무적용 지도 — <em>활용</em>과 <em class="c">구축</em>의 경계</h1>
+      <div class="headsub">기술단계를 가로축, 실무영역을 세로축에 놓은 지도다. 왼쪽 절반(활용)이 강의 대상이고, 오른쪽으로 갈수록 구축 사업이 된다. "우리도 파인튜닝 해야 하나요"에 대한 답이 여기 있다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">활용 · UTILIZATION<small>생산성 향상 — 강의 대상</small></div>
+        <div class="ri">· <b>프롬프트 활용 → Agent 서비스 활용 → Workflow 활용</b><br>· 개인이 결재 없이 시작 가능. 실습 모듈 100선의 대부분</div></div>
+      <div class="role"><div class="rt">구축 · DEVELOPMENT<small>조직 사업 — 배경 설명</small></div>
+        <div class="ri">· <b>RAG·Embedding → AI Agent 설계/개발 → Fine-Tuning → 파운데이션 모델</b><br>· 예산·조직·데이터 정제 비용이 발생. 대부분의 기관은 RAG 단계에서 해결됨</div></div>
+      <div class="stat6 a"><div class="n">5영역</div><div class="l">문서작성 · 자료수집 · 이미지<br>데이터분석 · 프로그래밍</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">실무영역별 — 활용 단계에서 구축 단계로 갈 때 무엇이 달라지나</span><span class="sx">"프롬프트·Agent는 생산성 향상에, RAG·Agent 설계는 맞춤형 AI 구축에, Fine-tuning 이상은 조직 전용 모델에 연결됨"</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">문서작성</b><span class="sz" style="color:#4266a3">활용 → 구축</span><span class="cfg">활용 — 원하는 톤·구조·형식으로 작성 → 보고서 자동생성 서비스 → 문서 작성 전체 흐름 자동화</span><span class="sch">구축 — 내부 문서 기반 맞춤 답변(RAG) → 정책·보고용 내부문서 처리 Agent 설계 → 기관 문서 스타일 학습(Fine-tuning)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">자료수집 · 요약</b><span class="sz" style="color:#2e8a5c">활용 → 구축</span><span class="cfg">활용 — 조사·요약 프롬프트 설계 → 요약/정보검색 AI → 수집·정리·요약 자동화</span><span class="sch">구축 — 기관 자료 기반 고정밀 검색 → 자료 수집 Agent 구축 → 전문 문헌 요약 모델 고도화</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">데이터분석</b><span class="sz" style="color:#c38424">활용 → 구축</span><span class="cfg">활용 — 분석 질문·표 작성 프롬프트 → 데이터요약/통계 Agent → 분석 Workflow 자동화</span><span class="sch">구축 — 데이터 임베딩 기반 탐색형 분석 → 의사결정 Agent 설계 → 분석 정확도 향상(Fine-tuning)</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">프로그래밍</b><span class="sz" style="color:#141b28">활용 → 구축</span><span class="cfg">활용 — 코드 생성·수정 요청 → 코드 자동생성 서비스 → 기존 프로그램 자동화</span><span class="sch">구축 — 코드 검색/문서 연결 → 코드 자동작성 Agent 개발 → 개발자용 모델 개발</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">검토 순서: <b>프롬프트 → RAG → 로컬 sLM → 파인튜닝</b> — 순서를 뒤집으면 비용이 먼저 나간다</span>
+    <span class="r">출처 — 통합교재 p027 · 도구 ChatGPT · Gemini · AI Studio · Claude · Copilot · Perplexity · Cursor · Lovable · v0</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>33</b> / 36</span></div>
+</section>
+
+<section class="slide key" id="s31">
+  <div class="ktop">
+    <span class="kt1">생성형AI 강사양성과정 이론편<small>GENERATIVE AI INSTRUCTOR</small></span>
+    <span class="kt2">5부 · 모듈</span>
+  </div>
+  <div class="khdr">
+    <div class="keyebrow">5부 · 모듈 · 간지 05</div>
+    <div class="ktitle">활동 중심으로 묶고, 도구는 병기한다</div>
+  </div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">05</div>
+    <div class="ktxt">
+      <h2>도구는 반년마다 바뀌고<br><em>활동은 오래 간다</em></h2>
+      <p>"ChatGPT 활용법"을 모듈명으로 쓰면 서비스가 바뀔 때 모듈 전체를 다시 써야 한다. "회의록에서 조치사항 표 만들기 (ChatGPT · Claude)"로 쓰면 <b>도구가 바뀔 때 괄호 안만 교체</b>하면 된다. 실습 절차는 그대로 남는다.</p>
+      <p>5부는 전 실습 공통 적용 4항목과 모듈 구조(34장), 선택 기준과 조합 레시피(35장), 현장 장애 대응(36장)을 다룬다. 이 과정의 최종 산출물은 <b>담당 기관용 커리큘럼 1건</b>이다.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="slide" id="s32">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">34</span><span class="lb">5부 · 모듈</span></div>
+      <h1>전 실습 공통 적용 <em>4항목</em> — 100선 카드의 <em class="c">고정 블록</em></h1>
+      <div class="headsub">아래 네 항목은 W-001~W-100 <b>모든 카드에 같은 자리로 들어간다.</b> 예시는 실물 카드 W-002(긴 PDF·보고서 통째로 요약하고 질의응답하기 · L1 · 30~50분)에서 그대로 인용했다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1.45fr 1fr">
+      <div class="role"><div class="rt">카드 1장의 고정 블록 순서<small>1주제 1카드 · 60~90분</small></div>
+        <div class="ri">핵심 메시지 → <b>보안·책임 경계</b> → 실습 워크플로우(1분 데모 + 5단계) → <b>결과물</b> → <b>진행 포인트</b> → 확장 연결 카드 → <b>복붙 프롬프트</b></div></div>
+      <div class="role"><div class="rt">항목 ②가 바뀌었다<small>2022~23 → 2025~26</small></div>
+        <div class="ri">· 구 항목 — "<b>프롬프트 설계</b>" · 기법 암기 시대의 기준<br>· 현 항목 — "<b>컨텍스트 설계</b>" · "프롬프트는 그중 하나에 불과함"(16장)</div></div>
+      <div class="stat6 a"><div class="n">100/100</div><div class="l">전 카드 동일 구조<br>렌더 검증 완료</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">4항목 ↔ 카드 블록 ↔ 실물 예시(W-002)</span><span class="sx">하나라도 빠지면 실습이 시연으로 바뀐다 · 전용 카드가 따로 있는 항목은 오른쪽에 표기</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#b94a48"><b class="ag">① 컨텍스트 설계 (구 프롬프트 설계)</b><span class="sz" style="color:#b94a48">블록 — 복붙 프롬프트</span><span class="cfg">W-002 실물 — "첨부한 보고서를 <b>(과장 보고용)</b> 1장으로 요약해줘. 핵심 결론 3개, 각 결론의 <b>근거 쪽수</b>, 쟁점 3개를 표로 정리. <b>이후 내 질문에는 이 문서의 근거로만 답하고</b> 쪽수를 표시해줘." — 첨부 문서가 곧 맥락</span><span class="sch">전용 카드 — W-003 메타 프롬프트 · W-013 NotebookLM 지식창고 · W-021 프롬프트 라이브러리</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">② 결과물 — 업무 적용 가능성</b><span class="sz" style="color:#2e8a5c">블록 — 결과물</span><span class="cfg">W-002 실물 — "<b>내 업무 문서로 만든 1장 요약 브리핑</b> / <b>근거 쪽수가 달린 질의응답 기록</b>". 목록의 산출물 열에 카드마다 명시 — 회의록+액션아이템 표(W-006) · 신구 대비표(W-008) · HWPX(W-014)</span><span class="sch">확인 — 다음 주 업무에 그대로 쓸 수 있는가</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">③ 수정 과정 · 오류 대응</b><span class="sz" style="color:#c38424">블록 — 진행 포인트</span><span class="cfg">W-002 실물 — "<b>파일 크기 제한 · 쪽수 인용 검증 · 스캔본(이미지 PDF)은 OCR 필요</b>". 첫 응답의 오류를 식별해 조건을 추가하고 재요청하는 <b>재질의 루프</b>를 실습에 포함</span><span class="sch">전용 카드 — <b>W-011 환각 검증 — 사실·추론 분리와 출처 확인</b>(L1 · 30분 · <b>공공 필수</b>)</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">④ 보안 · 책임 경계</b><span class="sz" style="color:#141b28">블록 — 보안·책임 경계</span><span class="cfg">W-002 실물 — "<b>비공개 문서는 외부 AI에 올리지 않는다</b> — 실습은 <b>공개 자료</b>로, 내부자료는 <b>등급 확인 후</b>. 요약 결과는 반드시 원문 대조"</span><span class="sch">실행 — 가상 데이터 · <b>Receive Code, Run Local</b>(29장) · ★ 표시 = 폐쇄망 수행 가능 카드</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">기준의 이동: <b>"프롬프트를 잘 썼는가"에서 "맥락을 어떻게 구성하고, 검증하고, 경계를 판단했는가"로</b></span>
+    <span class="r">도구 성능·계정 등급에 좌우되는 결과물만으로는 평가 불가 · 출처 모듈카드 라이브러리 W-002 · 통합교재 p008·p020</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>34</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s33">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">35</span><span class="lb">5부 · 모듈</span></div>
+      <h1>선택 기준과 <em class="c">조합 레시피</em> — 같은 카탈로그, 다른 과정</h1>
+      <div class="headsub">100장을 순서대로 다 가르치지 않는다. 환경 → 직군 → 수준 → 시간 순으로 필터를 걸어 4~8개를 고르고 조합한다. 아래는 실제 조합 예시다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1fr 1fr 1fr 1.45fr">
+      <div class="stat6"><div class="n">① 환경</div><div class="l">망분리 → ★ 모듈만<br>클라우드 도구 제외</div></div>
+      <div class="stat6 g"><div class="n">② 직군</div><div class="l">분야 6종 중 선택<br>표 중심 C · 문서 중심 A</div></div>
+      <div class="stat6 a"><div class="n">③ 수준</div><div class="l">미경험 ★ / 실무자 ★~★★<br>파워유저 ★★~★★★</div></div>
+      <div class="role"><div class="rt">④ 시간 · ⑤ 난이도 곡선 · ⑥ 첫 감탄<small>배치 규율</small></div>
+        <div class="ri">· 모듈 1개 = 60~90분 → <b>6시간 = 모듈 4~5개 + 공통 프레임 1개</b><br>· 개념 소개 → 실무 적용 → 심화 순. <b>첫 실습은 반드시 성공하도록</b> 설계<br>· 실습 0번 패턴 — "샘플 파일 100개 만들어줘" → 눈앞에서 100개 생성</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">과정 유형별 조합</span><span class="sx">기관별 업무 예시 — 김포시(예산집행률·복지안내·문서분류) / 식약처(식품안전 검사·행정처분) / 병무청(병역판정·처리시간·민원) / 농진청(농업 데이터·정책자료) / 관세청(상담·추천)</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">관리자·임원 브리핑 · 3시간</b><span class="sz" style="color:#4266a3">인터넷 가능</span><span class="cfg">AI 활용 3단 구분 → AI 트렌드 브리핑 → 단일 HTML 라이브 시연. 복붙 수준 체험 + 확산 전략 토론</span><span class="sch">산출물 — 우리 기관 자동화 우선순위 맵</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">공공기관 업무자동화 1일 · 6시간</b><span class="sz" style="color:#2e8a5c">망분리 대응</span><span class="cfg">AI 활용 3단 구분 → 문서 작성 5패턴 → 공문서·HWPX 자동생성 → 단일 HTML 업무도구 → 파이썬 파일 자동화 → 망분리 배포 전략</span><span class="sch">산출물 — 즉시 제출 가능한 HWPX 1건 + HTML 도구 1개</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">데이터 분석 1일 · 6시간</b><span class="sz" style="color:#c38424">2026 표준</span><span class="cfg">AI 활용 3단 구분 → 코딩 에이전트 입문 → 엑셀+LLM 싱크 → OpenPyXL 엑셀 제어 → 시각화 대시보드 → SQLite DB 분석(+MCP 소개)</span><span class="sch">산출물 — 분석 대시보드 + SQLite DB</span></div>
+        <div class="agrow" style="border-left-color:#141b28"><b class="ag">강사 양성 과정 · 2~3일</b><span class="sz" style="color:#141b28">이 과정</span><span class="cfg">전 모듈 속성 체험 + <b>모듈 조립 실습</b>(가상 발주 요건 → 커리큘럼 설계) + <b>시강</b></span><span class="sch">산출물 — 담당 기관용 커리큘럼 1건 + 시강 피드백</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">설계 기준: <b>AI 제품이 아니라 기관 업무를 기준으로</b> 과정을 나눈다</span>
+    <span class="r">출처 — CDSA 강의 모듈 카탈로그 · 나의 기록들</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>35</b> / 36</span></div>
+</section>
+
+<section class="slide" id="s36">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">36</span><span class="lb">5부 · 모듈</span></div>
+      <h1>강사의 <em>장애 대응</em> 역량과 이론편 정리</h1>
+      <div class="headsub">수강생 PC에서 안 되는 이유를 진단하고 대체 경로를 제시하는 능력이 일반 강사와의 차별점이다. 아래는 실제로 반복해 겪은 장애 목록이다.</div>
+    </div>
+    <div class="brand"><div class="t1">생성형AI <span>강사양성</span></div><div class="t2">행정안전부 · NIA</div></div>
+  </div>
+  <div class="main s6x-main">
+    <div class="s6x-top" style="grid-template-columns:1.45fr 1fr">
+      <div class="role"><div class="rt">실제 장애 목록<small>강사가 겪은 것</small></div>
+        <div class="ri">· IDE 확장프로그램이 열리지 않음 · Python 버전·라이브러리 호환성 · Electron GPU 충돌<br>· <b>MS Store가 차단된 교육용 PC</b> · winget 설치 · Rainbow CSV 미표시 · Three.js 미표시<br>· <b>CDN이 폐쇄망에서 동작하지 않음</b> · Tkinter 콜백 오류 · 모델 학습 무한 루프<br>· PDF 표 추출 실패 · 슬라이드 마스터 수정 불가 · <b>배포 시 API 키 노출</b></div></div>
+      <div class="stat6 a"><div class="n">전일 리허설</div><div class="l">화면 변경 확인 · 대체 도구 1개 지정</div></div>
+    </div>
+    <div class="sec">
+      <div class="sl"><span class="tx">이론편 36장 요약 — 부별 결론</span><span class="sx">괄호 안은 해당 장 번호</span><span class="ln"></span></div>
+      <div class="s6x-rows" style="grid-template-rows:repeat(4,1fr)">
+        <div class="agrow" style="border-left-color:#4266a3"><b class="ag">1부 · 강사</b><span class="sz" style="color:#4266a3">01~13</span><span class="cfg">강의는 강연이 아니다(간지01). 포지셔닝 맵 — 전문성·대중성 × 돈버는법·역량증대(02) · 트렌드 7과 모수 계산(03). M.A.S.T.E.R 6축이 준비 순서(04). 메시지는 "어떤 문제를 해결할 것인가"에서(05). 명제·인용·사례 레퍼토리를 축적(06~07)</span><span class="sch">자료조사 7단계와 지식창고(08~09) · 커리큘럼 구성 프롬프트(10) · 시각화 @@P11@@(11) · 리허설(12) · 상비 도구(13)</span></div>
+        <div class="agrow" style="border-left-color:#2e8a5c"><b class="ag">2부 · 기술 구조</b><span class="sz" style="color:#2e8a5c">14~24</span><span class="cfg">우리 자리는 활용단 — 고속도로가 아니라 골목길(14). <b>LLM은 지식 DB가 아니라 확률 모델, 환각은 구조적 한계</b>(15). <b>프롬프트는 컨텍스트의 8분의 1</b>(16). 소스 지정이 환각 대응의 1차 수단(17). 에이전트 = LLM + 촉수(18~19)</span><span class="sch">하네스 = 반복 루프의 메타-구조(20) · RPA와의 차이(21) · RAG 4단계(22) · MCP = 표준 플러그(23) · 키는 백엔드에(24)</span></div>
+        <div class="agrow" style="border-left-color:#c38424"><b class="ag">3부 · 데이터와 문제 정의</b><span class="sz" style="color:#c38424">25~27</span><span class="cfg">인지편향 — 야구방망이 문제, 확증편향(테라노스), 앤스컴 콰르텟·심슨의 역설(25). <b>데이터 분석의 본질은 DX — 현실을 X-Y로 번역</b>(26). SQL은 외울 언어가 아니라 부탁할 언어(27)</span><span class="sch"><b>"코딩보다 문제정의 역량이 더 중요하다"</b> — 기술은 진부화되지만 문제 설정 능력은 남는다</span></div>
+        <div class="agrow" style="border-left-color:#141b30"><b class="ag">4부 · 환경 · 5부 · 모듈</b><span class="sz" style="color:#141b30">28~36</span><span class="cfg">난이도 L1~L5(28) · Receive Code Run Local(29) · <b>민첩한 AI 8기술 — 폐쇄망에서 돌아가는 것들</b>(30) · PoC 11개 기관 스택(31) · 분야×난이도(32) · 활용과 구축의 경계(33)</span><span class="sch">전 실습 공통 4항목 — <b>컨텍스트 설계·산출물·검증·책임 경계</b>(34) · 조합 레시피(35) · 장애 대응(36). <b>다음 단계 — 100선에서 4~8개를 골라 커리큘럼 1건</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">KEY</span>
+    <span class="t">강사의 차별점: <b>설치·권한·네트워크·브라우저·버전 문제의 대체 경로를 제시하는 능력</b></span>
+    <span class="r">모듈카드 라이브러리 W-001~W-100 · 출처 나의 기록들</span>
+  </div>
+  <div class="foot"><span>생성형AI 강사양성과정 이론편</span><span>행정안전부 · NIA · 2026</span><span class="pg"><b>36</b> / 36</span></div>
+</section>
+
+</div>
+
+<script>
+// ---- per-slide shot mode: ?slide=N ----
+(function(){
+  const p = new URLSearchParams(location.search).get('slide');
+  if(p){
+    document.body.classList.add('shot');
+    document.querySelectorAll('.slide').forEach((s,i)=>{ if(i+1!==+p) s.style.display='none'; });
+    window.scrollTo(0,0);
+  }
+})();
+
+// ---- presentation mode (P / ▶버튼 / 더블클릭 진입, Esc 종료) ----
+(function(){
+  if(document.body.classList.contains('shot')) return;
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0, present=false;
+  const SEL='.head .kick,.head h1,.head .headsub,.head .brand,.s1-models,.sl,.step,.arrow,.op,'+
+            '.s2-sum,.s2-big,.case,.dm,.s4-trend,.loopnote,.colh,.cap,.trk,.grade,'+
+            '.s7-score,.mtx>*,.relay,.anchor,.cover h1,.cv-sub,.cv-item,.cv-stats .st,.ktop,.keyebrow,.ktitle,.knum,.ktxt h2,.ktxt p,.stat6,.role,.agrow,.npanel,.nethub,.csrow,.dstep';
+  let editing=false;
+  const bar=document.createElement('div');
+  bar.className='ptools';
+  bar.innerHTML='<span class="hintxt">P 발표 · ←→ 이동 · Esc 종료</span>'+
+    '<button type="button" data-act="edit">✏ 편집</button>'+
+    '<button type="button" data-act="save">💾 저장 HTML</button>'+
+    '<button type="button" data-act="pdf">📄 PDF</button>'+
+    '<button type="button" class="primary" data-act="play">▶ 발표</button>';
+  document.body.appendChild(bar);
+  const btnEdit=bar.querySelector('[data-act="edit"]');
+  function setEdit(on){
+    editing=on;
+    document.body.classList.toggle('editing',on);
+    document.querySelectorAll('.slide').forEach(s=>{
+      if(on) s.setAttribute('contenteditable','true');
+      else s.removeAttribute('contenteditable');
+    });
+    btnEdit.classList.toggle('on',on);
+    btnEdit.textContent=on?'✔ 편집 완료':'✏ 편집';
+    if(!on && typeof drawWires==='function') setTimeout(drawWires,60);
+  }
+  function saveHTML(){
+    if(editing) setEdit(false);
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.ptools').forEach(e=>e.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.a-el').forEach(e=>{
+      e.classList.remove('a-el'); e.style.removeProperty('--d');
+      if(!e.getAttribute('style')) e.removeAttribute('style');
+    });
+    const b=clone.querySelector('body'); if(b) b.removeAttribute('class');
+    clone.querySelectorAll('.slide').forEach(s=>{
+      s.classList.remove('cur','reveal');
+      s.style.removeProperty('--sc'); s.style.removeProperty('display');
+      if(!s.getAttribute('style')) s.removeAttribute('style');
+    });
+    const svg=clone.querySelector('svg.wires');
+    if(svg){svg.innerHTML='';svg.removeAttribute('viewBox');}
+    const html='<!DOCTYPE html>\n'+clone.outerHTML;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    const d=new Date(), z=n=>String(n).padStart(2,'0');
+    a.download='AI챔피언_키노트_수정_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+'.html';
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+  bar.addEventListener('click',e=>{
+    const btn=e.target.closest('button'); if(!btn) return;
+    const act=btn.dataset.act;
+    if(act==='edit') setEdit(!editing);
+    else if(act==='save') saveHTML();
+    else if(act==='pdf'){ if(editing) setEdit(false); setTimeout(()=>window.print(),120); }
+    else if(act==='play'){ if(editing) setEdit(false); enter(); }
+  });
+  function mark(slide){
+    slide.querySelectorAll(SEL).forEach((e,i)=>{
+      e.classList.add('a-el');
+      e.style.setProperty('--d',Math.min(i*55,1500)+'ms');
+    });
+  }
+  function fit(){
+    const sc=Math.min(innerWidth/1280,innerHeight/720);
+    slides.forEach(s=>s.style.setProperty('--sc',sc));
+  }
+  function animateWires(slide){
+    const svg=slide.querySelector('svg.wires'); if(!svg) return;
+    svg.querySelectorAll('path').forEach((p,i)=>{
+      try{
+        const L=p.getTotalLength(); if(!L) return;
+        p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.style.transition='none';
+        requestAnimationFrame(()=>{
+          p.style.transition='stroke-dashoffset .9s ease '+(600+i*35)+'ms';
+          p.style.strokeDashoffset='0';
+        });
+      }catch(err){}
+    });
+    svg.querySelectorAll('circle').forEach((c,i)=>{
+      c.style.opacity='0'; c.style.transition='none';
+      requestAnimationFrame(()=>{
+        c.style.transition='opacity .4s ease '+(1000+i*35)+'ms';
+        c.style.opacity='1';
+      });
+    });
+  }
+  function show(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{s.classList.toggle('cur',i===cur);s.classList.remove('reveal');});
+    const s=slides[cur];
+    mark(s);
+    if(typeof drawWires==='function') drawWires(); if(typeof drawNet==='function') drawNet();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      s.classList.add('reveal');
+      animateWires(s);
+    }));
+  }
+  function enter(){
+    if(present) return;
+    let idx=0;
+    slides.forEach((s,i)=>{ if(s.getBoundingClientRect().top < innerHeight/2) idx=i; });
+    present=true; document.body.classList.add('present'); fit();
+    show(idx);
+    if(document.documentElement.requestFullscreen)
+      document.documentElement.requestFullscreen().catch(()=>{});
+  }
+  function exit(){
+    if(!present) return;
+    present=false; document.body.classList.remove('present');
+    slides.forEach(s=>s.classList.remove('cur','reveal'));
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    if(typeof drawWires==='function') setTimeout(drawWires,60);
+    slides[cur].scrollIntoView();
+  }
+  document.addEventListener('dblclick',()=>{ if(!present && !editing) enter(); });
+  addEventListener('resize',()=>{ if(present) fit(); });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) exit(); });
+  document.addEventListener('keydown',e=>{
+    if(editing){ if(e.key==='Escape') setEdit(false); return; }
+    if(!present){
+      if(e.key==='p'||e.key==='P'){ enter(); return; }
+      if(e.key==='ArrowRight'||e.key==='PageDown'){ cur=Math.min(slides.length-1,cur+1); slides[cur].scrollIntoView({behavior:'smooth'}); }
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){ cur=Math.max(0,cur-1); slides[cur].scrollIntoView({behavior:'smooth'}); }
+      return;
+    }
+    if(e.key==='Escape'){ exit(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){ e.preventDefault(); show(cur+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); show(cur-1); }
+    else if(e.key==='Home'){ show(0); }
+    else if(e.key==='End'){ show(slides.length-1); }
+  });
+  // ?present=1 로 열면 바로 발표 모드
+  if(new URLSearchParams(location.search).get('present')) setTimeout(enter,120);
+})();
+
+// ---- slide 6 flowchart wires (measured coordinates) ----
+function drawWires(){
+  const map=document.getElementById('wiremap'); if(!map) return;
+  const s6=document.getElementById('s6'); if(s6.style.display==='none') return;
+  const svg=document.getElementById('wires6');
+  const mr=map.getBoundingClientRect();
+  svg.setAttribute('viewBox','0 0 '+mr.width+' '+mr.height);
+  const R=id=>{const r=document.getElementById(id).getBoundingClientRect();
+    return {l:r.left-mr.left, r:r.right-mr.left, t:r.top-mr.top, b:r.bottom-mr.top,
+            cy:r.top-mr.top+r.height/2};};
+  const caps=['cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8','cap9','cap10'].map(R);
+  const trks=['trk1','trk2','trk3','trk4'].map(R);
+  const busX=caps[0].r+15;
+  const BUS='#c3cad6';
+  let paths=[];
+  caps.forEach(c=>paths.push(`<path d="M ${c.r} ${c.cy} H ${busX}" stroke="${BUS}" stroke-width="1.6" fill="none"/>`));
+  paths.push(`<path d="M ${busX} ${caps[0].cy} V ${caps[9].cy}" stroke="${BUS}" stroke-width="1.6" fill="none"/>`);
+  trks.forEach(t=>{
+    paths.push(`<path d="M ${busX} ${t.cy} H ${t.l}" stroke="${BUS}" stroke-width="1.6" fill="none"/>`);
+    paths.push(`<circle cx="${t.l}" cy="${t.cy}" r="2.8" fill="#a4aec0"/>`);
+  });
+  const g=R('grdG'), b=R('grdB'), k=R('grdK');
+  const wire=(t,gr,col,w)=>{
+    const x1=t.r, y1=t.cy, x2=gr.l, y2=gr.cy, mx=(x1+x2)/2;
+    paths.push(`<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" stroke="${col}" stroke-width="${w}" fill="none" opacity="0.85"/>`);
+    paths.push(`<circle cx="${x2}" cy="${y2}" r="3.2" fill="${col}"/>`);
+  };
+  wire(trks[0],g,'#ccd4e0',1.4); wire(trks[0],b,'#ccd4e0',1.4); wire(trks[0],k,'#ccd4e0',1.4);
+  wire(trks[1],g,'#2e8a5c',2.8);
+  wire(trks[2],b,'#4266a3',2.8);
+  wire(trks[3],k,'#1c2331',2.8);
+  svg.innerHTML=paths.join('');
+}
+function drawNet(){
+  const map=document.getElementById('netmap'); if(!map) return;
+  const sl=document.getElementById('s7x'); if(!sl||sl.style.display==='none') return;
+  const svg=document.getElementById('wires8'); if(!svg) return;
+  const mr=map.getBoundingClientRect(); if(mr.width<10) return;
+  svg.setAttribute('viewBox','0 0 '+mr.width+' '+mr.height);
+  const hb=document.getElementById('nethub').getBoundingClientRect();
+  const hx=hb.left-mr.left+hb.width/2, hy=hb.top-mr.top+hb.height/2;
+  const specs=[['np1','#b94a48'],['np2','#4266a3'],['np3','#2e8a5c'],['np4','#c38424'],['np5','#141b28'],['np6','#6f5aa8']];
+  let p='';
+  p+='<circle cx="'+hx+'" cy="'+hy+'" r="146" fill="none" stroke="#aab8cc" stroke-width="1" stroke-dasharray="3 7" opacity="0.65"/>';
+  p+='<circle cx="'+hx+'" cy="'+hy+'" r="188" fill="none" stroke="#b8c4d6" stroke-width="1" stroke-dasharray="2 9" opacity="0.4"/>';
+  specs.forEach(function(sp){
+    const r=document.getElementById(sp[0]).getBoundingClientRect();
+    const cx=r.left-mr.left+r.width/2, cy=r.top-mr.top+r.height/2;
+    const mx=(hx+cx)/2;
+    p+='<path d="M '+hx+' '+hy+' C '+mx+' '+hy+', '+mx+' '+cy+', '+cx+' '+cy+'" stroke="'+sp[1]+'" stroke-width="2.5" fill="none" opacity="0.85"/>';
+    const dx=cx-hx, dy=cy-hy, L=Math.hypot(dx,dy)||1;
+    p+='<circle cx="'+(hx+dx/L*118)+'" cy="'+(hy+dy/L*118)+'" r="3.6" fill="'+sp[1]+'"/>';
+    p+='<circle cx="'+(hx+dx/L*146)+'" cy="'+(hy+dy/L*146)+'" r="2.2" fill="'+sp[1]+'" opacity="0.65"/>';
+  });
+  svg.innerHTML=p;
+}
+window.addEventListener('load',drawNet);
+window.addEventListener('resize',drawNet);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{drawWires();drawNet();});}
+window.addEventListener('load',drawWires);
+window.addEventListener('resize',drawWires);
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>

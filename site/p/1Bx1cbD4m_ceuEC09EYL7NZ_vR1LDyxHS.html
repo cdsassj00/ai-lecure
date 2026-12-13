@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<!--
+  거시와 미시가 만날 때, 진짜 소버린 AI가 시작된다
+  ============================================================
+  · 신성진 · 한국데이터사이언티스트협회
+  · 실제 강연 전문(transcript)에 기반한 16장 슬라이드
+  · 단일 HTML · 외부 리소스 0 · 16:9 스크롤 스냅
+  · 키보드: ↓/↑ · j/k · PageDown/PageUp · Space · Home/End
+-->
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>거시와 미시가 만날 때, 진짜 소버린 AI가 시작된다 · 신성진</title>
+<style>
+/* ================================================================
+   COLOR · TYPE
+   ================================================================ */
+:root {
+  --paper:   #f6f3ec;
+  --paper-2: #eeeae0;
+  --ink:     #1a1611;
+  --ink-2:   #3a332a;
+  --ink-3:   #5e564a;
+  --ink-4:   #8a8275;
+  --ink-5:   #b8b0a2;
+  --line:    #d8d0bf;
+  --line-2:  #e8e1d0;
+  --accent:  #b84820;
+  --accent-2:#8a3618;
+  --letterbox: #0d0a06;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--letterbox);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+}
+
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system,
+               "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.011em;
+}
+
+.serif {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang",
+               Georgia, "Times New Roman", serif;
+  letter-spacing: -0.005em;
+}
+
+/* ================================================================
+   DECK · SLIDE · 16:9
+   ================================================================ */
+.deck {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+.deck::-webkit-scrollbar { width: 0; }
+
+.slide {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.slide-inner {
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc((100vh - 32px) * 16 / 9));
+  max-height: calc(100vh - 32px);
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5),
+              0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.pad {
+  flex: 1;
+  padding: clamp(42px, 5.2vh, 80px) clamp(60px, 6vw, 110px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ================================================================
+   SLIDE CHROME
+   ================================================================ */
+.slide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: clamp(14px, 1.6vh, 24px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(24px, 3vh, 48px);
+  flex-shrink: 0;
+}
+.slide-head .part {
+  font-size: clamp(10px, 0.95vw, 13px);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.slide-head .num {
+  font-size: clamp(10px, 0.95vw, 13px);
+  color: var(--ink-4);
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   TYPOGRAPHY SCALE
+   ================================================================ */
+.display {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  font-size: clamp(28px, 3.2vw, 54px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.display-l {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  font-size: clamp(34px, 3.8vw, 68px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.h1 {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  font-size: clamp(22px, 2.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.h2 {
+  font-size: clamp(17px, 1.7vw, 26px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.h3 {
+  font-size: clamp(14px, 1.3vw, 19px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.lead {
+  font-size: clamp(14px, 1.3vw, 19px);
+  line-height: 1.7;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.body {
+  font-size: clamp(12px, 1.05vw, 16px);
+  line-height: 1.78;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.caption {
+  font-size: clamp(11px, 1vw, 15px);
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+.micro {
+  font-size: clamp(10px, 0.85vw, 13px);
+  color: var(--ink-4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.label {
+  font-size: clamp(10px, 0.9vw, 13px);
+  color: var(--accent);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ================================================================
+   LAYOUT PRIMITIVES
+   ================================================================ */
+.grow    { flex: 1; min-height: 0; }
+.center  { align-items: center; justify-content: center; text-align: center; }
+.stack-s { display: flex; flex-direction: column; gap: clamp(6px, 0.8vh, 12px); }
+.stack   { display: flex; flex-direction: column; gap: clamp(12px, 1.4vh, 22px); }
+.stack-l { display: flex; flex-direction: column; gap: clamp(20px, 2.4vh, 40px); }
+.row     { display: flex; align-items: center; gap: clamp(16px, 1.8vw, 30px); }
+.split   { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 4.5vw, 90px); flex: 1; min-height: 0; }
+.split-3 { display: grid; grid-template-columns: 2fr 5fr; gap: clamp(30px, 3.5vw, 70px); flex: 1; min-height: 0; }
+.grid-4  { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: clamp(20px, 2vw, 36px); }
+.grid-2  { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2vw, 36px); }
+
+.mt-auto { margin-top: auto; }
+.text-c  { text-align: center; }
+
+/* ================================================================
+   EDITORIAL ELEMENTS
+   ================================================================ */
+.rule {
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  margin: clamp(14px, 1.8vh, 28px) 0;
+}
+.rule.c { margin-left: auto; margin-right: auto; }
+.rule.long { width: 120px; }
+
+.pull {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  font-style: italic;
+  font-size: clamp(14px, 1.35vw, 21px);
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 500;
+  padding-left: clamp(16px, 1.6vw, 28px);
+  border-left: 2px solid var(--accent);
+}
+.pull .attr {
+  display: block;
+  font-family: "Pretendard", sans-serif;
+  font-style: normal;
+  font-size: clamp(10px, 0.85vw, 13px);
+  color: var(--ink-4);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: clamp(8px, 1vh, 14px);
+  font-weight: 600;
+}
+
+.quote-lg {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.7vw, 28px);
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.numeral {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", serif;
+  font-size: clamp(44px, 4.8vw, 88px);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 0.85;
+  letter-spacing: -0.035em;
+}
+.numeral-s {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", serif;
+  font-size: clamp(22px, 2.2vw, 36px);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 0.9;
+}
+
+.ev-card {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(12px, 1.4vh, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.8vh, 12px);
+}
+.ev-card .n {
+  font-family: "Noto Serif KR", serif;
+  font-size: clamp(16px, 1.4vw, 22px);
+  color: var(--accent);
+  font-weight: 700;
+}
+.ev-card .t {
+  font-size: clamp(13px, 1.15vw, 18px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.ev-card .d {
+  font-size: clamp(10px, 0.9vw, 14px);
+  color: var(--ink-4);
+  line-height: 1.5;
+}
+
+pre.code {
+  font-family: "SF Mono", "D2Coding", Consolas, monospace;
+  font-size: clamp(11px, 1vw, 15px);
+  line-height: 1.55;
+  background: #1a1611;
+  color: #e8dfc8;
+  padding: clamp(14px, 1.6vh, 22px) clamp(18px, 1.6vw, 26px);
+  border-left: 3px solid var(--accent);
+  overflow: auto;
+  letter-spacing: 0;
+}
+pre.code .cm { color: #8a7d63; }
+pre.code .kw { color: #d4a068; }
+
+/* ================================================================
+   CHROME
+   ================================================================ */
+.chrome {
+  position: fixed;
+  bottom: 10px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.15em;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 0%;
+  z-index: 100;
+  transition: width 0.3s ease;
+}
+
+/* ================================================================
+   COVER
+   ================================================================ */
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: clamp(14px, 1.8vh, 26px);
+  border-bottom: 1px solid var(--line);
+}
+
+.cover-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(20px, 2.2vw, 40px);
+  padding-top: clamp(14px, 1.8vh, 26px);
+  border-top: 1px solid var(--line);
+}
+.cover-bottom .field .k {
+  font-size: clamp(9px, 0.85vw, 12px);
+  color: var(--ink-4);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.cover-bottom .field .v {
+  font-size: clamp(13px, 1.15vw, 18px);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .slide-inner { width: 100%; max-height: none; aspect-ratio: auto; height: 100vh; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<main class="deck" id="deck">
+
+<!-- =============================================================
+     01 · COVER
+     ============================================================= -->
+<section class="slide" data-part="Cover">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="cover-top">
+        <div class="micro">CDSA Keynote · Seoul 2026</div>
+        <div class="micro">No. 01 / 19</div>
+      </div>
+
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,2.6vh,44px);">
+        <div>
+          <div class="label" style="margin-bottom:clamp(14px,1.8vh,26px);">A KEYNOTE BY SHIN SUNG JIN</div>
+          <h1 class="display-l">거시와 미시가 만날 때,</h1>
+          <h1 class="display-l" style="color:var(--accent);">진짜 소버린 AI가 시작된다</h1>
+        </div>
+
+        <div class="rule long"></div>
+
+        <p class="lead serif" style="max-width:86%;font-style:italic;color:var(--ink-3);">
+          폐쇄망에서 실제로 돌아가는 여덟 가지 기술 — 그리고<br>
+          혁신과 규제의 시소를 다시 놓기 위한 하나의 제언.
+        </p>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="field">
+          <div class="k">발표</div>
+          <div class="v">신성진</div>
+        </div>
+        <div class="field">
+          <div class="k">소속</div>
+          <div class="v">한국데이터사이언티스트협회 (CDSA)</div>
+        </div>
+        <div class="field">
+          <div class="k">키워드</div>
+          <div class="v">거시 × 미시 · VIBE 코딩 · 폐쇄망</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     02 · PROLOGUE — 인사와 문제의식
+     ============================================================= -->
+<section class="slide" data-part="Prologue">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Prologue</div>
+        <div class="num">02 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral-s">I</div>
+          <h1 class="h1">인사와<br>문제의식</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            안녕하십니까. 한국 데이터 사이언티스트 협회 신성진입니다.
+            저는 AX를 연구하면서, 거시적 AX의 큰 물결 안에서 오히려 소외되고 있는
+            <strong>작은 현장의 문제들</strong>을 해결하기 위해
+            AX의 실무적 적용 방법을 고민해 왔습니다.
+          </p>
+          <p class="body">
+            먼저 이 자리에 중요한 많은 분들이 모이셨는데, 이렇게 중요한 자리에 초대해 주신
+            국장님께 감사의 말씀을 드립니다.
+          </p>
+
+          <blockquote class="pull">
+            오늘 제가 말씀드리고 싶은 내용은,<br>
+            AX 대전환의 문제에 있어
+            <span style="color:var(--accent);">두 줄기의 관점</span>입니다.
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     03 · TWO AXES — 거시와 미시
+     ============================================================= -->
+<section class="slide" data-part="Two Axes">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Two Axes</div>
+        <div class="num">03 / 19</div>
+      </div>
+
+      <h1 class="h1">거시와 미시, <span style="color:var(--accent);">두 개의 축</span></h1>
+      <div class="rule"></div>
+
+      <div class="split grow" style="margin-top:clamp(22px,2.6vh,42px);">
+        <div class="stack">
+          <div class="numeral-s" style="color:var(--ink-4);">01</div>
+          <div class="h2">소버린 AI <span class="caption" style="font-weight:400;color:var(--ink-4);">/ MACRO</span></div>
+          <div class="rule" style="background:var(--ink-4);"></div>
+          <p class="body">
+            하드웨어 자산의 확보, K-AI 파운데이션 모델, 그리고
+            <strong>조선 · 제조 · 방산 · 식량 보안</strong>에 이르기까지 —
+            우리나라 주력 산업을 AX와 결합시켜 역수출하는 방향.
+          </p>
+          <p class="body" style="color:var(--ink-3);">
+            진정한 소버린 AI는 AI 모델 자체가 아니라,
+            이미 작동하고 있는 국가적 자원들과 연계될 때 비로소 펼쳐집니다.
+          </p>
+        </div>
+
+        <div class="stack">
+          <div class="numeral-s">02</div>
+          <div class="h2">아래에서부터의 혁신 <span class="caption" style="font-weight:400;color:var(--ink-4);">/ MICRO</span></div>
+          <div class="rule"></div>
+          <p class="body">
+            우리는 <strong>직원 한 사람 한 사람</strong>이 AX를 통해 자신의 삶을 어떻게 변화시키고
+            생산성을 향상시킬지 고민해야 하는 단계에 이르렀습니다.
+          </p>
+          <p class="body" style="color:var(--ink-3);">
+            인공지능위원회나 소버린 AI를 외치며 K-AI를 만들어내는 거시적 전략의 흐름과 맞물려 —
+            손끝에서 벌어지는 전환의 문제입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     04 · TWO AXES · THE METAPHOR — 고속도로와 골목길
+     ============================================================= -->
+<section class="slide" data-part="Two Axes">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Two Axes · The Metaphor</div>
+        <div class="num">04 / 19</div>
+      </div>
+
+      <h1 class="h1">고속도로와 <span style="color:var(--accent);">골목길</span></h1>
+      <div class="rule"></div>
+
+      <div class="split-3 grow" style="margin-top:clamp(20px,2.4vh,38px);">
+        <div class="stack">
+          <div class="numeral-s" style="color:var(--ink-4);">03</div>
+          <h2 class="h2">두 축을<br>다시, 비유로</h2>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            방금 말씀드린 두 축을 조금 더 구체적인 비유로 바꿔보겠습니다.
+          </p>
+          <p class="body">
+            <strong>거시적 축</strong>은 국가가 전국에 <strong style="color:var(--accent);">고속도로를 까는 작업</strong>입니다.
+            소버린 AI · GPU 인프라 · 파운데이션 모델 · 공공 공통기반 —
+            국가 경쟁력을 위해 반드시 필요한 거시적 인프라 구축 사업입니다.
+          </p>
+          <p class="body">
+            <strong>미시적 축</strong>은 그 고속도로가 <strong style="color:var(--accent);">결코 닿지 못하는 작은 골목길</strong>의 문제들입니다.
+            대규모 시스템이 행정 전반의 균형적 효율을 추구하는 동안 —
+            현장에는 반복적으로 발생하는 세밀한 불편과 불합리가 쌓입니다.
+          </p>
+
+          <blockquote class="pull">
+            고속도로는 반드시 필요합니다.<br>
+            다만, <span style="color:var(--accent);">고속도로는 골목길을 결코 대신 해결해 주지 않습니다.</span>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     05 · TWO AXES · THE MISCONCEPTION — 모두가 초인재가 될 필요는 없다
+     ============================================================= -->
+<section class="slide" data-part="Two Axes">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Two Axes · The Misconception</div>
+        <div class="num">05 / 19</div>
+      </div>
+
+      <h1 class="h1">모두가 <span style="color:var(--accent);">'초인재'</span>가 될 필요는 없습니다</h1>
+      <div class="rule"></div>
+
+      <div class="split-3 grow" style="margin-top:clamp(20px,2.4vh,38px);">
+        <div class="stack">
+          <div class="numeral-s" style="color:var(--ink-4);">04</div>
+          <h2 class="h2">공공 AI 교육,<br>오해와 현실</h2>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            이 지점에서 자주 생기는 오해가 있습니다.
+            공공 AI 교육이 종종 <strong>석·박사 수준의 기술</strong> — 모델 구축 · 파인튜닝 · GPU 활용 — 을
+            가르쳐야 하는 것으로 오해되는 경우가 적지 않습니다.
+          </p>
+          <p class="body">
+            기관들도 어떤 역량 체계를 만들어야 하는지조차 명확한 기준을 잡지 못한 채
+            <strong>혼선</strong>을 겪고 있습니다.
+          </p>
+          <p class="body">
+            그러나 현실의 행정업무는 고도화된 모델 개발보다,
+            정작 <strong>아무도 해결해 주지 못하는 작고 반복적인 미시적 비효율</strong>에서
+            훨씬 더 큰 불편과 비용이 발생합니다.
+          </p>
+
+          <blockquote class="pull">
+            공공부문이 필요한 것은 'AI 박사'가 아니라 —<br>
+            <span style="color:var(--accent);">현장의 문제를 스스로 해결할 수 있는<br>
+            생활형 · 실무형 AI 역량</span>입니다.
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     06 · TWO AXES · THE PHILOSOPHY — 소비자에서 창작자로
+     ============================================================= -->
+<section class="slide" data-part="Two Axes">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Two Axes · The Philosophy</div>
+        <div class="num">06 / 19</div>
+      </div>
+
+      <h1 class="h1">소비자에서 <span style="color:var(--accent);">창작자 · 설계자</span>로</h1>
+      <div class="rule"></div>
+
+      <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,3.8vw,76px);align-items:center;margin-top:clamp(18px,2.2vh,34px);">
+        <div class="stack">
+          <p class="body">
+            공공 AX의 혁신은 국가가 제공한 고속도로(인프라)를
+            그저 '<strong>사용</strong>'하는 데서 완성되지 않습니다.
+          </p>
+          <p class="body">
+            진정한 혁신은 현장의 공무원 개개인이 자신의 업무에 맞는 도구를
+            <strong style="color:var(--accent);">직접 조립하고 만들어 쓰는 순간</strong>에 발생합니다.
+          </p>
+          <p class="body">
+            공공 교육의 방향도 달라져야 합니다. '거대 AI를 만드는 법'이 아니라 —
+            이미 존재하는 AI 기술들을 <strong>레고 블록처럼 조합</strong>해
+            내 업무 문제를 해결하는 역량을 길러주는 것으로.
+          </p>
+        </div>
+
+        <blockquote class="quote-lg">
+          공직자는<br>
+          시스템의 <span style="color:var(--ink-4);">수동적 소비자가 아니라,</span><br>
+          업무 문제를 정의하고<br>
+          AI를 활용해 직접 해결하는<br>
+          <span style="color:var(--accent);">창작자이자 설계자</span>가<br>
+          되어야 합니다.
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     04 · VIBE 코딩의 시대
+     ============================================================= -->
+<section class="slide" data-part="Two Axes">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Two Axes · The Shift</div>
+        <div class="num">07 / 19</div>
+      </div>
+
+      <h1 class="h1">ChatGPT 시대에서<br><span class="serif" style="font-style:italic;">VIBE 코딩</span>의 시대로</h1>
+      <div class="rule"></div>
+
+      <p class="body" style="max-width:86%;">
+        단순히 ChatGPT · Gemini · Claude 같은 AI 서비스에 질문을 던지고, 답변으로 보고서 초안을 작성하는
+        '자동화된 문서 작성' 틀에서 한 단계 더 나아가야 합니다. 요즘 이를 <strong>VIBE 코딩</strong>이라 부릅니다 —
+        OpenAI 창립 멤버이자 Tesla AI·Autopilot 총괄을 지낸 <strong>안드레이 카파시</strong>가 제시한 말입니다.
+      </p>
+
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;margin-top:clamp(16px,2vh,30px);">
+        <blockquote class="quote-lg serif" style="text-align:center;max-width:92%;margin:0 auto;">
+          "내가 어떤 문제를 겪고 있는지 안다.<br>
+          그 문제가 풀렸을 때의 이상적 결과를 상상할 수 있다.<br>
+          <span style="color:var(--accent);">'어떻게' 푸는지는 몰라도 괜찮다 —</span><br>
+          그 '어떻게'는 AI와 함께 풀어나간다."
+        </blockquote>
+        <div class="label text-c" style="margin-top:clamp(16px,2vh,30px);">
+          — Andrej Karpathy
+        </div>
+      </div>
+
+      <p class="body mt-auto" style="max-width:90%;margin-top:clamp(22px,2.6vh,40px);padding-top:clamp(18px,2vh,30px);border-top:1px solid var(--line);">
+        2024~2025년까지만 해도 핵심은 "상용 도구를 얼마나 잘 쓰는가"였습니다.
+        그러나 지금은 완전히 뒤바뀌었습니다. VIBE 코딩이라는 주체적 역량을 통해,
+        각 개인이 <strong style="color:var(--accent);">자신에게 필요한 소프트웨어까지 직접 개발할 수 있는 시대</strong>가 열렸습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     05 · EIGHT EVIDENCES (Overview)
+     ============================================================= -->
+<section class="slide" data-part="Eight Evidences">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Eight Evidences</div>
+        <div class="num">08 / 19</div>
+      </div>
+
+      <h1 class="h1">여덟 가지 기술 <span class="caption" style="font-weight:400;color:var(--ink-4);">— 폐쇄망에서 돌아가는 것들</span></h1>
+      <div class="rule"></div>
+      <p class="body" style="max-width:86%;">
+        여러분께 현실을 정확히 인식시켜드리고자 여덟 가지 예시를 준비했습니다.
+        지금부터 하나씩 말씀드리겠습니다.
+      </p>
+
+      <div class="grid-4 grow" style="margin-top:clamp(20px,2.4vh,40px);align-content:center;row-gap:clamp(26px,3.2vh,50px);">
+
+        <div class="ev-card">
+          <div class="n">01</div>
+          <div class="t">HTML · CSS<br>자바스크립트</div>
+          <div class="d">브라우저만 있으면 — 단일 파일 도구</div>
+        </div>
+        <div class="ev-card">
+          <div class="n">02</div>
+          <div class="t">파이썬</div>
+          <div class="d">운영체제 제어 · 문서 · PDF · 엑셀</div>
+        </div>
+        <div class="ev-card">
+          <div class="n">03</div>
+          <div class="t">Electron<br>독립 실행 프로그램</div>
+          <div class="d">외부망 제작 · 실행 파일로 배포</div>
+        </div>
+        <div class="ev-card">
+          <div class="n">04</div>
+          <div class="t">Node.js</div>
+          <div class="d">브라우저 없이 자바스크립트 자동화</div>
+        </div>
+
+        <div class="ev-card">
+          <div class="n">05</div>
+          <div class="t">Ollama<br>로컬 소형 언어 모델</div>
+          <div class="d">1~2B · CPU · 외부 통신 0</div>
+        </div>
+        <div class="ev-card">
+          <div class="n">06</div>
+          <div class="t">Ollama와<br>레거시의 결합</div>
+          <div class="d">엑셀·파워포인트 안에서 AI 호출</div>
+        </div>
+        <div class="ev-card">
+          <div class="n">07</div>
+          <div class="t">에이전틱 AI</div>
+          <div class="d">Claude Code · Codex · 기억·규칙·반복</div>
+        </div>
+        <div class="ev-card">
+          <div class="n">08</div>
+          <div class="t">오픈소스 생태계<br>그 자체</div>
+          <div class="d">검증된 저장소 · 공공 활용</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     06 · Evidence 01 — HTML · CSS · JS
+     ============================================================= -->
+<section class="slide" data-part="Evidence 01">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 01</div>
+        <div class="num">09 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">01</div>
+          <div class="label">Browser · Single File</div>
+          <h1 class="h1">HTML · CSS<br>자바스크립트<br>단일 파일 도구</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            폐쇄망이든 일반망이든 <strong>브라우저만 있으면 작동합니다.</strong>
+          </p>
+          <p class="body">
+            수천 개에 달하는 외부 자바스크립트 라이브러리를 <strong>파일 형태로 가져와</strong>
+            핵심망에서 작동시킨다면, 그 라이브러리는 보안에 전혀 위배됨 없이 —
+          </p>
+          <blockquote class="pull">
+            브라우저 기반의 계산기 · 시뮬레이터 ·<br>
+            시스템 프로그램 · 업무 자동화 도구를<br>
+            <span style="color:var(--accent);">만들 수 있게 해 줍니다.</span>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     07 · Evidence 02 — Python
+     ============================================================= -->
+<section class="slide" data-part="Evidence 02">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 02</div>
+        <div class="num">10 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">02</div>
+          <div class="label">Python</div>
+          <h1 class="h1">파이썬</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            파이썬은 기본 기능만으로도 <strong>운영체제를 제어할 수 있는 라이브러리</strong>를 갖추고 있습니다.
+            외부망에서 생성형 AI에 코드를 요청해 받은 뒤 내부망에서 실행하면,
+            독립적으로 업무 자동화를 수행하는 프로그램을 만들 수 있습니다.
+          </p>
+          <p class="body">
+            파이썬의 추가 라이브러리는 외부에서는 명령 한 줄로 내려받을 수 있는데,
+            이를 <strong>폐쇄망에 파일 형태로 옮겨</strong> 작동시키면 —
+          </p>
+
+<pre class="code"><span class="cm"># 외부망에서</span>
+<span class="kw">pip</span> install --target ./libs pandas openpyxl
+
+<span class="cm"># 그 폴더째 폐쇄망으로 → 실행</span>
+<span class="kw">python</span> main.py</pre>
+
+          <p class="body">
+            엑셀 · 파워포인트 문서 작업, 파일 제어, PDF 텍스트 추출 후 AI에 전달하는 작업까지 —
+            <strong>공통 기반을 훨씬 넓게 확장</strong>해 사용할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     08 · Evidence 03 — Electron 독립 앱
+     ============================================================= -->
+<section class="slide" data-part="Evidence 03">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 03</div>
+        <div class="num">11 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">03</div>
+          <div class="label">Electron · Standalone</div>
+          <h1 class="h1">Electron<br>독립 실행<br>프로그램</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            내부망에 직접 설치하지 않더라도, 외부망에서 파이썬으로 완전히 개발한 뒤
+            <strong>Electron</strong>이라는 실행 환경을 이용해 실행 파일로 묶어낼 수 있습니다.
+            설치만 하면 바로 작동하는 독립형 프로그램입니다.
+          </p>
+          <p class="body">
+            실행 파일의 불안정성 때문에 보안 검토가 엄격한 것으로 알고 있습니다.
+            다만 그 실행 파일을 보안상 검증할 수 있을 정도의
+            <strong>우리나라 보안 실력이 부족하지 않을 것</strong>이라는 확신이 있습니다.
+          </p>
+
+          <blockquote class="pull">
+            Claude Code 같은 도구가 주어진다면<br>
+            이 자리에서도 <span style="color:var(--accent);">한 시간 안에 열 개 이상</span>을 만들어낼 수 있습니다.
+            <span class="attr">파일 통합 · 개인정보 마스킹 · 민원 분류</span>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     09 · Evidence 04 — Node.js
+     ============================================================= -->
+<section class="slide" data-part="Evidence 04">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 04</div>
+        <div class="num">12 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">04</div>
+          <div class="label">Node.js</div>
+          <h1 class="h1">Node.js</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            앞서 말씀드린 HTML · CSS · 자바스크립트는 브라우저가 있어야 작동합니다.
+          </p>
+          <p class="body">
+            <strong>Node.js</strong>는 자바스크립트를 컴퓨터 내부에 설치함으로써 —
+            브라우저 없이도 자바스크립트의 다양한 기능을
+            <strong>업무에 활용하고 자동화</strong>할 수 있게 해 줍니다.
+          </p>
+
+          <div class="rule"></div>
+
+          <div class="grid-2" style="gap:clamp(20px,2vw,36px);">
+            <div>
+              <div class="micro">브라우저 + JS</div>
+              <div class="body" style="margin-top:6px;color:var(--ink-3);">UI 도구 · 단일 파일 (Evidence 01)</div>
+            </div>
+            <div>
+              <div class="micro">Node.js + JS</div>
+              <div class="body" style="margin-top:6px;">파일 제어 · 대량 처리 · 복합 자동화</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     10 · Evidence 05 — Ollama · 로컬 SLM
+     ============================================================= -->
+<section class="slide" data-part="Evidence 05">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 05</div>
+        <div class="num">13 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">05</div>
+          <div class="label">Ollama · Local SLM</div>
+          <h1 class="h1">Ollama<br><span class="serif" style="font-style:italic;">로컬 소형<br>언어 모델</span></h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            <strong>1B · 2B 규모의, CPU에서 돌아가는 모델</strong>만 가지고도
+            우리는 엑셀 작업, 간단한 문장 요약, SQL 데이터베이스 조회 코드 구현 같은 작업을
+            충분히 수행할 수 있습니다.
+          </p>
+
+          <blockquote class="pull">
+            폐쇄망 로컬 환경에서 AI가 돌아가면서,<br>
+            <span style="color:var(--accent);">보안에 안정적으로</span><br>
+            다양한 시스템 · 데이터베이스와 결합하여<br>
+            AX 전환을 촉진할 수 있습니다.
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     11 · Evidence 06 — Ollama와 레거시의 결합
+     ============================================================= -->
+<section class="slide" data-part="Evidence 06">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 06</div>
+        <div class="num">14 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">06</div>
+          <div class="label">Legacy × Local SLM</div>
+          <h1 class="h1">Ollama와<br>레거시의<br>결합</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            소형 언어 모델을 <strong>엑셀 · 파워포인트 같은 기존 레거시 프로그램</strong>에 덧붙임으로써,
+            우리가 쓰던 프로그램 안에서 AI를 더 적극적으로 활용할 수 있게 해 줍니다.
+          </p>
+          <p class="body">
+            <strong>Hugging Face</strong>라는 사이트에서 오픈소스 형태로 모델을 받는 방식인데,
+            학습 단계에서는 파라미터를 직접 다루어야 하지만 —
+          </p>
+
+          <blockquote class="pull">
+            이미 만들어진 모델의 코드베이스를<br>
+            검증하는 일은 <strong style="color:var(--accent);">국가정보원이나 보안 당국</strong>에서<br>
+            충분히 수행해 낼 수 있으리라 생각합니다.
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     12 · Evidence 07 — 에이전틱 AI
+     ============================================================= -->
+<section class="slide" data-part="Evidence 07">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 07</div>
+        <div class="num">15 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">07</div>
+          <div class="label">Agentic AI</div>
+          <h1 class="h1">에이전틱 AI</h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            <strong>Claude Code · OpenCode · Codex · Antigravity</strong> — 이런 이름들을 들어보셨을 것입니다.
+            내 컴퓨터 안에 AI 에이전트가 들어와 <strong>파일을 제어 · 수정하고</strong>,
+            나의 작업을 자율적으로 어시스트하는 기능입니다.
+          </p>
+
+          <blockquote class="pull">
+            사실 모델 자체의 성능도 중요하지만,<br>
+            진짜 핵심은 그 모델을 둘러싼 <em style="color:var(--accent);font-style:italic;">구조</em> —<br>
+            기억과 메모리, 반복 작업 스케줄링, 검색의 일관성입니다.
+          </blockquote>
+
+          <p class="body">
+            이 구조를 잘 갖춘 에이전트에 공공 기반 모델이나 검증된 모델을 결합한다면 —
+            <strong>내부적으로 AI 에이전트를 훌륭히 수행해 낼 수 있습니다.</strong>
+            삼성과 네이버 또한 이러한 기능을 충분히 개발할 역량을 갖추고 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     13 · Evidence 08 — 오픈소스 생태계
+     ============================================================= -->
+<section class="slide" data-part="Evidence 08">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Evidence 08</div>
+        <div class="num">16 / 19</div>
+      </div>
+
+      <div class="split-3 grow">
+        <div class="stack">
+          <div class="numeral">08</div>
+          <div class="label">Open-Source Ecosystem</div>
+          <h1 class="h1">오픈소스 생태계<br><span class="serif" style="font-style:italic;">그 자체</span></h1>
+        </div>
+
+        <div class="stack-l" style="justify-content:center;">
+          <p class="body">
+            깃허브에는 수없이 많은 새로운 <strong>라이브러리 · 스킬 · MCP · API</strong> 같은 기술들이
+            끊임없이 쏟아지고 있습니다. 민간의 1인 프리랜서나 작은 기업들이 이런 오픈소스를 발전시켜
+            더 좋은 프로그램을 만들어냅니다.
+          </p>
+          <p class="body">
+            공공에서도 검증된 오픈소스 에이전트와 라이브러리를 모아 하나의
+            <strong>'생태계 저장소'</strong>로 구축한다면 —
+            로컬 에이전트가 자유롭게 이 저장소를 활용해 HTML · 파이썬 · Node.js 도구를
+            <strong>로컬 환경 안에서 보안 위배 없이</strong> 만들어낼 수 있습니다.
+          </p>
+
+          <blockquote class="pull">
+            공공의 실무자들이,<br>
+            큰 시스템이 결코 해결해 주지 못하는<br>
+            <span style="color:var(--accent);">'작은 골목길의 문제들'</span>을<br>
+            스스로 풀어낼 수 있는 <strong style="color:var(--accent);">국가적 역량</strong>으로 이어질 것입니다.
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     14 · CLOSING · 거시와 미시의 교차
+     ============================================================= -->
+<section class="slide" data-part="Closing">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Closing · The Intersection</div>
+        <div class="num">17 / 19</div>
+      </div>
+
+      <h1 class="h1">거시와 미시가 <span style="color:var(--accent);">만나는 지점</span></h1>
+      <div class="rule"></div>
+
+      <div class="grow" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,4vw,80px);align-items:center;">
+        <div class="stack">
+          <p class="body">
+            바로 이것이 — 앞서 말씀드린 <strong>거시적 관점의 AX 전환</strong>과
+            <strong>미시적 관점의 AX 전환</strong>이 아울러졌을 때 나오는 —
+          </p>
+          <p class="body" style="color:var(--ink);font-weight:500;">
+            진짜 소버린 AI입니다.
+          </p>
+          <p class="body">
+            그리고 그때 비로소 AX에서 <strong>'X'</strong> —
+            <em class="serif">Transformation</em>이라는 개념을 우리가 당당히 얘기할 수 있게 됩니다.
+          </p>
+        </div>
+
+        <blockquote class="quote-lg">
+          Macro × Micro<br>
+          <span style="color:var(--accent);">= Real Sovereignty</span>
+          <div class="label" style="margin-top:clamp(14px,1.6vh,24px);">거시와 미시가 만날 때, 진짜 소버린 AI가 시작된다</div>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     15 · CLOSING · 혁신과 규제의 시소
+     ============================================================= -->
+<section class="slide" data-part="Closing">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Closing · The Seesaw</div>
+        <div class="num">18 / 19</div>
+      </div>
+
+      <h1 class="h1">혁신과 규제의 <span style="color:var(--accent);">시소</span></h1>
+      <div class="rule"></div>
+
+      <div class="grow stack-l" style="justify-content:center;max-width:90%;">
+        <p class="body">
+          다소 늦었을 수 있습니다. 너무나 빠른 기술의 속도 때문에, 우리가 해야 할 일과
+          하지 말아야 할 일을 두고 고민이 많으신 것도 잘 알고 있습니다.
+        </p>
+        <p class="body">
+          다만 <strong>'성장과 규제', '혁신과 규제'</strong>라는 관점 안에서 —
+          우리의 시소가 지나치게 규제 쪽으로 기울어져 있지 않은가,
+          <strong>감히 여쭙고 싶습니다.</strong>
+        </p>
+
+        <blockquote class="pull">
+          많은 분들이 AI 교육을 받으면서<br>
+          머릿속에 늘 맴도는 질문이 있다고 합니다.<br>
+          <span style="color:var(--accent);">"내가 이것을 배운들,<br>
+          우리 공공기관에서 과연 쓸 수 있을까?"</span>
+        </blockquote>
+
+        <p class="body">
+          막연한 역량 강화 교육이 실무로 이어지는 과정에서 병목이 되는 이 거버넌스 체제 —
+          여기 계신 <strong>지혜롭고 연륜 있으신 분들</strong>께서,
+          공공을 사랑하시는 그 마음을 모아 꼭 해결해 주실 수 있기를 바라는 마음으로
+          오늘 발표를 마무리하려 합니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================
+     16 · CLOSING · 마무리
+     ============================================================= -->
+<section class="slide" data-part="Closing">
+  <div class="slide-inner">
+    <div class="pad">
+      <div class="slide-head">
+        <div class="part">Closing · Farewell</div>
+        <div class="num">19 / 19</div>
+      </div>
+
+      <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,3vh,50px);">
+        <div>
+          <div class="label" style="margin-bottom:clamp(14px,1.8vh,26px);">The Keynote Ends Here</div>
+          <h1 class="display">고생 많으셨습니다.</h1>
+        </div>
+
+        <div class="rule long"></div>
+
+        <div style="max-width:84%;">
+          <p class="body">
+            저는 다음 일정이 급하게 있어 이 자리에서 인사드리고 먼저 일어나야 할 것 같습니다.
+          </p>
+          <p class="body" style="margin-top:clamp(10px,1.2vh,18px);">
+            혹시 논의하시는 과정 중에 제가 말씀드린 내용에 대해 궁금하신 점, 추가로 발전시키거나
+            다시 한 번 생각해 볼 문제가 있으시다면 <strong>편하게 연락 주시기 바랍니다.</strong>
+            연락처는 홍성수 팀장을 통해 전달드리겠습니다.
+          </p>
+        </div>
+
+        <div class="serif" style="font-size:clamp(24px,2.6vw,44px);font-style:italic;color:var(--accent);margin-top:clamp(16px,2vh,30px);">
+          감사합니다.
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:clamp(16px,2vh,28px);border-top:1px solid var(--line);">
+        <div class="micro">CDSA Keynote · Seoul 2026</div>
+        <div class="micro" style="color:var(--accent);">신성진 · 한국데이터사이언티스트협회</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="chrome">
+  <div id="chromePart">Cover</div>
+  <div id="chromeNum">01 / 19</div>
+</div>
+
+<script>
+const deck = document.getElementById('deck');
+const slides = deck.querySelectorAll('.slide');
+const total = slides.length;
+const chromePart = document.getElementById('chromePart');
+const chromeNum = document.getElementById('chromeNum');
+const progress = document.getElementById('progress');
+let current = 0;
+
+function update() {
+  const idx = Math.round(deck.scrollTop / window.innerHeight);
+  current = Math.max(0, Math.min(total - 1, idx));
+  chromePart.textContent = slides[current].dataset.part || '';
+  chromeNum.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+  progress.style.width = ((current + 1) / total * 100) + '%';
+}
+deck.addEventListener('scroll', update, { passive: true });
+window.addEventListener('resize', update);
+update();
+
+function go(i) {
+  const n = Math.max(0, Math.min(total - 1, i));
+  deck.scrollTo({ top: n * window.innerHeight, behavior: 'smooth' });
+}
+
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  switch (e.key) {
+    case 'ArrowDown': case 'PageDown': case 'j':
+      e.preventDefault(); go(current + 1); break;
+    case 'ArrowUp': case 'PageUp': case 'k':
+      e.preventDefault(); go(current - 1); break;
+    case ' ':
+      e.preventDefault(); go(e.shiftKey ? current - 1 : current + 1); break;
+    case 'Home': case 'g':
+      e.preventDefault(); go(0); break;
+    case 'End': case 'G':
+      e.preventDefault(); go(total - 1); break;
+  }
+});
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>

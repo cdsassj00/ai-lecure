@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>클로드 코드 활용 업무자동화 4주 과정</title>
+<style>
+@font-face{font-family:'PretendardStatic';font-style:normal;font-weight:400;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+@font-face{font-family:'PretendardStatic';font-style:normal;font-weight:500;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+@font-face{font-family:'PretendardStatic';font-style:normal;font-weight:700;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+@font-face{font-family:'PretendardStatic';font-style:normal;font-weight:900;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --tint:#e5e9ef; --tint2:#dbe1ea;
+    --line:#d7dee8; --line-strong:#bdc7d4;
+    --ink:#102139; --body:#3d4c60; --muted:#5d6a7e; --faint:#657282;
+    --navy:#101827; --coral:#b94a48; --coral-dark:#943539;
+    --green:#2e7d5b; --gold:#8f5f14; --blue:#4266a3; --violet:#5a4694;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#c8ccd3}
+  body{font-family:'PretendardStatic',Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;
+       color:var(--ink);-webkit-font-smoothing:antialiased}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0}
+  body.shot .deck{padding:0;gap:0}
+
+  /* ---------- frame ---------- */
+  .slide{width:1280px;height:720px;position:relative;overflow:hidden;flex:none;
+    background:radial-gradient(760px 380px at 88% -8%, rgba(185,74,72,.045), transparent 62%), var(--bg);
+    display:grid;grid-template-rows:auto 1fr auto auto;row-gap:14px;padding:26px 50px 0;
+    word-break:keep-all;overflow-wrap:break-word}
+  .slide::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;pointer-events:none;
+    background:linear-gradient(90deg,var(--green) 0 33.3%,var(--blue) 33.3% 66.6%,var(--navy) 66.6% 100%)}
+
+  /* ---------- header ---------- */
+  .head{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;
+    margin:-26px -50px 0;padding:22px 50px 13px;
+    background:linear-gradient(180deg,#e5e9ef 0%,#eef1f5 100%);border-bottom:2px solid var(--line-strong)}
+  .kick{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+  .kick .no{font-weight:900;font-size:12px;letter-spacing:.1em;color:#fff;background:var(--coral);padding:3px 9px;border-radius:3px}
+  .kick .lb{font-weight:800;font-size:12.5px;letter-spacing:.18em;color:var(--coral-dark);text-transform:uppercase}
+  h1{font-size:32px;font-weight:900;letter-spacing:-1.2px;line-height:1.16;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--coral)}
+  h1 em.g{color:var(--green)} h1 em.b{color:var(--blue)} h1 em.v{color:var(--violet)}
+  .headsub{margin-top:7px;font-size:15px;color:var(--body);font-weight:500}
+  .headsub b{color:var(--ink);font-weight:800}
+  .brand{text-align:right;padding-bottom:3px}
+  .brand .t1{font-weight:900;font-size:13px;letter-spacing:.06em;color:var(--ink)}
+  .brand .t1 span{color:var(--coral)}
+  .brand .t2{font-size:11.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em}
+
+  /* ---------- anchor / foot ---------- */
+  .anchor{height:56px;border-radius:11px;display:flex;align-items:center;gap:14px;padding:0 20px;
+    background:linear-gradient(92deg,var(--navy),#1d2940);color:#fff;
+    box-shadow:0 6px 18px -12px rgba(16,28,51,.45)}
+  .anchor .k{flex:none;font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--navy);
+    background:#ffc9c5;border-radius:4px;padding:4px 10px}
+  .anchor .t{font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+  .anchor .t b{color:#ffc9c5}
+  .anchor .r{margin-left:auto;font-size:12.5px;color:#b6c1d3;font-weight:600;text-align:right}
+  .anchor.green{background:linear-gradient(92deg,#1f5c42,var(--green))}
+  .anchor.green .k{background:#cfe9da;color:#1f5c42}
+  .anchor.green .t b{color:#d8f0e2}
+  .anchor.green .r{color:#cfe0d6}
+  .foot{height:32px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--faint);letter-spacing:.03em}
+  .foot .pg{margin-left:auto;font-weight:900;color:var(--muted);font-size:12px}
+  .foot .pg b{color:var(--coral)}
+
+  /* ---------- section label ---------- */
+  .sl{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .sl .tx{flex:none;font-weight:900;font-size:13.5px;color:var(--ink)}
+  .sl .tx i{font-style:normal;color:var(--coral)}
+  .sl .sx{flex:none;font-size:12.5px;color:var(--muted);font-weight:500}
+  .sl .ln{flex:1;border-top:1px solid var(--line-strong)}
+
+  /* ===================== HERO · cover-stage ===================== */
+  .slide.cover{grid-template-rows:auto 1fr auto}
+  .cover .head{margin:0;padding:0;background:none;border-bottom:none}
+  .cover h1{font-size:66px;letter-spacing:-2.4px;line-height:1.12}
+  .cv-mid{display:grid;grid-template-rows:auto 1fr;align-content:stretch;row-gap:26px}
+  .cv-sub{font-size:19px;color:var(--body);font-weight:500;line-height:1.62;max-width:1000px}
+  .cv-sub b{color:var(--ink);font-weight:800}
+  .cv-path{display:grid;grid-template-columns:repeat(4,1fr);column-gap:0;border-top:2px solid var(--ink)}
+  .cv-step{padding:16px 18px 14px;border-right:1px solid var(--line-strong);display:grid;grid-template-rows:auto auto auto 1fr auto;row-gap:8px}
+  .cv-step .d{font-size:13.5px;color:var(--body);line-height:1.55}
+  .cv-step .o{align-self:end;font-size:13px;font-weight:800;color:var(--blue);border-top:1px solid var(--line);padding-top:9px}
+  .cv-step:last-child{border-right:none}
+  .cv-step .w{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--coral)}
+  .cv-step .t{font-size:20px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
+  .cv-step .s{font-size:13px;color:var(--muted);line-height:1.45;font-weight:600}
+  .cv-meta{display:flex;gap:38px;padding-top:4px}
+  .cv-meta .m{display:grid;grid-template-rows:auto auto;row-gap:3px;padding-left:15px;border-left:2px solid var(--line-strong)}
+  .cv-meta .n{font-size:25px;font-weight:900;letter-spacing:-.5px;color:var(--coral)}
+  .cv-meta .l{font-size:12.5px;color:var(--muted);font-weight:600}
+
+  /* ===================== HERO · chapter-gate (간지) ===================== */
+  .slide.gate{display:grid;grid-template-rows:46px 1fr 34px;padding:0;row-gap:0}
+  .slide.gate::before{display:none}
+  .gate .gtop{display:flex;align-items:center;justify-content:space-between;padding:0 50px;background:var(--navy)}
+  .gate .gt1{font-size:12.5px;font-weight:700;color:#f1ece3;letter-spacing:.02em}
+  .gate .gt1 small{font-size:10.5px;color:rgba(241,236,227,.5);font-weight:600;letter-spacing:.12em;margin-left:8px}
+  .gate .gt2{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:rgba(241,236,227,.62)}
+  .gate .gbody{display:grid;grid-template-columns:290px 1fr;align-items:center;padding:0 90px 0 50px;min-height:0}
+  .gate .gnum{font-size:150px;font-weight:900;color:#d3dae4;line-height:.86;letter-spacing:-8px;text-align:center}
+  .gate .gtxt{display:grid;grid-template-rows:auto auto auto;row-gap:18px;max-width:830px}
+  .gate .geyebrow{font-size:11.5px;font-weight:900;letter-spacing:.18em;color:var(--coral-dark);text-transform:uppercase}
+  .gate h2{font-size:36px;font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-1.2px}
+  .gate h2 em{font-style:normal;color:var(--coral)}
+  .gate .gq{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;border-top:1px solid var(--line-strong);padding-top:14px}
+  .gate .gq div{display:grid;grid-template-rows:auto auto;row-gap:4px}
+  .gate .gq b{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+  .gate .gq span{font-size:15px;color:var(--body);line-height:1.5;font-weight:600}
+  .gate .gfoot{display:flex;align-items:center;padding:0 50px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--faint);letter-spacing:.03em}
+
+  /* ===================== OPEN · number-story ===================== */
+  .m-number{display:grid;grid-template-rows:1.02fr 1fr;row-gap:16px;min-height:0}
+  .nrow{display:grid;grid-template-columns:repeat(4,1fr);column-gap:0;min-height:0}
+  .ncell{display:grid;grid-template-rows:auto auto 1fr;row-gap:7px;padding:2px 22px 0;border-right:1px solid var(--line-strong);min-height:0}
+  .ncell:first-child{padding-left:0} .ncell:last-child{border-right:none;padding-right:0}
+  .ncell .n{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;color:var(--navy)}
+  .ncell.c .n{color:var(--coral)} .ncell.g .n{color:var(--green)} .ncell.b .n{color:var(--blue)}
+  .ncell .t{font-size:15.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+  .ncell .s{font-size:13.5px;color:var(--body);line-height:1.55}
+  .ncell .s b{color:var(--ink);font-weight:800}
+  .nbot{display:grid;grid-template-columns:1.02fr 1.28fr;column-gap:34px;min-height:0}
+  .nprose{display:grid;grid-template-rows:auto auto auto;row-gap:11px;align-content:start}
+  .nprose .lead{font-size:19px;font-weight:900;line-height:1.44;letter-spacing:-.5px;color:var(--ink)}
+  .nprose .lead em{font-style:normal;color:var(--coral)}
+  .nprose p{font-size:14.5px;color:var(--body);line-height:1.68}
+  .nprose p b{color:var(--ink);font-weight:800}
+  .nlist{display:grid;grid-template-rows:repeat(4,1fr);min-height:0}
+  .nitem{display:grid;grid-template-columns:120px 1fr;column-gap:16px;align-items:center;
+    border-top:1px solid var(--line);padding:2px 0;min-height:0}
+  .nitem:first-child{border-top:2px solid var(--ink)}
+  .nitem .k{font-size:13.5px;font-weight:900;color:var(--ink)}
+  .nitem .k small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+  .nitem .v{font-size:13.5px;color:var(--body);line-height:1.5}
+  .nitem .v b{color:var(--coral-dark);font-weight:800}
+
+  /* ===================== PROCESS · staircase ===================== */
+  .m-stair{display:grid;grid-template-rows:1fr auto;row-gap:14px;min-height:0}
+  .stairs{display:grid;grid-template-columns:repeat(5,1fr);column-gap:14px;align-items:end;min-height:0}
+  .stp{display:grid;grid-template-rows:auto auto auto 1fr;row-gap:6px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 13px;min-height:0}
+  .stp.s0{align-self:end;height:60%} .stp.s1{height:70%} .stp.s2{height:80%} .stp.s3{height:90%} .stp.s4{height:100%}
+  .stp .w{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+  .stp .t{font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+  .stp .s{font-size:13px;color:var(--body);line-height:1.5}
+  .stp .o{align-self:end;font-size:12.5px;font-weight:800;color:var(--green);border-top:1px solid var(--line);padding-top:8px}
+  .stp.now{background:linear-gradient(180deg,#f8ecea,#fdf7f6);border-color:#e3c4c1}
+  .stp.now .w{color:var(--coral-dark)} .stp.now .o{color:var(--coral-dark)}
+  .stairnote{display:grid;grid-template-columns:repeat(3,1fr);column-gap:26px;border-top:1px solid var(--line-strong);padding-top:11px}
+  .stairnote div{font-size:13.5px;color:var(--body);line-height:1.5}
+  .stairnote b{color:var(--ink);font-weight:800}
+
+  /* ===================== RELATION · three-lane-wire ===================== */
+  .m-lane{display:grid;grid-template-columns:1fr 1.02fr 1.08fr;column-gap:56px;position:relative;min-height:0}
+  .lane{display:grid;grid-template-rows:26px 1fr;row-gap:10px;min-height:0}
+  .laneh{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13.5px;
+    border-bottom:2px solid var(--ink);padding-bottom:7px}
+  .laneh .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+  .laneh small{margin-left:auto;color:var(--muted);font-weight:600;font-size:11.5px}
+  .lanebody{display:grid;grid-template-rows:repeat(4,1fr);row-gap:9px;min-height:0}
+  .lnode{display:grid;grid-template-rows:auto auto;row-gap:3px;justify-content:stretch;align-content:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 13px;min-height:0}
+  .lnode .t{font-size:14px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+  .lnode .s{font-size:12.5px;color:var(--muted);line-height:1.4;font-weight:600}
+  .lnode.hi{background:#eef2f8;border-color:#c5d1e2}
+  svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+
+  /* ===================== CASE · case-canvas ===================== */
+  .m-case{display:grid;grid-template-columns:1.06fr 1.5fr;column-gap:30px;grid-template-rows:1fr;min-height:0}
+  .cleft{display:grid;grid-template-rows:auto auto 1fr;row-gap:12px;min-height:0}
+  .cbig{font-size:21px;font-weight:900;line-height:1.42;letter-spacing:-.6px;color:var(--ink)}
+  .cbig em{font-style:normal;color:var(--coral)}
+  .cleft p{font-size:14.5px;color:var(--body);line-height:1.68}
+  .cleft p b{color:var(--ink);font-weight:800}
+  .ccue{align-self:end;border-left:3px solid var(--gold);background:#faf5ea;border-radius:0 8px 8px 0;padding:11px 14px;
+    display:grid;grid-template-rows:auto auto;row-gap:5px}
+  .ccue b{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--gold)}
+  .ccue span{font-size:13.5px;color:var(--body);line-height:1.55}
+  .crows{display:grid;grid-template-rows:repeat(5,1fr);min-height:0}
+  .crow{display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:center;
+    border-top:1px solid var(--line);padding:3px 0;min-height:0}
+  .crow:first-child{border-top:2px solid var(--ink)}
+  .crow .k{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--coral-dark)}
+  .crow .v{font-size:14px;color:var(--body);line-height:1.52}
+  .crow .v b{color:var(--ink);font-weight:800}
+  .crow.done .k{color:var(--green)}
+
+  /* ===================== EXPLAIN · anatomy ===================== */
+  .m-anat{display:grid;grid-template-columns:1fr 300px 1fr;grid-template-rows:1fr;column-gap:26px;min-height:0;position:relative}
+  .anside{display:grid;grid-template-rows:repeat(3,1fr);row-gap:12px;min-height:0}
+  .annote{display:grid;grid-template-columns:26px 1fr;column-gap:11px;align-items:center;min-height:0;
+    border-top:1px solid var(--line);padding-top:9px}
+  .annote:first-child{border-top:none;padding-top:0}
+  .annote .p{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900}
+  .annote .tx{display:grid;grid-template-rows:auto auto;row-gap:3px}
+  .annote .tx b{font-size:14px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+  .annote .tx span{font-size:13px;color:var(--body);line-height:1.48}
+  .anbody{display:grid;grid-template-rows:auto 1fr auto;row-gap:10px;align-content:center;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:16px 18px;min-height:0}
+  .anbody .ttl{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--coral);text-align:center}
+  .anparts{display:grid;grid-template-rows:repeat(4,1fr);row-gap:8px;min-height:0}
+  .anpart{display:grid;grid-template-rows:auto auto;row-gap:2px;align-content:center;
+    background:var(--tint);border-radius:8px;padding:7px 12px;min-height:0}
+  .anpart .t{font-size:13.5px;font-weight:900;color:var(--ink)}
+  .anpart .s{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.35}
+  .anbody .tail{font-size:12.5px;color:var(--body);line-height:1.45;text-align:center;border-top:1px solid var(--line);padding-top:9px}
+  .anbody .tail b{color:var(--green);font-weight:800}
+
+  /* ===================== PROCESS · process-river ===================== */
+  .m-river{display:grid;grid-template-rows:auto 1fr;row-gap:16px;min-height:0}
+  .river{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;align-items:stretch;min-height:0}
+  .rstep{display:grid;grid-template-rows:auto auto auto auto auto;row-gap:7px;
+    border-top:3px solid var(--blue);padding:11px 4px 0;min-height:0}
+  .rstep .w{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+  .rstep .t{font-size:16.5px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+  .rstep .s{font-size:13.5px;color:var(--body);line-height:1.55}
+  .rstep .chk{font-size:12.8px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line);padding-top:8px}
+  .rstep .chk b{color:var(--ink);font-weight:800}
+  .rstep .o{font-size:12.5px;font-weight:800;color:var(--blue)}
+  .rstep.fin{border-top-color:var(--coral)} .rstep.fin .o{color:var(--coral-dark)}
+  .rarr{align-self:center;justify-self:center;color:var(--line-strong);font-size:24px;font-weight:900}
+  .rband{display:grid;grid-template-columns:1.04fr 1.26fr;column-gap:34px;border-top:1px solid var(--line-strong);padding-top:14px;min-height:0}
+  .rbtxt{display:grid;grid-template-rows:auto auto auto;row-gap:10px;align-content:start}
+  .rbtxt .lead{font-size:17.5px;font-weight:900;letter-spacing:-.4px;line-height:1.4;color:var(--ink)}
+  .rbtxt .lead em{font-style:normal;color:var(--gold)}
+  .rbtxt p{font-size:14px;color:var(--body);line-height:1.62}
+  .rbtxt p b{color:var(--ink);font-weight:800}
+  .rbrows{display:grid;grid-template-rows:repeat(3,1fr);min-height:0}
+  .rbrow{display:grid;grid-template-columns:132px 1fr;column-gap:16px;align-items:center;
+    border-top:1px solid var(--line);padding:2px 0;min-height:0}
+  .rbrow:first-child{border-top:2px solid var(--ink)}
+  .rbrow .k{font-size:13px;font-weight:900;color:var(--coral-dark)}
+  .rbrow .k small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+  .rbrow .v{font-size:13.5px;color:var(--body);line-height:1.5}
+  .rbrow .v b{color:var(--ink);font-weight:800}
+  .rbrow.done .k{color:var(--green)}
+  .rbranch .lb{font-size:12.5px;font-weight:900;letter-spacing:.08em;color:var(--gold)}
+  .rbranch div.x{font-size:13.5px;color:var(--body);line-height:1.5}
+  .rbranch div.x b{color:var(--ink);font-weight:800}
+  .robs{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;border-top:1px solid var(--line);padding-top:10px}
+  .robs div{font-size:13.5px;color:var(--body);line-height:1.5}
+  .robs b{color:var(--ink);font-weight:800}
+
+  /* ===================== TEACHING · demo-stage ===================== */
+  .m-demo{display:grid;grid-template-columns:1.42fr 1fr;column-gap:30px;grid-template-rows:1fr;min-height:0}
+  .stage{display:grid;grid-template-rows:auto auto 1fr;row-gap:13px;min-height:0}
+  .stageband{display:grid;grid-template-columns:repeat(4,1fr);column-gap:10px;min-height:0}
+  .sb{display:grid;grid-template-rows:auto auto auto;row-gap:5px;background:var(--surface);
+    border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;padding:11px 13px;min-height:0}
+  .sb .w{font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+  .sb .t{font-size:14.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+  .sb .s{font-size:12.8px;color:var(--body);line-height:1.48}
+  .sb.b1{border-left-color:var(--blue)} .sb.b2{border-left-color:var(--green)}
+  .sb.b3{border-left-color:var(--gold)} .sb.b4{border-left-color:var(--coral)}
+  .prep{display:grid;grid-template-rows:auto 1fr;row-gap:9px;min-height:0}
+  .preprows{display:grid;grid-template-rows:repeat(3,1fr);min-height:0}
+  .preprow{display:grid;grid-template-columns:150px 1fr;column-gap:18px;align-items:center;
+    border-top:1px solid var(--line);padding:2px 0;min-height:0}
+  .preprow:first-child{border-top:2px solid var(--ink)}
+  .preprow .k{font-size:13px;font-weight:900;color:var(--ink)}
+  .preprow .k small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+  .preprow .v{font-size:13.5px;color:var(--body);line-height:1.5}
+  .preprow .v b{color:var(--ink);font-weight:800}
+  .stagenote{display:grid;grid-template-rows:repeat(3,1fr);row-gap:9px;min-height:0}
+  .snote{display:grid;grid-template-rows:auto auto;row-gap:4px;align-content:center;
+    border-top:1px solid var(--line);padding-top:9px;min-height:0}
+  .snote:first-child{border-top:2px solid var(--ink);padding-top:10px}
+  .snote b{font-size:13.5px;font-weight:900;color:var(--ink)}
+  .snote b small{font-size:11.5px;color:var(--muted);font-weight:700;margin-left:7px}
+  .snote span{font-size:13.5px;color:var(--body);line-height:1.55}
+  .snote span em{font-style:normal;color:var(--coral-dark);font-weight:800}
+  .guard{display:grid;grid-template-rows:auto auto;row-gap:5px;background:#f3f0e5;border-left:3px solid var(--gold);
+    border-radius:0 8px 8px 0;padding:10px 13px}
+  .guard b{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--gold)}
+  .guard span{font-size:13px;color:var(--body);line-height:1.5}
+
+  /* ===================== COMPARE · evidence-matrix ===================== */
+  .m-matrix{display:grid;grid-template-rows:24px repeat(4,1fr);min-height:0}
+  .mh{display:grid;grid-template-columns:132px 1.02fr 1.14fr 1.04fr .96fr;column-gap:16px;align-items:center}
+  .mh span{font-size:11.5px;font-weight:900;letter-spacing:.09em;color:var(--muted)}
+  .mrow{display:grid;grid-template-columns:132px 1.02fr 1.14fr 1.04fr .96fr;column-gap:16px;align-items:center;
+    border-top:1px solid var(--line);min-height:0;padding:5px 0}
+  .mrow:nth-child(2){border-top:2px solid var(--ink)}
+  .mrow .wk{display:grid;grid-template-rows:auto auto;row-gap:3px;border-left:4px solid var(--coral);padding-left:11px}
+  .mrow .wk b{font-size:16px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+  .mrow .wk small{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .mrow.w2 .wk{border-left-color:var(--blue)} .mrow.w3 .wk{border-left-color:var(--gold)}
+  .mrow.w4 .wk{border-left-color:var(--navy)}
+  .mrow .c{font-size:13.5px;color:var(--body);line-height:1.5}
+  .mrow .c b{color:var(--ink);font-weight:800}
+  .mrow .c.out{font-weight:700;color:var(--ink)}
+  .mrow .c.sig{color:var(--green);font-weight:700}
+
+  /* ===================== SYNTHESIS · recap-map ===================== */
+  .m-recap{display:grid;grid-template-columns:1.24fr 1fr;column-gap:32px;grid-template-rows:1fr;min-height:0}
+  .rmap{display:grid;grid-template-rows:auto 1fr;row-gap:12px;min-height:0}
+  .rchain{display:grid;grid-template-rows:repeat(4,1fr);row-gap:10px;min-height:0}
+  .rlink{display:grid;grid-template-columns:44px 1fr 1fr;column-gap:16px;align-items:center;min-height:0;
+    border-left:2px solid var(--line-strong);padding-left:0}
+  .rlink .n{width:34px;height:34px;border-radius:50%;background:var(--tint);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--ink);margin-left:-18px}
+  .rlink.on .n{background:var(--coral);border-color:var(--coral);color:#fff}
+  .rlink .a{font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+  .rlink .a small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .rlink .b{font-size:13.5px;color:var(--body);line-height:1.5}
+  .rlink .b em{font-style:normal;color:var(--coral-dark);font-weight:800}
+  .rnext{display:grid;grid-template-rows:auto 1fr;row-gap:12px;min-height:0}
+  .rlist{display:grid;grid-template-rows:repeat(3,1fr);row-gap:10px;min-height:0}
+  .rcard{display:grid;grid-template-rows:auto auto;row-gap:5px;align-content:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 15px;min-height:0}
+  .rcard b{font-size:14.5px;font-weight:900;color:var(--ink)}
+  .rcard b small{font-size:11.5px;color:var(--muted);font-weight:700;margin-left:8px}
+  .rcard span{font-size:13.2px;color:var(--body);line-height:1.5}
+
+  /* ===================== 공통 · 상단 헤드라인 + 하단 전개 ===================== */
+  .m-lead{display:grid;grid-template-rows:auto 1fr;row-gap:26px;min-height:0}
+  .leadline{font-size:34px;font-weight:900;line-height:1.42;letter-spacing:-1.1px;color:var(--ink);
+    padding-bottom:22px;border-bottom:2px solid var(--ink)}
+  .leadline em{font-style:normal;color:var(--coral)}
+  .leadline em.b{color:var(--blue)} .leadline em.g{color:var(--green)} .leadline em.v{color:var(--violet)}
+  .leadline small{display:block;font-size:15.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:14px;line-height:1.6}
+
+  /* 3열 무박스 */
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);column-gap:0;min-height:0}
+  .tri > div{display:grid;grid-template-rows:auto auto auto 1fr;row-gap:10px;padding:0 26px;
+    border-right:1px solid var(--line-strong);min-height:0}
+  .tri > div:first-child{padding-left:0} .tri > div:last-child{border-right:none;padding-right:0}
+  .tri .t{font-size:21px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
+  .tri .t i{display:block;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--coral);margin-bottom:6px}
+  .tri p{font-size:15px;color:var(--body);line-height:1.68}
+  .tri p b{color:var(--ink);font-weight:800}
+  .tri .use{align-self:end;font-size:13.5px;font-weight:800;color:var(--blue);border-top:1px solid var(--line);padding-top:10px}
+
+  /* 얇은 행 리스트 */
+  .rows{display:grid;min-height:0}
+  .rw{display:grid;grid-template-columns:250px 1fr;column-gap:26px;align-items:center;
+    border-top:1px solid var(--line);padding:4px 0;min-height:0}
+  .rw:first-child{border-top:none}
+  .rw .k{font-size:19px;font-weight:900;letter-spacing:-.5px;color:var(--ink);border-left:4px solid var(--coral);padding-left:14px}
+  .rw .k small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px}
+  .rw:nth-child(2) .k{border-left-color:var(--blue)}
+  .rw:nth-child(3) .k{border-left-color:var(--green)}
+  .rw:nth-child(4) .k{border-left-color:var(--gold)}
+  .rw:nth-child(5) .k{border-left-color:var(--violet)}
+  .rw .v{font-size:15px;color:var(--body);line-height:1.6}
+  .rw .v b{color:var(--ink);font-weight:800}
+
+  /* 4단계 흐름 (박스 없음) */
+  .flow4{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:stretch;min-height:0}
+  .fst{display:grid;grid-template-rows:auto auto auto auto 1fr;row-gap:10px;border-top:4px solid var(--blue);padding:14px 6px 0;min-height:0}
+  .fst .o{align-self:end;font-size:13.5px;font-weight:800;color:var(--blue);border-top:1px solid var(--line);padding-top:10px}
+  .fst.fin .o{color:var(--coral-dark)}
+  .fst .w{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+  .fst .t{font-size:22px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
+  .fst .s{font-size:14.5px;color:var(--body);line-height:1.6}
+  .fst.fin{border-top-color:var(--coral)}
+  .farr{align-self:center;justify-self:center;color:var(--line-strong);font-size:26px;font-weight:900}
+
+  /* ---------- tools / present / print ---------- */
+  .ptools{position:fixed;right:18px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;user-select:none}
+  .ptools .hintxt{font-size:11.5px;color:#5f6875;font-weight:700;margin-right:4px;background:rgba(255,255,255,.85);border-radius:14px;padding:4px 10px}
+  .ptools button{appearance:none;border:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;
+    border-radius:22px;padding:10px 16px;font-size:12.5px;font-weight:800;background:rgba(16,28,51,.9);color:#fff;
+    box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .ptools button:hover{background:#1d2940}
+  .ptools button.primary{background:var(--coral)} .ptools button.primary:hover{background:var(--coral-dark)}
+  .ptools button.on{background:#B23A24}
+  body.shot .ptools,body.present .ptools{display:none}
+  @media print{.ptools{display:none}}
+  body.editing .slide{outline:2px dashed var(--coral);outline-offset:-3px;cursor:text}
+  body.present{overflow:hidden;background:#070d18}
+  body.present .deck{padding:0;gap:0}
+  body.present .slide{display:none}
+  body.present .slide.cur{display:grid;position:fixed;left:50%;top:50%;margin:0;
+    transform:translate(-50%,-50%) scale(var(--sc,1));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  body.present .slide.cur .a-el{opacity:0;transform:translateY(14px)}
+  body.present .slide.cur.reveal .a-el{opacity:1;transform:none;
+    transition:opacity .5s ease,transform .5s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0ms)}
+  @media (prefers-reduced-motion:reduce){
+    body.present .slide.cur .a-el{opacity:1;transform:none}
+    body.present .slide.cur.reveal .a-el{transition:none}
+    svg.wires path{transition:none !important}
+  }
+  @page{size:1280px 720px;margin:0}
+  @media print{
+    html,body{background:var(--bg)}
+    .deck{padding:0;gap:0}
+    .slide{page-break-after:always;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+
+  /* ===================== OPEN · open-columns ===================== */
+  .m-open{display:grid;grid-template-rows:1fr auto;row-gap:16px;min-height:0}
+  .ocols{display:grid;grid-template-columns:repeat(3,1fr);column-gap:0;min-height:0}
+  .ocol{display:grid;grid-template-rows:auto auto auto auto 1fr;row-gap:11px;padding:2px 26px 0;
+    border-right:1px solid var(--line-strong);min-height:0}
+  .ocol:first-child{padding-left:0} .ocol:last-child{border-right:none;padding-right:0}
+  .ocol .oh{font-size:22px;font-weight:900;letter-spacing:-.6px;color:var(--ink)}
+  .ocol .oh i{display:block;font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.14em;
+    color:var(--coral);margin-bottom:6px}
+  .ocol p{font-size:14.5px;color:var(--body);line-height:1.65}
+  .ocol p b{color:var(--ink);font-weight:800}
+  .ocol .otail{align-self:end;font-size:13px;font-weight:800;color:var(--blue);
+    border-top:1px solid var(--line);padding-top:10px}
+  .ostrip{display:grid;grid-template-columns:repeat(4,1fr);column-gap:20px;
+    border-top:2px solid var(--ink);padding-top:13px}
+  .ostrip .e{display:grid;grid-template-rows:auto auto auto;row-gap:4px}
+  .ostrip .n{font-size:16px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+  .ostrip .l{font-size:13.5px;color:var(--body);font-weight:700}
+  .ostrip .s{font-size:12.8px;color:var(--muted);line-height:1.42}
+
+  /* ===================== RELATION · hub-spoke ===================== */
+  .m-hub{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;
+    column-gap:18px;row-gap:16px;position:relative;min-height:0}
+  .m-hub::before{content:'';position:absolute;inset:-6px;border-radius:10px;
+    background-image:radial-gradient(#c8d1de 1.1px,transparent 1.1px);background-size:24px 24px;opacity:.5}
+  .hpanel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:11px;padding:11px 14px;
+    display:grid;grid-template-rows:auto 1fr auto;row-gap:7px;min-height:0;z-index:2;
+    box-shadow:0 6px 18px -12px rgba(16,33,57,.2)}
+  .hpanel .hh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+  .hpanel .hh .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .hpanel p{font-size:13.2px;color:var(--body);line-height:1.5}
+  .hpanel .hchips{display:flex;flex-wrap:wrap;gap:6px}
+  .hpanel .chip{font-size:12.5px;font-weight:700;padding:3.5px 10px;border-radius:15px;
+    background:var(--tint);border:1px solid var(--line-strong);color:var(--body);white-space:nowrap}
+  .hmid{grid-column:2;grid-row:1/3;display:grid;grid-template-rows:29% 42% 29%;min-height:0;z-index:2}
+  .hmid .hpanel:first-child{grid-row:1} .hmid .hpanel:last-child{grid-row:3}
+  .hubwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
+  .hub{width:196px;height:196px;border-radius:50%;display:grid;grid-template-rows:auto auto auto;row-gap:7px;
+    align-content:center;justify-items:center;text-align:center;padding:18px;
+    background:radial-gradient(circle at 36% 28%,#22314f,#0d1626 72%);
+    box-shadow:0 16px 36px -12px rgba(16,24,39,.55),0 0 0 9px rgba(16,24,39,.06)}
+  .hub .k{font-size:10px;font-weight:900;letter-spacing:.18em;color:#ffc9c5}
+  .hub .t{font-size:19px;font-weight:900;letter-spacing:-.4px;color:#fff;line-height:1.25}
+  .hub .s{font-size:12.5px;color:#b9c2d4;line-height:1.42}
+
+  /* ===================== CASE · case-strip ===================== */
+  .m-strip{display:grid;grid-template-rows:repeat(4,1fr) auto;row-gap:0;min-height:0}
+  .crow2{display:grid;grid-template-columns:212px 1.5fr 1.02fr .94fr;column-gap:20px;align-items:center;
+    border-top:1px solid var(--line);padding:6px 0;min-height:0}
+  .crow2:first-child{border-top:2px solid var(--ink)}
+  .crow2 .ck{display:grid;grid-template-rows:auto auto;row-gap:3px;border-left:4px solid var(--coral);padding-left:12px}
+  .crow2:nth-child(2) .ck{border-left-color:var(--blue)}
+  .crow2:nth-child(3) .ck{border-left-color:var(--green)}
+  .crow2:nth-child(4) .ck{border-left-color:var(--gold)}
+  .crow2 .ck b{font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+  .crow2 .ck small{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .crow2 .cv{font-size:13.8px;color:var(--body);line-height:1.52}
+  .crow2 .cv2{font-size:13px;color:var(--muted);line-height:1.45;font-weight:600}
+  .crow2 .cv2 b{color:var(--ink);font-weight:800}
+  .crow2 .cv3{font-size:13px;color:var(--blue);font-weight:800;line-height:1.45}
+  .strip-note{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;
+    border-top:2px solid var(--ink);padding-top:12px;margin-top:8px}
+  .strip-note .sn{display:grid;grid-template-rows:auto auto;row-gap:4px}
+  .strip-note .sn b{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--coral-dark)}
+  .strip-note .sn span{font-size:13px;color:var(--body);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ============ 1 · 표지 ============ -->
+<section class="slide cover" id="s1" data-role="도입" data-layout="cover-stage" data-purpose="course-cover">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">커리큘럼</span><span class="lb">클래스101 해보자 클럽 · 주 1회 120분 · 4주 라이브</span></div>
+    </div>
+    <div class="brand"><div class="t1">해보자 클럽 <span>×</span> Claude</div><div class="t2">진행 신성진</div></div>
+  </div>
+  <div class="cv-mid">
+    <div>
+      <h1>클로드 코드 활용<br><em>업무자동화</em> 4주 과정</h1>
+      <div class="cv-sub" style="margin-top:18px">클로드를 처음 쓰는 사람도 따라 할 수 있게 <b>설치와 기본 사용법부터 시작</b>합니다. 4주 동안 문서 자동화, 웹 개발, 업무 자동화를 차례로 실습합니다.</div>
+    </div>
+    <div style="display:grid;grid-template-rows:1fr auto;row-gap:18px;min-height:0">
+      <div class="cv-path">
+        <div class="cv-step"><span class="w">1주차</span><span class="t">클로드 마스터</span><span class="s">챗 · 코워크 · 코드의 차이와 사용법</span><span class="d">설치하고 첫 실행까지 함께 진행합니다. 웹 버전과 데스크탑 앱의 차이도 확인합니다.</span><span class="o">내 PC에서 실행 성공</span></div>
+        <div class="cv-step"><span class="w">2주차</span><span class="t">콘텐츠 자동화</span><span class="s">스킬 · MCP로 인쇄물과 콘텐츠 제작</span><span class="d">회사소개서·ESG·감사보고서를 인쇄 품질로 만들고, 노션·드라이브를 연결합니다.</span><span class="o">인쇄용 PDF + 자동화 1건</span></div>
+        <div class="cv-step"><span class="w">3주차</span><span class="t">웹 개발 속성반</span><span class="s">설계 · 배포 · SEO까지 한 번에</span><span class="d">웹페이지 또는 쇼핑몰 중 하나를 골라 만들고 전 세계에 배포합니다.</span><span class="o">배포된 사이트 주소</span></div>
+        <div class="cv-step"><span class="w">4주차</span><span class="t">업무자동화 속성반</span><span class="s">영상 · 주식 · 블로그 · 카카오 자동화</span><span class="d">네 가지를 시연하고 본인 업무에 맞는 하나를 골라 API까지 연결합니다.</span><span class="o">자동 실행되는 프로그램</span></div>
+      </div>
+      <div class="cv-meta">
+        <div class="m"><span class="n">주 1회 120분</span><span class="l">라이브 온라인 4회</span></div>
+        <div class="m"><span class="n">초보자 기준</span><span class="l">코딩 경험 없어도 진행 가능</span></div>
+        <div class="m"><span class="n">실습 중심</span><span class="l">회당 60분 이상 직접 제작</span></div>
+        <div class="m"><span class="n">20~30명</span><span class="l">실습 진행 정원</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>클로드 코드 활용 업무자동화 4주 과정</span><span>클래스101 해보자 클럽</span><span class="pg">표지</span></div>
+</section>
+
+<!-- ============ 2 · 전체표 ============ -->
+<section class="slide" id="s2" data-role="비교" data-layout="evidence-matrix" data-purpose="course-overview">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">01</span><span class="lb">Overview · 4주 전체 구성</span></div>
+      <h1>4주 커리큘럼 <em>전체표</em></h1>
+      <div class="headsub">1주차에서 도구 사용법을 익히고, 2~4주차에 각각 <b>문서 · 웹 · 업무 자동화</b>를 실습합니다</div>
+    </div>
+    <div class="brand"><div class="t1">해보자 클럽 <span>×</span> Claude</div><div class="t2">진행 신성진</div></div>
+  </div>
+  <div class="main m-matrix">
+    <div class="mh"><span>주차</span><span>주제</span><span>사용 도구</span><span>실습 내용</span><span>결과물</span></div>
+    <div class="mrow">
+      <div class="wk"><b>1주차</b><small>기본기</small></div>
+      <div class="c">클로드 마스터</div>
+      <div class="c">Claude 챗 · Cowork · Claude Code<br>웹 버전 · 데스크탑 앱</div>
+      <div class="c">세 가지 도구의 차이 확인, 설치와 첫 실행, 파일을 직접 다루는 대화 연습</div>
+      <div class="c out">내 PC에서 클로드 코드 실행</div>
+    </div>
+    <div class="mrow w2">
+      <div class="wk"><b>2주차</b><small>콘텐츠</small></div>
+      <div class="c">코워크 스킬 · MCP<br>콘텐츠 자동화</div>
+      <div class="c">Cowork 스킬 · MCP 서버<br>노션 · 구글 드라이브</div>
+      <div class="c">출판 품질 인쇄물 제작(회사소개서·ESG 보고서·감사보고서), 노션·드라이브·영상 콘텐츠 자동화</div>
+      <div class="c out">인쇄용 PDF 1건 + 자동화 1건</div>
+    </div>
+    <div class="mrow w3">
+      <div class="wk"><b>3주차</b><small>웹</small></div>
+      <div class="c">웹 개발 속성반</div>
+      <div class="c">Claude Code · Vercel<br>검색엔진 등록 도구</div>
+      <div class="c">사이트 설계 → 제작 → 전 세계 배포 → SEO 설정. 웹페이지와 쇼핑몰 두 유형 실습</div>
+      <div class="c out">배포된 사이트 주소</div>
+    </div>
+    <div class="mrow w4">
+      <div class="wk"><b>4주차</b><small>자동화</small></div>
+      <div class="c">업무자동화 속성반</div>
+      <div class="c">Claude Code · 각 서비스 API</div>
+      <div class="c">유튜브 영상 자동화, 주식매매 자동화, 블로그 자동화, 카카오 자동화. API로 업무 자동화 실습</div>
+      <div class="c out">자동으로 실행되는 프로그램</div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">진행 방식</span>
+    <span class="t">회차 구성 — 지난주 결과 공유 20분, 완성본 시연 20분, <b>각자 제작 60분</b>, 개별 대응 20분</span>
+    <span class="r">못 끝낸 사람은 주중 오피스아워 30분에서 마무리</span>
+  </div>
+  <div class="foot"><span>클로드 코드 활용 업무자동화 4주 과정</span><span>클래스101 해보자 클럽</span><span class="pg"><b>01</b> / 05</span></div>
+</section>
+
+<!-- ============ 3 · 1주차 ============ -->
+<section class="slide" id="s3" data-role="개념" data-layout="split-columns" data-purpose="week1">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">02</span><span class="lb">1주차 · 클로드 마스터</span></div>
+      <h1>1주차 — 클로드 <em>세 가지 도구</em> 익히기</h1>
+    </div>
+    <div class="brand"><div class="t1">해보자 클럽 <span>×</span> Claude</div><div class="t2">진행 신성진</div></div>
+  </div>
+  <div class="main m-lead">
+    <div class="leadline">
+      클로드 <em>챗 · 코워크 · 코드</em>가 각각 뭘 하는 도구인지 구분하고,<br>
+      내 컴퓨터에 <em>클로드 코드를 설치</em>해서 파일을 직접 다뤄봅니다.
+      <small>웹 버전은 브라우저에서 바로 쓰고 내 파일은 못 건드립니다. 데스크탑 앱은 설치가 필요한 대신 내 폴더를 그대로 다룹니다.</small>
+    </div>
+    <div class="tri">
+      <div>
+        <div class="t"><i>도구 01</i>Claude 챗</div>
+        <p>브라우저에서 대화만 합니다. 글을 쓰고 자료를 정리하고 아이디어를 받습니다. 파일을 올려 읽게 할 수는 있지만 <b>내 컴퓨터 파일을 고치지는 못합니다.</b></p>
+        <p>1주차에는 긴 프롬프트를 외우는 대신 <b>필요한 조건을 나눠서 주는 방법</b>을 연습합니다.</p>
+        <div class="use">문서 초안 · 자료 요약</div>
+      </div>
+      <div>
+        <div class="t"><i>도구 02</i>Cowork</div>
+        <p>클로드가 <b>파일을 직접 만들고 고칩니다.</b> 엑셀·워드·PPT·PDF로 결과가 나옵니다. 스킬과 MCP를 붙이면 외부 서비스까지 다룹니다.</p>
+        <p>결과가 파일로 나오기 때문에 <b>바로 제출하거나 인쇄</b>할 수 있습니다. 2주차에 본격적으로 씁니다.</p>
+        <div class="use">문서 제작 · 외부 서비스 연결</div>
+      </div>
+      <div>
+        <div class="t"><i>도구 03</i>Claude Code</div>
+        <p>내 컴퓨터에 설치해서 씁니다. <b>폴더 안 파일을 읽고 고치고 프로그램을 실행합니다.</b> 3주차와 4주차 실습은 전부 여기서 합니다.</p>
+        <p>설치가 필요하지만 <b>1주차에 함께 끝냅니다.</b> 여기까지 되면 나머지 3주는 바로 실습으로 들어갑니다.</p>
+        <div class="use">웹 개발 · 업무 자동화</div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">1주차 실습</span>
+    <span class="t">설치하고 <b>내 폴더의 파일을 읽고 정리하는 작업</b>까지 진행합니다</span>
+    <span class="r">설치가 막히면 화면 공유로 그 자리에서 해결</span>
+  </div>
+  <div class="foot"><span>클로드 코드 활용 업무자동화 4주 과정</span><span>클래스101 해보자 클럽</span><span class="pg"><b>02</b> / 05</span></div>
+</section>
+
+<!-- ============ 4 · 2주차 ============ -->
+<section class="slide" id="s4" data-role="사례" data-layout="label-rows" data-purpose="week2">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">03</span><span class="lb">2주차 · 코워크 스킬과 MCP</span></div>
+      <h1>2주차 — 스킬과 MCP로 <em class="b">콘텐츠 자동화</em></h1>
+    </div>
+    <div class="brand"><div class="t1">해보자 클럽 <span>×</span> Claude</div><div class="t2">진행 신성진</div></div>
+  </div>
+  <div class="main m-lead">
+    <div class="leadline">
+      회사소개서 · ESG보고서 · 감사보고서를 <em>인쇄해도 되는 품질</em>로 만들고,<br>
+      노션 · 구글드라이브 · 영상 콘텐츠 작업을 <em class="b">MCP로 연결해 자동화</em>합니다.
+      <small>스킬은 클로드에게 작업 방식을 미리 저장해두는 것, MCP는 외부 서비스와 연결하는 통로입니다.</small>
+    </div>
+    <div class="rows" style="grid-template-rows:repeat(5,1fr)">
+      <div class="rw"><div class="k">회사소개서<small>인쇄물</small></div><div class="v">제품·연혁·조직 자료를 넣으면 표지와 목차까지 잡힌 <b>인쇄용 PDF</b>로 나옵니다</div></div>
+      <div class="rw"><div class="k">ESG · 감사보고서<small>인쇄물</small></div><div class="v">서식과 표가 많은 보고서를 <b>정해진 규격에 맞춰</b> 표·도표까지 배치합니다</div></div>
+      <div class="rw"><div class="k">노션<small>MCP 연결</small></div><div class="v">회의록과 업무 기록을 <b>노션 페이지와 데이터베이스에 바로</b> 정리합니다</div></div>
+      <div class="rw"><div class="k">구글 드라이브<small>MCP 연결</small></div><div class="v">드라이브 문서를 읽어 정리하고 <b>결과를 다시 드라이브에 저장</b>합니다</div></div>
+      <div class="rw"><div class="k">영상 콘텐츠<small>제작</small></div><div class="v">대본 · 자막 · 썸네일 문구를 <b>한 번에 만들어 파일로</b> 받습니다</div></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">2주차 실습</span>
+    <span class="t">내 회사 자료로 <b>인쇄용 PDF 1건</b>을 만들고, 노션이나 드라이브 <b>자동화 1건</b>을 연결합니다</span>
+    <span class="r">MCP 연결은 설정 화면을 함께 보며 진행</span>
+  </div>
+  <div class="foot"><span>클로드 코드 활용 업무자동화 4주 과정</span><span>클래스101 해보자 클럽</span><span class="pg"><b>03</b> / 05</span></div>
+</section>
+
+<!-- ============ 5 · 3주차 ============ -->
+<section class="slide" id="s5" data-role="과정" data-layout="process-flow" data-purpose="week3">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">04</span><span class="lb">3주차 · 웹 개발 속성반</span></div>
+      <h1>3주차 — 사이트 설계부터 <em class="v">배포와 SEO</em>까지</h1>
+    </div>
+    <div class="brand"><div class="t1">해보자 클럽 <span>×</span> Claude</div><div class="t2">진행 신성진</div></div>
+  </div>
+  <div class="main m-lead">
+    <div class="leadline">
+      내 <em class="v">웹페이지나 쇼핑몰</em>을 직접 만들어 <em>전 세계에 배포</em>하고,<br>
+      검색에 걸리도록 <em class="b">SEO 설정</em>까지 한 회차 안에 끝냅니다.
+      <small>코드는 직접 쓰지 않습니다. 화면을 보고 고쳐달라고 말하는 방식으로 진행합니다.</small>
+    </div>
+    <div class="flow4">
+      <div class="fst"><span class="w">STEP 01</span><span class="t">설계</span><span class="s">어떤 페이지가 몇 장 필요한지, 각 페이지에 뭐가 들어갈지 정리합니다. 첫 화면에서 뭘 보여줄지부터 정합니다.</span><span class="s" style="color:var(--muted)">예 — 첫 화면 / 서비스 소개 / 후기 / 문의</span><span class="o">페이지 구성표</span></div>
+      <span class="farr">›</span>
+      <div class="fst"><span class="w">STEP 02</span><span class="t">제작</span><span class="s">글로 지시해 화면을 만들고, 브라우저 캡처를 보여주며 고칩니다. 휴대폰 화면도 함께 확인합니다.</span><span class="s" style="color:var(--muted)">예 — 색·글자 크기·사진 위치를 캡처로 지정</span><span class="o">동작하는 사이트</span></div>
+      <span class="farr">›</span>
+      <div class="fst"><span class="w">STEP 03</span><span class="t">배포</span><span class="s">무료 서비스에 올려 주소를 받습니다. 다른 사람도 접속할 수 있는 상태가 됩니다.</span><span class="s" style="color:var(--muted)">예 — 무료 주소 발급 후 휴대폰에서 접속 확인</span><span class="o">사이트 주소</span></div>
+      <span class="farr">›</span>
+      <div class="fst fin"><span class="w">STEP 04</span><span class="t">SEO</span><span class="s">제목·설명·이미지 정보를 넣고 검색엔진에 등록합니다. 도메인이 있으면 연결합니다.</span><span class="s" style="color:var(--muted)">예 — 네이버·구글 검색등록, 대표 이미지 지정</span><span class="o">검색 노출 준비</span></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">3주차 실습</span>
+    <span class="t">웹페이지와 쇼핑몰 중 <b>본인 업종에 맞는 하나</b>를 골라 배포까지 완성합니다</span>
+    <span class="r">쇼핑몰은 상품 목록·상세·결제 링크 연결까지</span>
+  </div>
+  <div class="foot"><span>클로드 코드 활용 업무자동화 4주 과정</span><span>클래스101 해보자 클럽</span><span class="pg"><b>04</b> / 05</span></div>
+</section>
+
+<!-- ============ 6 · 4주차 ============ -->
+<section class="slide" id="s6" data-role="사례" data-layout="case-rows" data-purpose="week4">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">05</span><span class="lb">4주차 · 업무자동화 속성반</span></div>
+      <h1>4주차 — API를 붙여 <em class="g">업무 자동화</em></h1>
+    </div>
+    <div class="brand"><div class="t1">해보자 클럽 <span>×</span> Claude</div><div class="t2">진행 신성진</div></div>
+  </div>
+  <div class="main m-lead">
+    <div class="leadline">
+      유튜브 · 주식 · 블로그 · 카카오에 <em class="g">API를 붙여서</em><br>
+      매일 반복하던 일을 <em>프로그램이 대신하게</em> 만듭니다.
+      <small>네 가지를 모두 시연하고, 그중 본인 업무에 맞는 하나를 골라 API 키 발급부터 직접 진행합니다.</small>
+    </div>
+    <div class="rows" style="grid-template-rows:repeat(4,1fr)">
+      <div class="rw"><div class="k">유튜브 영상 자동화<small>콘텐츠</small></div><div class="v">주제 목록에서 대본을 뽑고 음성과 자막을 붙여 <b>영상 파일까지</b> 만듭니다. 예약 업로드도 연결합니다.</div></div>
+      <div class="rw"><div class="k">주식매매 자동화<small>데이터</small></div><div class="v">조건에 맞는 종목을 걸러내고 과거 데이터로 확인한 뒤 <b>정해진 시각에 실행</b>되게 합니다. 모의투자 계좌로만 진행합니다.</div></div>
+      <div class="rw"><div class="k">블로그 자동화<small>마케팅</small></div><div class="v">키워드에서 글 초안을 만들고 이미지를 붙여 <b>정해진 시간에 발행</b>되도록 예약합니다.</div></div>
+      <div class="rw"><div class="k">카카오 자동화<small>알림·고객</small></div><div class="v">주문 확인, 예약 안내, 일일 보고 같은 반복 메시지를 <b>조건에 맞춰 자동 발송</b>합니다.</div></div>
+    </div>
+  </div>
+  <div class="anchor green"><span class="k">4주차 실습</span>
+    <span class="t">네 가지 중 하나를 골라 <b>API 연결부터 자동 실행까지</b> 직접 완성합니다</span>
+    <span class="r">주식 파트는 모의투자 전용 · 투자 자문 아님</span>
+  </div>
+  <div class="foot"><span>클로드 코드 활용 업무자동화 4주 과정</span><span>클래스101 해보자 클럽</span><span class="pg"><b>05</b> / 05</span></div>
+</section>
+</div>
+
+<script>
+// ---- ?slide=N ----
+(function(){
+  const p=new URLSearchParams(location.search).get('slide');
+  if(p){document.body.classList.add('shot');
+    document.querySelectorAll('.slide').forEach((s,i)=>{if(i+1!==+p)s.style.display='none';});
+    window.scrollTo(0,0);}
+})();
+
+// ---- three-lane wires ----
+function drawWires(){
+  const map=document.getElementById('hubmap'); if(!map) return;
+  const sl=document.getElementById('s4'); if(!sl||sl.style.display==='none') return;
+  const svg=document.getElementById('hubwires'); if(!svg) return;
+  const mr=map.getBoundingClientRect(); if(mr.width<10) return;
+  svg.setAttribute('viewBox','0 0 '+mr.width+' '+mr.height);
+  const hb=document.getElementById('hubc').getBoundingClientRect();
+  const hx=hb.left-mr.left+hb.width/2, hy=hb.top-mr.top+hb.height/2;
+  const specs=[['h1','#b94a48'],['h2','#4266a3'],['h3','#2e7d5b'],['h4','#8f5f14'],['h5','#101827'],['h6','#5a4694']];
+  let p='<circle cx="'+hx+'" cy="'+hy+'" r="136" fill="none" stroke="#aeb9c9" stroke-width="1" stroke-dasharray="3 7" opacity=".6"/>';
+  specs.forEach(function(sp){
+    const el=document.getElementById(sp[0]); if(!el) return;
+    const r=el.getBoundingClientRect();
+    const cx=r.left-mr.left+r.width/2, cy=r.top-mr.top+r.height/2, mx=(hx+cx)/2;
+    p+='<path d="M '+hx+' '+hy+' C '+mx+' '+hy+', '+mx+' '+cy+', '+cx+' '+cy+'" stroke="'+sp[1]+'" stroke-width="2.2" fill="none" opacity=".8"/>';
+    const dx=cx-hx, dy=cy-hy, L=Math.hypot(dx,dy)||1;
+    p+='<circle cx="'+(hx+dx/L*110)+'" cy="'+(hy+dy/L*110)+'" r="3.4" fill="'+sp[1]+'"/>';
+  });
+  svg.innerHTML=p;
+}
+window.addEventListener('load',drawWires);
+window.addEventListener('resize',drawWires);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawWires);}
+
+// ---- present / edit / save / pdf ----
+(function(){
+  if(document.body.classList.contains('shot')) return;
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0, present=false, editing=false;
+  const SEL='.head .kick,.head h1,.head .headsub,.head .brand,.sl,.anchor,.cover h1,.cv-sub,.cv-step,.cv-meta .m,'+
+    '.gtop,.geyebrow,.gate h2,.gate .gq div,.gnum,.ncell,.nprose>*,.nitem,.stp,.stairnote div,'+
+    '.leadline,.tri>div,.rw,.fst,.cbig,.cleft p,.ccue,.crow,.annote,.anbody,.rstep,.rbranch>*,.robs div,'+
+    '.sb,.snote,.guard,.mh,.mrow,.rlink,.rcard';
+  const bar=document.createElement('div');
+  bar.className='ptools';
+  bar.innerHTML='<span class="hintxt">P 발표 · ←→ 이동 · Esc 종료</span>'+
+    '<button type="button" data-act="edit">✏ 편집</button>'+
+    '<button type="button" data-act="save">💾 저장 HTML</button>'+
+    '<button type="button" data-act="pdf">📄 PDF</button>'+
+    '<button type="button" class="primary" data-act="play">▶ 발표</button>';
+  document.body.appendChild(bar);
+  const btnEdit=bar.querySelector('[data-act="edit"]');
+  function setEdit(on){
+    editing=on; document.body.classList.toggle('editing',on);
+    slides.forEach(s=>{ on?s.setAttribute('contenteditable','true'):s.removeAttribute('contenteditable'); });
+    btnEdit.classList.toggle('on',on);
+    btnEdit.textContent=on?'✔ 편집 완료':'✏ 편집';
+    if(!on) setTimeout(drawWires,60);
+  }
+  function saveHTML(){
+    if(editing) setEdit(false);
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.ptools').forEach(e=>e.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.a-el').forEach(e=>{e.classList.remove('a-el');e.style.removeProperty('--d');
+      if(!e.getAttribute('style'))e.removeAttribute('style');});
+    const b=clone.querySelector('body'); if(b) b.removeAttribute('class');
+    clone.querySelectorAll('.slide').forEach(s=>{s.classList.remove('cur','reveal');
+      s.style.removeProperty('--sc');s.style.removeProperty('display');
+      if(!s.getAttribute('style'))s.removeAttribute('style');});
+    const svg=clone.querySelector('svg.wires'); if(svg){svg.innerHTML='';svg.removeAttribute('viewBox');}
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'}));
+    a.download='업무자동화_4주과정_수정.html'; a.click(); URL.revokeObjectURL(a.href);
+  }
+  bar.addEventListener('click',e=>{
+    const btn=e.target.closest('button'); if(!btn) return;
+    const act=btn.dataset.act;
+    if(act==='edit') setEdit(!editing);
+    else if(act==='save') saveHTML();
+    else if(act==='pdf'){ if(editing) setEdit(false); setTimeout(()=>window.print(),120); }
+    else if(act==='play'){ if(editing) setEdit(false); enter(); }
+  });
+  function mark(s){ s.querySelectorAll(SEL).forEach((e,i)=>{e.classList.add('a-el');
+    e.style.setProperty('--d',Math.min(i*45,1200)+'ms');}); }
+  function fit(){ const sc=Math.min(innerWidth/1280,innerHeight/720);
+    slides.forEach(s=>s.style.setProperty('--sc',sc)); }
+  function show(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{s.classList.toggle('cur',i===cur);s.classList.remove('reveal');});
+    mark(slides[cur]); drawWires();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>slides[cur].classList.add('reveal')));
+  }
+  function enter(){
+    if(present) return;
+    let idx=0; slides.forEach((s,i)=>{ if(s.getBoundingClientRect().top<innerHeight/2) idx=i; });
+    present=true; document.body.classList.add('present'); fit(); show(idx);
+    if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+  }
+  function exit(){
+    if(!present) return;
+    present=false; document.body.classList.remove('present');
+    slides.forEach(s=>s.classList.remove('cur','reveal'));
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    setTimeout(drawWires,60); slides[cur].scrollIntoView();
+  }
+  document.addEventListener('dblclick',()=>{ if(!present&&!editing) enter(); });
+  addEventListener('resize',()=>{ if(present) fit(); });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) exit(); });
+  document.addEventListener('keydown',e=>{
+    if(editing){ if(e.key==='Escape') setEdit(false); return; }
+    if(!present){
+      if(e.key==='p'||e.key==='P'){ enter(); return; }
+      if(e.key==='ArrowRight'||e.key==='PageDown'){ cur=Math.min(slides.length-1,cur+1); slides[cur].scrollIntoView({behavior:'smooth'}); }
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){ cur=Math.max(0,cur-1); slides[cur].scrollIntoView({behavior:'smooth'}); }
+      return;
+    }
+    if(e.key==='Escape'){ exit(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){ e.preventDefault(); show(cur+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); show(cur-1); }
+    else if(e.key==='Home'){ show(0); } else if(e.key==='End'){ show(slides.length-1); }
+  });
+  if(new URLSearchParams(location.search).get('present')) setTimeout(enter,120);
+})();
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>

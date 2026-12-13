@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</title>
+<style>@font-face{font-family:'Pretendard';font-style:normal;font-weight:400;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:600;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:700;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:900;font-display:block;src:url(data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==) format('woff2')}</style>
+<style>  :root{
+    --bg:#f5f6f8; --surf:#ffffff; --tint:#e5e9ef; --tint2:#d7dde6;
+    --hair:#d7dee8; --hair2:#c3cedb;
+    --ink:#102139; --body:#3d4c60; --mut:#68758a; --faint:#93a1b3;
+    --blue:#b94a48; --cyan:#943539; --green:#2e7d5b; --amber:#c38424;
+    --coral:#b94a48; --navy:#101827;
+    --gG:#2e8a5c; --gB:#4266a3; --gK:#141b28;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#c8ccd3}
+  body{font-family:'Pretendard','Noto Sans KR',sans-serif;
+       color:var(--ink);-webkit-font-smoothing:antialiased}
+  .deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0}
+  body.shot .deck{padding:0;gap:0}
+
+  /* ---------- slide frame ---------- */
+  .slide{width:1280px;height:720px;position:relative;overflow:hidden;flex:none;
+    background:
+      radial-gradient(760px 380px at 88% -10%, rgba(185,74,72,.05), transparent 60%),
+      var(--bg);
+    display:grid;grid-template-rows:auto 1fr auto auto;row-gap:14px;
+    padding:28px 48px 0}
+  .slide::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;pointer-events:none;
+    background:linear-gradient(90deg,var(--gG) 0 33.3%,var(--gB) 33.3% 66.6%,var(--gK) 66.6% 100%)}
+  .slide{word-break:keep-all;overflow-wrap:break-word}
+
+  /* ---------- header ---------- */
+  .head{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;
+    margin:-28px -48px 0;padding:24px 48px 14px;
+    background:linear-gradient(180deg,#e5e9ef 0%,#eef1f5 100%);
+    border-bottom:2px solid #bdc7d4}
+  .kick{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .kick .no{font-weight:900;font-size:12px;letter-spacing:.1em;color:#fff;
+    background:var(--blue);padding:3px 9px;border-radius:3px}
+  .kick .no.g{background:var(--green)} .kick .no.b{background:var(--gB)} .kick .no.k{background:var(--navy)}
+  .kick .lb{font-weight:800;font-size:12.5px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+  h1{font-size:32px;font-weight:900;letter-spacing:-1.2px;line-height:1.16;color:#102139}
+  h1 em{font-style:normal;color:var(--blue)}
+  h1 em.g{color:var(--green)} h1 em.a{color:var(--amber)} h1 em.f{color:var(--faint)}
+  .headsub{margin-top:7px;font-size:15px;color:var(--body);font-weight:500}
+  .headsub b{color:var(--ink);font-weight:800}
+  .brand{text-align:right;padding-bottom:3px}
+  .brand .t1{font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--ink)}
+  .brand .t1 span{color:var(--blue)}
+  .brand .t2{font-size:11px;color:var(--mut);margin-top:3px;letter-spacing:.04em}
+
+  /* ---------- open sections ---------- */
+  .main{display:grid;row-gap:14px;min-height:0}
+  .sec{display:grid;grid-template-rows:auto 1fr;min-height:0;row-gap:9px}
+  .sl{display:flex;align-items:center;gap:10px}
+  .sl .tx{flex:none;font-weight:900;font-size:13.5px;letter-spacing:.02em;color:var(--ink)}
+  .sl .tx i{font-style:normal;color:var(--blue)}
+  .sl .sx{flex:none;font-size:12px;color:var(--mut);font-weight:500}
+  .sl .ln{flex:1;border-top:1px solid var(--hair2)}
+  .sl .tag{flex:none;font-size:11px;font-weight:800;color:var(--coral);
+    border:1px solid rgba(185,74,72,.42);border-radius:20px;padding:2.5px 11px;letter-spacing:.03em;background:#faeeed}
+
+  /* open step (typography-led) */
+  .flow{display:grid;min-height:0}
+  .step{display:flex;flex-direction:column;min-height:0;padding:4px 2px 0;position:relative}
+  .step .cno{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--mut);margin-bottom:5px}
+  .step .ct{font-weight:800;font-size:16.5px;letter-spacing:-.4px;line-height:1.28;color:var(--ink)}
+  .step .ct em{font-style:normal;color:var(--blue)}
+  .step .cs{font-size:13px;color:var(--body);line-height:1.55;margin-top:auto;padding-top:7px}
+  .step .cs b{color:var(--ink);font-weight:800}
+  .step .cf{margin-top:auto;padding-top:9px;font-size:11.5px;color:var(--mut)}
+  .step .cf b{color:var(--blue);font-weight:800}
+  .stepno{position:absolute;top:0;right:6px;font-size:30px;font-weight:900;color:var(--hair2);line-height:1}
+  .arrow{align-self:center;justify-self:center;color:var(--hair2);font-size:22px;font-weight:900}
+  .step.hot{background:linear-gradient(180deg,#f8ecea,#fbf4f3);border-radius:12px;
+    padding:12px 14px 12px;border:1px solid #e5c8c5}
+  .step.hot .cno{color:var(--blue)} .step.hot .stepno{color:#e8cfcc;top:8px;right:12px}
+  .step.hotg{background:linear-gradient(180deg,#e8f0ea,#f4f8f5);border-radius:12px;
+    padding:12px 14px 12px;border:1px solid #c8dcce}
+  .step.hotg .cno{color:var(--green)} .step.hotg .stepno{color:#bfd8c8;top:8px;right:12px}
+  .step:not(.hot):not(.hotg).topline{border-top:2px solid var(--hair2);padding-top:10px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12px;font-weight:700;color:var(--body);background:var(--tint);
+    border:1px solid var(--hair);border-radius:20px;padding:4px 12px;white-space:nowrap}
+  .chip.on{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:800}
+  .chip.gh{background:transparent;border-style:dashed;color:var(--mut)}
+
+  /* ---------- anchor bar ---------- */
+  .anchor{height:54px;border-radius:11px;display:flex;align-items:center;gap:14px;padding:0 20px;
+    background:linear-gradient(92deg,var(--navy),#1d2940);color:#fff;
+    box-shadow:0 8px 20px -10px rgba(16,28,51,.45)}
+  .anchor .k{flex:none;font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--navy);
+    background:#ffc9c5;border-radius:4px;padding:4px 10px}
+  .anchor .t{font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+  .anchor .t b{color:#ffc9c5}
+  .anchor .r{margin-left:auto;font-size:12px;color:#aab6ca;font-weight:600;text-align:right}
+  .anchor.coral{background:linear-gradient(92deg,#B23A24,var(--coral))}
+  .anchor.coral .k{background:#FFD9CF;color:#8F2D1B}
+  .anchor.coral .t b{color:#FFE1B8}
+  .anchor.coral .r{color:#FFD3C7}
+  .anchor.green{background:linear-gradient(92deg,#1f5c42,var(--green))}
+  .anchor.green .k{background:#cfe8d8;color:#1f5c42}
+  .anchor.green .t b{color:#cfe8d8}
+  .anchor.green .r{color:#bcd9c6}
+
+  /* ---------- footer ---------- */
+  .foot{height:34px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--hair);
+    font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+  .foot .pg{margin-left:auto;font-weight:900;color:var(--mut);font-size:11.5px}
+  .foot .pg b{color:var(--blue)}
+
+  /* ============ 명제(stmt) — 간지 ============ */
+  .slide.key{display:flex;flex-direction:column;padding:0}
+  body.present .slide.key.cur{display:flex}
+  .slide.key::before{display:none}
+  .key .ktop{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;
+    padding:0 46px;background:var(--navy)}
+  .key .kt1{font-size:12.5px;font-weight:700;color:#f3ede2;letter-spacing:.2px}
+  .key .kt1 small{font-size:10px;color:rgba(243,237,226,.42);font-weight:600;letter-spacing:1px;margin-left:7px}
+  .key .kt2{font-size:10.5px;font-weight:600;letter-spacing:1.2px;color:rgba(243,237,226,.55)}
+  .key .kpg{position:absolute;right:30px;bottom:13px;font-size:13.5px;font-weight:700;color:var(--blue)}
+  .key.stmt{background:
+    radial-gradient(900px 520px at 84% -14%,rgba(185,74,72,.06),transparent 60%),
+    radial-gradient(680px 420px at 4% 116%,rgba(46,138,92,.05),transparent 62%),var(--bg)}
+  .key.stmt .khdr{background:transparent;border-bottom:none;padding:30px 56px 0;flex:none}
+  .key.stmt .keyebrow{font-size:12px;font-weight:900;letter-spacing:2.2px;color:var(--cyan);
+    margin-bottom:6px;text-transform:uppercase}
+  .key.stmt .kbody{flex:1;display:flex;align-items:center;padding:0 84px 46px 56px;min-height:0}
+  .key.stmt .krow{display:grid;grid-template-columns:198px 1fr;align-items:center;column-gap:8px;width:100%}
+  .key.stmt .knum{font-size:176px;font-weight:900;color:#e4eaf1;letter-spacing:-9px;text-align:left;line-height:.82}
+  .key.stmt .ktxt{display:flex;flex-direction:column;gap:24px;max-width:940px}
+  .key.stmt .ktxt h2{font-size:50px;font-weight:900;color:#102139;line-height:1.18;letter-spacing:-2.1px}
+  .key.stmt .ktxt h2 em{font-style:normal;color:var(--blue)}
+  .key.stmt .ktxt h2 em.g{color:#2e7d5b} .key.stmt .ktxt h2 em.a{color:var(--amber)}
+  .key.stmt .lead{font-size:20px;line-height:1.6;color:var(--body);font-weight:500;max-width:880px}
+  .key.stmt .lead b{color:var(--ink);font-weight:800}
+  .key.stmt .lead em{font-style:normal;color:var(--cyan);font-weight:800}
+  .key.stmt .kmeta{display:flex;align-items:center;gap:13px;font-size:13px;font-weight:800;
+    color:var(--mut);letter-spacing:.02em;flex-wrap:wrap}
+  .key.stmt .kmeta .dot{width:5px;height:5px;border-radius:50%;background:var(--hair2);flex:none}
+  .key.stmt .kmeta b{color:var(--blue);font-weight:900}
+  .key.stmt .kmeta .pair{color:var(--faint);font-weight:800}
+
+  /* ============ COVER ============ */
+  .slide.cover{grid-template-rows:auto 1fr auto auto}
+  .cover .head{margin:0;padding:0;background:none;border-bottom:none}
+  .cover h1{font-size:58px;letter-spacing:-2.4px;line-height:1.14}
+  .cv-mid{display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .cv-thesis{font-size:30px;font-weight:900;letter-spacing:-1.2px;color:var(--mut);line-height:1.25;margin-top:-2px}
+  .cv-thesis em{font-style:normal;color:var(--blue)}
+  .cv-sub{font-size:18px;color:var(--body);font-weight:500;line-height:1.62;max-width:1010px;
+    padding-top:18px;border-top:2px solid var(--hair2)}
+  .cv-sub b{color:var(--ink);font-weight:800}
+  .cflow{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+  .cflow .st{font-size:14.5px;font-weight:800;color:var(--body);background:var(--surf);
+    border:1px solid var(--hair);border-radius:22px;padding:7px 17px}
+  .cflow .st em{font-style:normal;color:var(--blue);font-weight:900}
+  .cflow .st.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .cflow .st.on em{color:#ffc9c5}
+  .cflow .ar{color:var(--faint);font-weight:900;font-size:15px}
+  .cv-foot{display:flex;align-items:flex-end;justify-content:space-between;
+    border-top:1px solid var(--hair);padding-top:12px}
+  .cv-foot .spk .n{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+  .cv-foot .spk .o{font-size:12.5px;color:var(--mut);font-weight:600;margin-left:9px}
+  .cv-foot .whn{font-size:12.5px;color:var(--mut);text-align:right;line-height:1.5;font-weight:600}
+  .cv-foot .whn b{color:var(--blue);font-weight:800}
+
+  /* ============ 근거 장표(.ev) 공통 ============ */
+  .slide.ev{background:
+    radial-gradient(760px 380px at 88% -12%, rgba(185,74,72,.05), transparent 60%),#e8ecf3}
+  .ev .main{row-gap:13px}
+  .sechd{display:flex;align-items:center;gap:11px;margin-bottom:2px}
+  .sechd .tx{flex:none;font-weight:900;font-size:13.5px;letter-spacing:-.1px;color:var(--ink)}
+  .sechd .tx i{font-style:normal;color:var(--blue)}
+  .sechd .sx{flex:none;font-size:12px;color:var(--mut);font-weight:600}
+  .sechd .ln{flex:1;border-top:1px solid var(--hair2)}
+  .srcline{display:flex;align-items:center;gap:11px;opacity:.65;padding-top:10px;border-top:1px dashed var(--hair2)}
+  .srcline .dk{flex:none;font-size:9.5px;font-weight:900;letter-spacing:.14em;color:#fff;
+    background:var(--navy);border-radius:3px;padding:4px 9px}
+  .srcline .dk.play{background:var(--coral)} .srcline .dk.link{background:var(--gB)} .srcline .dk.think{background:var(--green)}
+  .srcline .dt{font-size:13px;color:var(--body);line-height:1.5;font-weight:500}
+  .srcline .dt b{color:var(--ink);font-weight:800}
+
+  /* L1 · 분할: 좌 서술 / 우 근거 */
+  .lay-split{display:grid;grid-template-columns:.82fr 1.18fr;column-gap:34px;min-height:0}
+  .lay-split.rev{grid-template-columns:1.18fr .82fr}
+  .lay-split.even{grid-template-columns:1fr 1fr}
+  .prose{display:flex;flex-direction:column;min-height:0;gap:13px;
+    border-right:1px solid var(--hair);padding-right:30px}
+  .lay-split.rev .prose{border-right:none;border-left:1px solid var(--hair);
+    padding-right:0;padding-left:30px;order:2}
+  .lay-split.rev .side{order:1}
+  .prose .lead{font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.5px;color:var(--ink)}
+  .prose .lead em{font-style:normal;color:var(--blue)}
+  .prose p{font-size:14.5px;line-height:1.78;color:var(--body)}
+  .prose p b{color:var(--ink);font-weight:800}
+  .prose .note{margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);
+    font-size:12.5px;line-height:1.6;color:var(--mut)}
+  .prose .note b{color:var(--blue);font-weight:800}
+  .prose .note .dk{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.12em;color:#fff;
+    background:var(--navy);border-radius:3px;padding:2.5px 7px;margin-right:7px;vertical-align:1px}
+  .prose .note .dk.play{background:var(--coral)} .prose .note .dk.link{background:var(--gB)} .prose .note .dk.think{background:var(--green)}
+  .side{display:grid;min-height:0;row-gap:10px}
+  .erow{display:grid;grid-template-columns:132px 1fr 128px;column-gap:16px;align-items:center;
+    background:var(--surf);border:1px solid var(--hair);border-left:4px solid var(--gB);
+    border-radius:8px;padding:9px 16px;min-height:0;box-shadow:0 3px 10px -8px rgba(16,33,57,.16)}
+  .erow .t{font-size:14.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink)}
+  .erow .t small{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:2px}
+  .erow .d{font-size:13px;line-height:1.5;color:var(--body)}
+  .erow .d b{color:var(--ink);font-weight:800}
+  .erow .m{font-size:12px;font-weight:800;color:var(--gB);text-align:right;line-height:1.35}
+  .erow.g{border-left-color:var(--gG)} .erow.g .m{color:var(--gG)}
+  .erow.a{border-left-color:var(--amber)} .erow.a .m{color:var(--amber)}
+  .erow.c{border-left-color:var(--coral)} .erow.c .m{color:var(--coral)}
+  .erow.wide{grid-template-columns:150px 1fr}
+
+  /* L2 · 세로 단계 흐름 */
+  .vflow{display:grid;min-height:0;row-gap:0;position:relative}
+  .vstep{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:start;
+    padding:9px 0;position:relative;min-height:0}
+  .vstep::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--hair2)}
+  .vstep:first-child::before{top:26px} .vstep:last-child::before{bottom:calc(100% - 26px)}
+  .vstep .n{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:900;color:#fff;background:var(--gB);position:relative;z-index:2;
+    box-shadow:0 0 0 5px var(--bg)}
+  .vstep.on .n{background:var(--coral)}
+  .vstep .b{min-width:0;padding-top:3px}
+  .vstep .b .t{font-size:16px;font-weight:900;letter-spacing:-.4px;color:var(--ink);line-height:1.25}
+  .vstep .b .s{font-size:13px;line-height:1.6;color:var(--body);margin-top:4px}
+  .vstep .b .s b{color:var(--ink);font-weight:800}
+  .vstep .b .k{font-size:11.5px;font-weight:800;color:var(--mut);margin-top:5px}
+  .vstep.on .b .k{color:var(--coral)}
+  .ev .vstep .n{box-shadow:0 0 0 5px #e8ecf3}
+
+  /* L5 · 좌 라벨 + 우 서술 행 */
+  .lrows{display:grid;min-height:0;row-gap:0}
+  .lrow{display:grid;grid-template-columns:186px 1fr;column-gap:24px;align-items:start;
+    padding:11px 0;border-top:1px solid var(--hair);min-height:0}
+  .lrow:first-child{border-top:2px solid var(--ink)}
+  .lrow .lk{display:flex;flex-direction:column;gap:3px}
+  .lrow .lk .n{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:var(--mut)}
+  .lrow .lk .t{font-size:16px;font-weight:900;letter-spacing:-.4px;color:var(--ink);line-height:1.2}
+  .lrow .lk .t em{font-style:normal;color:var(--blue)}
+  .lrow .d{font-size:14px;line-height:1.66;color:var(--body);padding-top:2px}
+  .lrow .d b{color:var(--ink);font-weight:800}
+  .lrow.hot{background:linear-gradient(90deg,#faeeed,transparent 78%);margin:0 -14px;padding-left:14px;padding-right:14px}
+  .lrow.cmp{grid-template-columns:186px 1fr 1fr}
+
+  /* 근거 카드 3~4열 */
+  .evc{display:grid;gap:14px;min-height:0;grid-auto-rows:minmax(0,1fr)}
+  .evc.c2{grid-template-columns:repeat(2,1fr)}
+  .evc.c3{grid-template-columns:repeat(3,1fr)} .evc.c4{grid-template-columns:repeat(4,1fr)}
+  .evcard{background:var(--surf);border:1px solid var(--hair);border-top:3px solid var(--hair2);
+    border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;min-height:0;
+    box-shadow:0 6px 16px -12px rgba(16,33,57,.3)}
+  .evcard .ec{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--mut)}
+  .evcard .eh{font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--ink);line-height:1.16}
+  .evcard .eh small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:3px;letter-spacing:0}
+  .evcard .ed{font-size:13px;line-height:1.6;color:var(--body)}
+  .evcard .ed b{color:var(--ink);font-weight:800}
+  .evcard .ex{font-size:12px;line-height:1.55;color:var(--mut);padding-left:11px;
+    border-left:2px solid var(--hair2)}
+  .evcard .ex b{color:var(--body);font-weight:800}
+  .evcard .ef{margin-top:auto;padding-top:8px;border-top:1px solid var(--hair);
+    font-size:11.5px;font-weight:800;color:var(--mut)} .evcard .ef b{color:var(--blue)}
+  .evcard.hot{border-top-color:var(--coral);background:linear-gradient(180deg,#faeeed,var(--surf))}
+  .evcard.hot .ec{color:var(--coral)} .evcard.g{border-top-color:var(--green)} .evcard.g .ec{color:var(--green)}
+  .evcard.a{border-top-color:var(--amber)} .evcard.a .ec{color:var(--amber)}
+  .evcard.b{border-top-color:var(--gB)} .evcard.b .ec{color:var(--gB)}
+
+  /* 계층/흐름 세로 스택 */
+  .stack{display:grid;gap:10px;min-height:0;grid-auto-rows:minmax(0,1fr)}
+  .stkrow{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:16px;
+    background:var(--surf);border:1px solid var(--hair);border-left:4px solid var(--gB);border-radius:11px;
+    padding:11px 18px;box-shadow:0 4px 12px -9px rgba(16,33,57,.18)}
+  .stkrow .sn{font-size:14px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+  .stkrow .sn small{display:block;font-size:10.5px;color:var(--mut);font-weight:700;margin-top:2px}
+  .stkrow .sv{font-size:13px;line-height:1.55;color:var(--body)} .stkrow .sv b{color:var(--ink);font-weight:800}
+  .stkrow.hot{border-left-color:var(--coral);background:linear-gradient(92deg,#faeeed,var(--surf))}
+  .stkrow.g{border-left-color:var(--gG)} .stkrow.a{border-left-color:var(--amber)}
+
+  /* ---------- 프롬프트 다크 박스 ---------- */
+  .pbox{background:linear-gradient(160deg,#16213a,var(--navy));border-radius:11px;padding:13px 17px;
+    color:#dfe6f2;display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-height:0;
+    box-shadow:0 10px 24px -14px rgba(9,16,32,.7)}
+  .pbox .ph{display:flex;align-items:center;gap:9px}
+  .pbox .ph .pk{font-size:9.5px;font-weight:900;letter-spacing:.16em;color:var(--navy);
+    background:#ffc9c5;border-radius:3px;padding:3px 8px}
+  .pbox .ph .pt{font-size:12px;font-weight:800;color:#aab6ca;letter-spacing:.02em}
+  .pbox .pp{font-size:13px;line-height:1.68;color:#e8edf6;font-weight:500;white-space:pre-line}
+  .pbox .pp b{color:#ffd9a8;font-weight:800}
+  .pbox .pp em{font-style:normal;color:#ffc9c5;font-weight:800}
+  .pbox.bad{background:linear-gradient(160deg,#3a2020,#2a1616);}
+  .pbox.bad .ph .pk{background:#e7c17c;color:#4a3410}
+  .pbox .pf{padding-top:7px;border-top:1px solid rgba(255,255,255,.14);
+    font-size:11.5px;color:#93a1b8;font-weight:600}
+  .pbox .pf b{color:#cfd9e8;font-weight:800}
+
+  /* ---------- 표(gtbl) ---------- */
+  .gtbl{display:grid;min-height:0;row-gap:0;align-content:stretch}
+  .gtbl .gh{display:flex;align-items:center;font-size:11.5px;font-weight:900;letter-spacing:.08em;
+    color:var(--mut);padding:0 10px 7px 10px;border-bottom:2px solid var(--ink)}
+  .gtbl .gr{display:flex;flex-direction:column;justify-content:center;gap:2px;
+    padding:8px 10px;border-bottom:1px solid var(--hair);min-height:0}
+  .gtbl .gr .t{font-size:14px;font-weight:900;letter-spacing:-.3px;color:var(--ink);line-height:1.22}
+  .gtbl .gr .t em{font-style:normal;color:var(--blue)}
+  .gtbl .gr .s{font-size:10.5px;color:var(--mut);font-weight:700}
+  .gtbl .gc{display:flex;flex-direction:column;justify-content:center;gap:3px;
+    padding:8px 10px;border-bottom:1px solid var(--hair);min-height:0}
+  .gtbl .gc p{font-size:12.6px;line-height:1.5;color:var(--body)}
+  .gtbl .gc p b{color:var(--ink);font-weight:800}
+  .gtbl .gc p em{font-style:normal;color:var(--coral);font-weight:800}
+  .gtbl .gc.hd{background:linear-gradient(180deg,#faeeed,transparent)}
+  .gtbl .gc .cap{font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--mut)}
+
+  /* ---------- 실습(activity) ---------- */
+  .abmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .abmeta .bt{font-size:11.5px;font-weight:900;letter-spacing:.05em;color:#fff;
+    background:var(--green);border-radius:4px;padding:4px 11px}
+  .abmeta .bi{font-size:12.5px;font-weight:800;color:var(--body);background:var(--surf);
+    border:1px solid var(--hair);border-radius:16px;padding:4px 13px}
+  .abmeta .bi b{color:var(--green)}
+  .abgoal{font-size:16.5px;font-weight:800;line-height:1.5;letter-spacing:-.3px;color:var(--ink)}
+  .abgoal em{font-style:normal;color:var(--green)}
+  .abin{display:flex;flex-direction:column;gap:6px;padding:11px 14px;background:var(--surf);
+    border:1px solid var(--hair);border-left:4px solid var(--gB);border-radius:9px}
+  .abin .h{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:var(--gB)}
+  .abin p{font-size:12.8px;line-height:1.55;color:var(--body)} .abin p b{color:var(--ink);font-weight:800}
+  .abobs{display:flex;flex-direction:column;gap:6px;padding:11px 14px;background:var(--surf);
+    border:1px solid var(--hair);border-left:4px solid var(--amber);border-radius:9px}
+  .abobs .h{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:var(--amber)}
+  .abobs p{font-size:12.8px;line-height:1.55;color:var(--body)} .abobs p b{color:var(--ink);font-weight:800}
+
+  /* ---------- 타임라인 밴드 ---------- */
+  .tband{display:grid;min-height:0;column-gap:12px}
+  .tcol{display:flex;flex-direction:column;gap:0;min-height:0;border-top:3px solid var(--gB);padding-top:9px;position:relative}
+  .tcol .tm{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--gB)}
+  .tcol .tt{font-size:15.5px;font-weight:900;letter-spacing:-.4px;color:var(--ink);margin-top:4px;line-height:1.25}
+  .tcol .td{font-size:12.6px;line-height:1.55;color:var(--body);margin-top:auto;padding-top:8px}
+  .tcol .td b{color:var(--ink);font-weight:800}
+  .tcol .tx2{font-size:11.5px;line-height:1.5;color:var(--mut);font-weight:600;
+    margin-top:auto;padding-top:8px;border-top:1px dashed var(--hair2)}
+  .tcol .tx2 b{color:var(--body);font-weight:800}
+  .tcol .to{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:800;color:var(--mut)}
+  .tcol .to b{color:var(--green)}
+  .tcol.on{border-top-color:var(--coral)} .tcol.on .tm{color:var(--coral)}
+
+  /* ---------- presentation / tools ---------- */
+  .ptools{position:fixed;right:18px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;user-select:none}
+  .ptools .hintxt{font-size:11px;color:#7d8698;font-weight:700;margin-right:4px;letter-spacing:.02em;
+    background:rgba(255,255,255,.8);border-radius:14px;padding:4px 10px}
+  .ptools button{appearance:none;border:none;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 16px;
+    font-size:12.5px;font-weight:800;letter-spacing:.02em;
+    background:rgba(16,28,51,.9);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .ptools button:hover{background:#1d2940}
+  .ptools button.primary{background:#b94a48}
+  .ptools button.primary:hover{background:#943539}
+  .ptools button.on{background:#B23A24}
+  body.shot .ptools,body.present .ptools{display:none}
+  @media print{.ptools{display:none}}
+  body.editing .slide{outline:2px dashed #b94a48;outline-offset:-3px;cursor:text}
+  body.present{overflow:hidden;background:#070d18}
+  body.present .deck{padding:0;gap:0}
+  body.present .slide{display:none}
+  body.present .slide.cur{display:grid;position:fixed;left:50%;top:50%;margin:0;
+    transform:translate(-50%,-50%) scale(var(--sc,1));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  body.present .slide.cur .a-el{opacity:0;transform:translateY(16px)}
+  body.present .slide.cur .a-el.anchor{transform:translateY(24px)}
+  body.present .slide.cur.reveal .a-el{opacity:1;transform:none;
+    transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1);
+    transition-delay:var(--d,0ms)}
+  @media (prefers-reduced-motion:reduce){
+    body.present .slide.cur .a-el{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---------- print / PDF ---------- */
+  @page{size:1280px 720px;margin:0}
+  @media print{
+    html,body{background:var(--bg)}
+    .deck{padding:0;gap:0}
+    .slide{page-break-after:always;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 01 · COVER -->
+<section class="slide cover" id="q01" data-role="cover" data-layout="cover-stage" data-purpose="특강 표지 — 4시간의 목표와 경로">
+  <div class="head">
+    <div><div class="kick"><span class="no">4H</span><span class="lb">새해농업인실용교육 담당자 워크숍 · 10. 12.(월) 13:20–17:20</span></div></div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">도·시군 농업인교육 담당자 25명</div></div>
+  </div>
+  <div class="cv-mid">
+    <h1>생성형 AI를 활용한<br><em>농업인 교육기획</em>과 교육자료 제작</h1>
+    <div class="cv-thesis">2027년 새해농업인실용교육의 <em>기획서 · 강의자료 · 상세페이지</em> 초안을 오늘 만듭니다</div>
+    <div class="cv-sub">AI 소개 강의가 아닙니다. <b>ChatGPT · NotebookLM · Antigravity</b>를 실제로 열고,
+      <b>컨텍스트(재료)를 먹여</b> 우리 지역 교육의 기획서를 쓰고, 잘 만든 강의안을 벤치마킹해
+      <b>프레젠테이션과 교육 상세페이지</b>까지 직접 만드는 4시간입니다.</div>
+    <div class="cflow">
+      <span class="st">1부 · 개념 · 환경설정<em> 40분</em></span><span class="ar">→</span>
+      <span class="st">2부 · 교육기획서<em> 60분</em></span><span class="ar">→</span>
+      <span class="st on">3부 · 강의안 제작<em> 70분</em></span><span class="ar">→</span>
+      <span class="st">4부 · NotebookLM<em> 40분</em></span><span class="ar">→</span>
+      <span class="st">5부 · 상세페이지 · 검수<em> 30분</em></span>
+    </div>
+  </div>
+  <div class="cv-foot">
+    <div class="spk"><span class="n">신성진</span><span class="o">㈜한국데이터사이언티스트협회 대표이사</span></div>
+    <div class="whn">농촌인적자원개발센터<br><b>실습 중심 · 노트북 필수 · 구글 계정 준비</b></div>
+  </div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg">표지</span></div>
+</section>
+
+<!-- 02 · 오늘의 지도 -->
+<section class="slide ev" id="q02" data-role="도입" data-layout="timeline" data-purpose="4시간의 구간별 활동과 산출물">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">도입</span><span class="lb">Course Map · 오늘의 범위</span></div>
+      <h1>퇴근할 때 <em>2027년 교육의 초안 세 벌</em>을 들고 갑니다</h1>
+      <div class="headsub">오전에 공유된 ’27년 추진계획과 AI 이삭이 안내가 <b>오늘의 재료</b>입니다. 이 특강은 그것을 여러분 지역의 교육으로 바꿉니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:1fr auto">
+    <div class="tband" style="grid-template-columns:repeat(5,1fr)">
+      <div class="tcol"><div class="tm">1부 · 40분</div><div class="tt">개념 · 환경설정</div>
+        <div class="td"><b>프롬프트→컨텍스트, 챗봇→에이전트, 스킬</b> — 세 개념을 잡고 Antigravity 설치까지 마칩니다.</div>
+        <div class="tx2">방식 — 개념 20 · <b>설치 따라하기</b> 15 · 확인 5</div><div class="to">결과 → <b>도구 3종 로그인 완료</b></div></div>
+      <div class="tcol"><div class="tm">2부 · 60분</div><div class="tt">교육기획서</div>
+        <div class="td">유사 교육기획을 수집하고 <b>내 지역 상황을 음성으로 말해 전사</b>한 뒤, ChatGPT로 기획서 초안을 만듭니다.</div>
+        <div class="tx2">방식 — 시연 2회 20 · <b>실습 1</b> (30분) · 공유 10</div><div class="to">결과 → <b>과정 기획서 1장</b></div></div>
+      <div class="tcol on"><div class="tm">3부 · 70분</div><div class="tt">강의안 제작</div>
+        <div class="td">잘 쓴 강의안(PPT · PDF · HTML)을 <b>컨텍스트로 먹여</b> 프레젠테이션을 만들고, 반복 지시로 다듬고, <b>스킬로 저장</b>합니다.</div>
+        <div class="tx2">방식 — 설명 15 · 시연 15 · <b>실습 2</b> (35분) · 공유 5</div><div class="to">결과 → <b>강의 슬라이드 초안 + 스킬</b></div></div>
+      <div class="tcol"><div class="tm">4부 · 40분</div><div class="tt">NotebookLM</div>
+        <div class="td">기획안과 강의안을 업로드해 <b>요약 · 슬라이드 · 오디오 개요</b>를 뽑고, 배포용 보조자료로 다듬습니다.</div>
+        <div class="tx2">방식 — 시연 15 · <b>실습 3</b> (20분) · 정리 5</div><div class="to">결과 → <b>NotebookLM 자료 세트</b></div></div>
+      <div class="tcol"><div class="tm">5부 · 30분</div><div class="tt">상세페이지 · 검수</div>
+        <div class="td">기존 상세페이지를 벤치마킹해 <b>Antigravity로 교육 상세페이지</b>를 만들고, 배포 전 검수를 마칩니다.</div>
+        <div class="tx2">방식 — 시연 10 · <b>실습 4</b> (15분) · 검수 5</div><div class="to">결과 → <b>모집 상세페이지 초안</b></div></div>
+    </div>
+    <div class="chips">
+      <span class="chip on">가져갈 것</span>
+      <span class="chip">① 과정 기획서</span><span class="chip">② 강의 슬라이드 초안</span><span class="chip">③ 나만의 강의안 스킬</span>
+      <span class="chip">④ NotebookLM 요약 · 슬라이드</span><span class="chip">⑤ 교육 상세페이지</span><span class="chip">⑥ 배포 전 검수표</span>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">약속</span><span class="t">설명은 짧게, <b>실습이 4회</b> — 각 실습의 결과물이 그대로 2027년 업무 초안이 됩니다</span><span class="r">막히는 팀은 화면을 함께 봅니다</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>02</b> / 28</span></div>
+</section>
+
+<!-- 03 · 명제 1 · 프롬프트에서 컨텍스트로 -->
+<section class="slide key stmt" id="q03" data-role="chapter" data-layout="proposition" data-purpose="프롬프트에서 컨텍스트로">
+  <div class="ktop"><span class="kt1">생성형 AI를 활용한 농업인 교육기획과 교육자료 제작<small>AI COURSE DESIGN · 4H</small></span><span class="kt2">신성진 · 한국데이터사이언티스트협회</span></div>
+  <div class="khdr"><div class="keyebrow">PART 1 · 개념 · 환경설정 · 40분</div></div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">01</div>
+    <div class="ktxt">
+      <h2><em>프롬프트</em>에서<br><em class="g">컨텍스트</em>로</h2>
+      <div class="lead">질문을 잘 쓰는 요령의 시대는 지났습니다. 이제는 <b>무엇을 재료로 주느냐</b>가 결과를 정합니다.
+        전년 계획서 · 수요조사 · 잘 쓴 강의안 — 여러분 서랍의 문서가 곧 <em>컨텍스트</em>입니다.</div>
+      <div class="kmeta"><span>프롬프트는 부탁, 컨텍스트는 재료</span><span class="dot"></span><span class="pair">다음 장 — 두 방식의 차이</span></div>
+    </div>
+  </div></div>
+  <span class="kpg">03</span>
+</section>
+
+<!-- 04 · 프롬프트 vs 컨텍스트 -->
+<section class="slide ev" id="q04" data-role="개념" data-layout="before-after" data-purpose="프롬프트만 vs 컨텍스트 첨부 — 결과 비교">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">01</span><span class="lb">개념 · 컨텍스트</span></div>
+      <h1>같은 요청, 다른 결과 — <em>재료를 준 쪽</em>이 이깁니다</h1>
+      <div class="headsub">교육기획 업무로 바로 비교합니다. 오늘 하루 종일 쓸 <b>기본기</b>입니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:1fr auto">
+    <div class="lay-split even" style="min-height:0">
+      <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+        <div class="sechd"><span class="tx">프롬프트만 · <i>빈손 요청</i></span><span class="ln"></span></div>
+        <div class="pbox bad" style="flex:1">
+          <div class="ph"><span class="pk">PROMPT</span><span class="pt">이렇게 시키면</span></div>
+          <div class="pp">2027년 새해농업인실용교육 계획서 써줘</div>
+          <div class="pf">결과 — 어느 시군에나 맞는 <b>일반론 계획서</b>. 우리 지역 품목 · 농업인 특성 · 작년 문제점이 하나도 없습니다. 그럴듯하지만 결재 못 올립니다.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+        <div class="sechd"><span class="tx">컨텍스트 첨부 · <i>재료를 주는 요청</i></span><span class="ln"></span></div>
+        <div class="pbox" style="flex:1">
+          <div class="ph"><span class="pk">PROMPT</span><span class="pt">파일을 먹이고 시키면</span></div>
+          <div class="pp">첨부 자료를 근거로 2027년 계획서 초안을 만들어라.
+<b>[첨부 1]</b> ’26년 우리 군 새해교육 결과보고서
+<b>[첨부 2]</b> ’27년 도 추진계획(오전 공유자료)
+<b>[첨부 3]</b> 내가 말로 정리한 우리 지역 상황 전사문
+첨부에 없는 통계 · 사실은 <em>지어내지 말고 [확인 필요]로 표시</em>하라.</div>
+          <div class="pf">결과 — <b>우리 지역 사정이 반영된 초안</b> + 확인할 곳이 표시된 문서가 나옵니다.</div>
+        </div>
+      </div>
+    </div>
+    <div class="srcline"><span class="dk think">주의</span><span class="dt">공공 업무 원칙 — <b>개인정보 · 비공개 문서는 첨부하지 않습니다</b>. 이름 · 연락처는 지우고, 공개 가능 자료만 씁니다</span></div>
+  </div>
+  <div class="anchor"><span class="k">핵심</span><span class="t">AI 활용 능력 = <b>좋은 재료를 모아 두는 능력</b> — 오늘 서랍의 문서들이 자산이 됩니다</span><span class="r">다음 — 챗봇에서 에이전트로</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>04</b> / 28</span></div>
+</section>
+
+<!-- 05 · 챗봇에서 에이전트로 -->
+<section class="slide ev" id="q05" data-role="개념" data-layout="stack-compare" data-purpose="챗봇에서 에이전트로 — 일을 맡기는 범위">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">01</span><span class="lb">개념 · 에이전트</span></div>
+      <h1><em>챗봇</em>은 답을 주고, <em class="g">에이전트</em>는 일을 끝냅니다</h1>
+      <div class="headsub">2026년의 가장 큰 변화입니다. 질문 – 답변을 넘어, AI가 <b>파일을 만들고 고치는 단계</b>까지 왔습니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:1fr auto">
+    <div class="stack" style="grid-auto-rows:minmax(0,1fr)">
+      <div class="stkrow"><div class="sn">챗봇<small>ChatGPT · Gemini 대화창</small></div>
+        <div class="sv">묻고 답합니다. 결과는 <b>대화창 안의 글</b> — 복사해서 한글 · PPT에 옮기는 것은 사람 일입니다. 오늘 2부(기획서)에서 씁니다.<br><span style="color:var(--mut);font-size:12.3px">예 — “새해교육 기획서 목차를 짜라” → 목차 <b>글</b>이 돌아옵니다. 파일은 생기지 않습니다.</span></div></div>
+      <div class="stkrow g"><div class="sn">문서 도구<small>NotebookLM</small></div>
+        <div class="sv">내 문서들을 넣어 두면 <b>그 문서 근거로만</b> 답하고, 요약 · 슬라이드 · 오디오까지 만듭니다. 출처가 남아 공공 업무에 유리합니다. 오늘 4부에서 씁니다.<br><span style="color:var(--mut);font-size:12.3px">예 — 결과보고서 3년 치를 넣고 “교육생 불만 사항만 뽑아라” → 답마다 <b>출처 번호</b>가 붙습니다.</span></div></div>
+      <div class="stkrow hot"><div class="sn">에이전트<small>Antigravity</small></div>
+        <div class="sv">지시를 받으면 <b>계획을 세우고 파일을 직접 만들고 고칩니다</b> — 상세페이지 HTML 같은 결과물이 폴더에 생깁니다. 권한을 주는 만큼 일하므로 <b>확인 · 승인은 사람 몫</b>입니다. 오늘 5부에서 씁니다.<br><span style="color:var(--mut);font-size:12.3px">예 — “강의안을 읽고 모집 페이지를 만들어라” → 폴더에 <b>열리는 HTML 파일</b>이 생깁니다.</span></div></div>
+    </div>
+    <div class="srcline"><span class="dk think">기준</span><span class="dt">멀리 갈수록 강력하고, 그만큼 <b>검토 책임</b>이 커집니다 — 오늘은 세 단계를 모두 한 번씩 경험합니다</span></div>
+  </div>
+  <div class="anchor"><span class="k">오늘</span><span class="t">챗봇(2부) → 문서 도구(4부) → 에이전트(5부) — <b>한 계단씩 올라갑니다</b></span><span class="r">다음 — Antigravity 설치</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>05</b> / 28</span></div>
+</section>
+
+<!-- 06 · Antigravity 설치 -->
+<section class="slide ev" id="q06" data-role="과정" data-layout="setup-steps" data-purpose="Antigravity 설치와 환경설정 — 지금 함께">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">따라하기</span><span class="lb">환경설정 · Antigravity</span></div>
+      <h1><em>Antigravity</em> 설치와 환경설정 — 지금 같이 합니다</h1>
+      <div class="headsub">Google의 무료 AI 에이전트 도구입니다. 5부에서 쓰기 전에, 다운로드가 오래 걸리니 <b>지금 설치를 걸어 둡니다</b>.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split rev" style="grid-template-columns:1.15fr .85fr">
+    <div class="vflow" style="grid-template-rows:repeat(4,1fr)">
+      <div class="vstep"><span class="n">1</span><div class="b"><div class="t">다운로드 · 설치</div>
+        <div class="s">antigravity.google 접속 → 운영체제(Windows) 버전 다운로드 → 설치. <b>기본 설정 그대로 다음 · 다음</b>이면 됩니다.</div></div></div>
+      <div class="vstep"><span class="n">2</span><div class="b"><div class="t">구글 계정 로그인</div>
+        <div class="s">실행 후 <b>구글 계정으로 로그인</b>합니다. 업무 문서를 다루므로 가급적 <b>업무용 계정</b>을 권장합니다. 무료로 시작할 수 있습니다.</div></div></div>
+      <div class="vstep on"><span class="n">3</span><div class="b"><div class="t">작업 폴더 만들기</div>
+        <div class="s">바탕화면에 <b>「2027새해교육」 폴더</b>를 만들고 Antigravity에서 이 폴더를 엽니다. 에이전트는 <b>이 폴더 안에서만</b> 파일을 만들고 고치게 합니다.</div></div></div>
+      <div class="vstep"><span class="n">4</span><div class="b"><div class="t">인사 시켜 보기</div>
+        <div class="s">대화창에 “이 폴더에 <b>hello.txt를 만들고 오늘 날짜를 적어라</b>”라고 시켜 파일이 실제로 생기는지 확인합니다 — 이것이 챗봇과 다른 점입니다.</div></div></div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr auto">
+      <div class="evcard" style="min-height:0">
+        <div class="ec">설치가 안 되는 분</div>
+        <div class="eh">막혀도 수업은 계속됩니다</div>
+        <div class="ed">기관 PC 보안으로 설치가 막히면 — ① 옆자리 분과 <b>2인 1조</b>로 진행 ② 5부는 강사 화면 시연으로 참여 ③ 복귀 후 전산 담당에게 <b>설치 요청 공문 문구</b>를 배포자료에 담아 드립니다.</div>
+        <div class="ef">준비물 → <b>노트북 · 구글 계정</b></div>
+      </div>
+      <div class="srcline"><span class="dk think">보안</span><span class="dt">기관 지침상 <b>내부 문서를 외부 AI에 올릴 수 없는 경우</b>가 있습니다 — 오늘은 공개 자료와 비식별 자료만 씁니다</span></div>
+    </div>
+  </div>
+  <div class="anchor green"><span class="k">확인</span><span class="t">hello.txt가 폴더에 생겼으면 — 여러분은 이미 <b>에이전트를 부려 본 사람</b>입니다</span><span class="r">설치는 백그라운드로 두고 다음 장</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>06</b> / 28</span></div>
+</section>
+
+<!-- 07 · 스킬 -->
+<section class="slide ev" id="q07" data-role="개념" data-layout="split-rows" data-purpose="스킬 — AI가 읽는 기술 문서">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">01</span><span class="lb">개념 · 스킬</span></div>
+      <h1><em>스킬</em> — 내 요령을 AI가 읽는 문서로 만든 것</h1>
+      <div class="headsub">같은 설명을 매번 반복하지 않기 위한 장치입니다. 3부에서 <b>강의안 만들기 스킬</b>을 실제로 만듭니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose">
+      <div class="lead">스킬 = <em>AI가 읽는 업무 매뉴얼</em></div>
+      <p>“강의안은 16:9로, 글자는 크게, 우리 군 로고 자리 비우고…” —
+        이런 지시를 매번 다시 치고 계셨다면, 그 내용을 <b>문서 한 장으로 저장</b>해 두고
+        “이 문서대로 만들어라”라고 붙이면 됩니다. 그 문서가 스킬입니다.</p>
+      <p>ChatGPT의 <b>프로젝트 지침</b>, Antigravity의 <b>스킬 파일</b> — 이름은 달라도 원리는 같습니다.
+        한 번 잘 만든 요령이 <b>팀 전체의 표준</b>이 될 수 있습니다.</p>
+      <div class="note"><span class="dk think">비유</span>신입에게 주는 <b>업무 인수인계서</b>를 AI에게도 준다고 생각하면 정확합니다</div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr">
+      <div class="pbox">
+        <div class="ph"><span class="pk">SKILL 예시</span><span class="pt">우리 군 강의안 스킬 (문서로 저장)</span></div>
+        <div class="pp"><b>## 우리 군 농업인 강의안 만들기 규칙</b>
+1. 대상: 50–70대 농업인 — 전문용어에는 한 줄 풀이를 붙인다
+2. 형식: 16:9 슬라이드, 제목 32pt 이상, 한 장에 메시지 하나
+3. 구성: 도입(왜) → 개념 → 시연 → 실습 → 정리 순서
+4. 실습 장표에는 완료 신호(“여기까지 되면 성공”)를 넣는다
+5. 사진 자리는 [사진: 설명]으로 비워 둔다
+6. 효능 · 보조금 액수 등 확인 안 된 사실은 [확인 필요] 표시</div>
+        <div class="pf">사용법 — 강의안을 만들 때마다 이 문서를 붙이고 <b>“위 규칙대로”</b> 한 마디면 끝</div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">정리</span><span class="t">1부의 세 단어 — <b>컨텍스트(재료) · 에이전트(실행) · 스킬(요령의 문서화)</b></span><span class="r">이제 기획으로 — 2부</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>07</b> / 28</span></div>
+</section>
+
+<!-- 08 · 명제 2 · 교육기획 -->
+<section class="slide key stmt" id="q08" data-role="chapter" data-layout="proposition" data-purpose="교육기획 — 남의 기획과 나의 맥락">
+  <div class="ktop"><span class="kt1">생성형 AI를 활용한 농업인 교육기획과 교육자료 제작<small>AI COURSE DESIGN · 4H</small></span><span class="kt2">신성진 · 한국데이터사이언티스트협회</span></div>
+  <div class="khdr"><div class="keyebrow">PART 2 · 교육기획서 · 60분</div></div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">02</div>
+    <div class="ktxt">
+      <h2>기획서는 <em>남의 잘된 기획</em>과<br><em class="g">나의 지역 맥락</em>을 섞는 일입니다</h2>
+      <div class="lead">백지에서 시작하지 않습니다. 잘된 교육기획을 <b>구조로 빌리고</b>,
+        우리 지역의 품목 · 농업인 · 작년 문제를 <b>말로 풀어 먹이면</b>, AI가 둘을 섞어 초안을 만듭니다.</div>
+      <div class="kmeta"><span>수집 → 내 맥락 음성 정리 → 기획서 생성</span><span class="dot"></span><span class="pair">다음 장 — 유사 기획 수집</span></div>
+    </div>
+  </div></div>
+  <span class="kpg">08</span>
+</section>
+
+<!-- 09 · 유사 기획 수집 -->
+<section class="slide ev" id="q09" data-role="과정" data-layout="formula-flow" data-purpose="유사 교육기획 수집 — 어디서, 무엇을, 어떻게">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">02</span><span class="lb">기획 · 벤치마킹 수집</span></div>
+      <h1>유사 교육기획을 모아 <em>구조를 빌립니다</em></h1>
+      <div class="headsub">기획서의 절반은 이미 세상에 있습니다 — 문장을 베끼는 것이 아니라 <b>목차와 구성</b>을 배웁니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:auto 1fr">
+    <div class="flow" style="grid-template-columns:1fr 30px 1fr 30px 1.1fr;column-gap:0">
+      <div class="step topline"><span class="stepno">1</span><div class="cno">수집 · 3종</div><div class="ct">잘된 기획서 모으기</div>
+        <div class="cs">① 전년 <b>우리 군 결과보고서</b> ② 오전 공유된 <b>’27년 도 추진계획</b> ③ 잘했다고 소문난 <b>타 시군 교육 사례</b>(농업기술포털 · 도원 자료). 파일로 준비합니다.</div></div>
+      <div class="arrow">→</div>
+      <div class="step topline"><span class="stepno">2</span><div class="cno">분석</div><div class="ct">AI에게 구조 분석</div>
+        <div class="cs">세 자료를 첨부하고 <b>“공통 목차와 잘한 점을 표로”</b> 요청합니다 — 대상 설정 · 시간 배분 · 평가 방식이 어떻게 다른지 드러납니다.</div></div>
+      <div class="arrow">→</div>
+      <div class="step hot"><span class="stepno">3</span><div class="cno">선택</div><div class="ct">빌릴 구조 결정</div>
+        <div class="cs">분석표에서 <b>우리 지역에 맞는 구조 하나</b>를 고릅니다. “실습 비중 50% 구조 + 마을 단위 모집 방식” 처럼 <b>조합</b>해도 됩니다.</div></div>
+    </div>
+    <div class="pbox">
+      <div class="ph"><span class="pk">PROMPT</span><span class="pt">구조 분석 요청</span></div>
+      <div class="pp">첨부한 세 개의 교육계획 · 결과보고를 비교하라.
+<b>① 목차 구성 ② 교육 대상 정의 방식 ③ 시간 배분 ④ 평가 · 환류 방식</b>을 표로 정리하고,
+각 문서에서 <em>우리 군 2027년 교육에 빌릴 만한 점</em>을 3가지씩 뽑아라. 문장 표현은 베끼지 마라.</div>
+      <div class="pf">파일이 안 열리는 형식이면 — 본문을 <b>복사해 붙여 넣어도</b> 같은 분석이 됩니다. 분석표는 실습 1에서 그대로 첨부하므로 <b>대화창을 닫지 말고 유지</b>합니다.</div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">주의</span><span class="t">타 기관 문서는 <b>공개 자료만</b> 사용합니다 — 내부 결재 문서 · 개인정보 포함 자료는 첨부 금지</span><span class="r">다음 — 내 맥락을 음성으로</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>09</b> / 28</span></div>
+</section>
+
+<!-- 10 · 내 맥락 음성 정리 -->
+<section class="slide ev" id="q10" data-role="시연" data-layout="demo-stage" data-purpose="나의 컨텍스트를 음성으로 — 전사·정리">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">시연 1</span><span class="lb">기획 · 음성 컨텍스트</span></div>
+      <h1>우리 지역 상황은 <em>타자 말고 말로</em> 풀어냅니다</h1>
+      <div class="headsub">담당자 머릿속의 현장 지식이 가장 귀한 컨텍스트입니다. <b>음성 입력 → 전사 → 정리</b> 3분이면 문서가 됩니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose">
+      <div class="lead">아는 것은 많은데 <em>쓸 시간이 없는</em> 분들께</div>
+      <p>ChatGPT의 <b>음성 입력(마이크 버튼)</b>을 켜고, 동료에게 설명하듯 말합니다 —
+        “우리 군은 사과 농가가 제일 많고, 작년 교육은 어르신들이 로그인에서 다 막혔고,
+        읍면이 멀어서 오후 교육은 참석률이 떨어지고…”</p>
+      <p>두서없이 말해도 됩니다. 전사된 글을 AI가 <b>지역 현황 · 작년 문제점 · 올해 요구</b>
+        세 묶음으로 정리하면, 그것이 <b>기획서의 세 번째 컨텍스트</b>가 됩니다.</p>
+      <div class="note"><span class="dk play">관찰</span>시연에서 볼 것 — 3분 말한 내용이 <b>정리된 한 쪽 문서</b>가 되는 과정</div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr auto">
+      <div class="pbox">
+        <div class="ph"><span class="pk">PROMPT</span><span class="pt">전사 후 정리 요청</span></div>
+        <div class="pp">방금 말한 내용(전사문)을 아래 세 묶음으로 정리하라.
+<b>① 지역 현황</b> — 주 품목, 농가 수, 연령대
+<b>② 작년 교육의 문제점</b> — 사실 그대로
+<b>③ 2027년에 바라는 것</b> — 요구사항
+내가 말하지 않은 내용은 추가하지 말고,
+숫자가 불확실한 곳은 <em>[확인 필요]</em>로 표시하라.</div>
+        <div class="pf">정리본을 훑어보고 <b>틀린 기억만 고치면</b> 컨텍스트 완성 — 타자 30분이 말 3분으로 줄어듭니다</div>
+      </div>
+      <div class="srcline"><span class="dk think">주의</span><span class="dt">말하다 보면 <b>실명이 섞이기 쉽습니다</b> — “OO리 김OO씨”는 “한 고령 농가”로 바꿔 말하는 습관</span></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">핵심</span><span class="t">이로써 컨텍스트 3종 완성 — <b>빌린 구조 · 도 추진계획 · 내 지역 음성 정리</b></span><span class="r">다음 — 기획서 생성</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>10</b> / 28</span></div>
+</section>
+
+<!-- 11 · 시연 · 기획서 생성 -->
+<section class="slide ev" id="q11" data-role="시연" data-layout="context-compose" data-purpose="컨텍스트 3종으로 기획서 초안 생성">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">시연 2</span><span class="lb">기획 · 기획서 생성</span></div>
+      <h1>컨텍스트 세 개를 먹여 <em>기획서 초안</em>을 만듭니다</h1>
+      <div class="headsub">이제 재료가 다 모였습니다 — 빌린 구조, 도 추진계획, 내 지역 음성 정리. 섞는 것은 AI가 합니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose">
+      <div class="lead">기획서 초안의 <em>일곱 칸</em></div>
+      <p>과정명 · 교육목표 · 대상 · 시간표 · 강사 계획 · 홍보 · 평가 — 결재 양식의 뼈대입니다.
+        AI가 일곱 칸을 채우면, 담당자는 <b>세 가지만 검토</b>합니다.</p>
+      <p><b>① 예산과 강사 섭외가 현실적인가 ② 시간표에 실습 · 지원 시간이 충분한가
+        ③ [확인 필요] 표시를 원자료와 대조했는가</b> — 판단은 처음부터 끝까지 담당자의 일입니다.</p>
+      <div class="note"><span class="dk play">관찰</span>초안에서 <b>지어낸 숫자</b>가 있는지 함께 찾아봅니다 — 발견하는 것도 훈련입니다</div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr">
+      <div class="pbox">
+        <div class="ph"><span class="pk">PROMPT</span><span class="pt">기획서 초안 요청</span></div>
+        <div class="pp">아래 세 컨텍스트를 근거로 <b>2027년 우리 군 새해농업인실용교육 기획서 초안</b>을 만들어라.
+<b>[컨텍스트 1]</b> 벤치마킹 분석표(빌릴 구조 표시함)
+<b>[컨텍스트 2]</b> ’27년 도 추진계획 요약
+<b>[컨텍스트 3]</b> 우리 지역 음성 정리문
+구성 — ① 과정명 후보 3개 ② 교육목표(행동으로) ③ 대상과 인원
+④ 차시별 시간표(실습 50% 이상) ⑤ 강사 계획 ⑥ 홍보 방안 ⑦ 평가 · 환류
+컨텍스트에 없는 통계는 지어내지 말고 [확인 필요]로 남겨라.</div>
+        <div class="pf">과정명이 마음에 안 들면 — <b>“농업인이 듣고 싶어지는 이름으로 5개 더”</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">기준</span><span class="t">좋은 초안 = 빠른 초안이 아니라 <b>확인할 곳이 표시된 초안</b>입니다</span><span class="r">다음 — 실습 1</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>11</b> / 28</span></div>
+</section>
+
+<!-- 12 · 실습 1 -->
+<section class="slide ev" id="q12" data-role="실습" data-layout="activity-brief" data-purpose="실습 1 — 우리 지역 기획서 초안">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no g">실습 1</span><span class="lb">기획서 · 30분</span></div>
+      <h1>우리 시군의 <em>2027년 기획서 초안</em>을 만듭니다</h1>
+      <div class="headsub">도별 · 인접 시군끼리 2인 1조를 권장합니다. 한 명은 말하고(음성), 한 명은 검토합니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose" style="gap:11px">
+      <div class="abmeta"><span class="bt">2인 1조</span><span class="bi">⏱ <b>30분</b></span><span class="bi">도구 · ChatGPT</span></div>
+      <div class="abgoal">음성 컨텍스트 → 기획서 일곱 칸까지<br><em>2부의 흐름을 한 바퀴</em> 돌립니다</div>
+      <div class="abin"><span class="h">입력 재료</span><p>오전 공유된 ’27년 추진계획, 가져온 전년 자료(없으면 기억으로), 10 · 11장 프롬프트</p></div>
+      <div class="abobs"><span class="h">막히면</span><p>벤치마킹 자료가 없으면 <b>음성 정리 + 도 추진계획 두 개만으로</b> 진행합니다. 구조는 11장 일곱 칸을 그대로 쓰면 됩니다</p></div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr auto">
+      <div class="vflow" style="grid-template-rows:repeat(3,1fr)">
+        <div class="vstep"><span class="n">1</span><div class="b"><div class="t">음성으로 지역 상황 정리 <span style="color:var(--mut);font-size:12px;font-weight:700">· 8분</span></div>
+          <div class="s">한 명이 3–4분 말하고, 10장 프롬프트로 <b>세 묶음 정리</b>. 파트너는 실명 · 틀린 숫자를 잡아 줍니다.</div></div></div>
+        <div class="vstep on"><span class="n">2</span><div class="b"><div class="t">기획서 초안 생성 <span style="color:var(--mut);font-size:12px;font-weight:700">· 12분</span></div>
+          <div class="s">11장 프롬프트에 컨텍스트를 붙여 실행 — <b>과정명 후보에서 하나 채택</b>하고 시간표의 실습 비중을 확인합니다.</div></div></div>
+        <div class="vstep"><span class="n">3</span><div class="b"><div class="t">[확인 필요] 처리 <span style="color:var(--mut);font-size:12px;font-weight:700">· 10분</span></div>
+          <div class="s">표시된 칸을 <b>아는 것은 채우고 모르는 것은 남깁니다</b> — 복귀 후 확인 목록이 됩니다. 파일로 저장.</div></div></div>
+      </div>
+      <div class="srcline"><span class="dk think">공유</span><span class="dt">끝나면 과정명을 소리 내어 읽어 봅니다 — <b>“우리 군 농업인이 신청하고 싶어지는가”</b></span></div>
+    </div>
+  </div>
+  <div class="anchor green"><span class="k">완료 신호</span><span class="t">일곱 칸이 채워지고 <b>[확인 필요] 목록이 정리</b>되면 완료 — 이것이 결재 초안입니다</span><span class="r">막히는 조는 손 — 화면 함께 봅니다</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>12</b> / 28</span></div>
+</section>
+
+<!-- 13 · 명제 3 · 강의안 -->
+<section class="slide key stmt" id="q13" data-role="chapter" data-layout="proposition" data-purpose="강의안 — 잘 쓴 것을 먹이고 몇 번 고친다">
+  <div class="ktop"><span class="kt1">생성형 AI를 활용한 농업인 교육기획과 교육자료 제작<small>AI COURSE DESIGN · 4H</small></span><span class="kt2">신성진 · 한국데이터사이언티스트협회</span></div>
+  <div class="khdr"><div class="keyebrow">PART 3 · 강의안 제작 · 70분</div></div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">03</div>
+    <div class="ktxt">
+      <h2>강의안은 <em>잘 쓴 것을 먹이고</em>,<br><em class="g">몇 번 고쳐서</em> 만듭니다</h2>
+      <div class="lead">한 번에 완성되지 않는 것이 정상입니다. 잘 만든 강의안(PPT · PDF · HTML)을 <b>본보기로 첨부</b>하고,
+        1차 → 피드백 → 2차 → 피드백 — <b>회차를 거듭할수록</b> 내 강의안이 됩니다.</div>
+      <div class="kmeta"><span>본보기 첨부 → 생성 → 구체 피드백 반복 → 스킬로 저장</span><span class="dot"></span><span class="pair">다음 장 — 본보기 먹이기</span></div>
+    </div>
+  </div></div>
+  <span class="kpg">13</span>
+</section>
+
+<!-- 14 · 잘 쓴 강의안 컨텍스트 -->
+<section class="slide ev" id="q14" data-role="구조" data-layout="label-rows" data-purpose="잘 쓴 강의안을 컨텍스트로 — 형식별 활용">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">03</span><span class="lb">강의안 · 본보기 컨텍스트</span></div>
+      <h1>잘 쓴 강의안을 <em>PPT · PDF · HTML 그대로</em> 먹입니다</h1>
+      <div class="headsub">ChatGPT는 파일을 직접 읽습니다. “이런 느낌으로”라는 말 대신 <b>파일 자체를 본보기로</b> 첨부합니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split rev" style="grid-template-columns:1.2fr .8fr">
+    <div class="lrows" style="grid-template-rows:repeat(4,1fr)">
+      <div class="lrow" style="border-top:2px solid var(--ink)">
+        <div class="lk"><span class="n">본보기 1</span><span class="t">PPT · PDF 파일</span></div>
+        <div class="d">전년 교육에서 <b>반응이 좋았던 강의자료</b>를 첨부 — “이 자료의 장 구성과 밀도를 분석하라”부터 시작합니다.</div>
+      </div>
+      <div class="lrow">
+        <div class="lk"><span class="n">본보기 2</span><span class="t">HTML 강의안</span></div>
+        <div class="d">웹 강의안은 <b>파일 또는 링크로</b> — 구조(도입 → 개념 → 실습)가 그대로 읽혀 본보기 효과가 큽니다.</div>
+      </div>
+      <div class="lrow hot">
+        <div class="lk"><span class="n">추출</span><span class="t">좋은 점을 규칙으로</span></div>
+        <div class="d">“이 강의안이 <b>왜 좋은지 규칙 5개</b>로 정리하라” — 이 규칙이 3부 끝의 <b>스킬 문서 재료</b>가 됩니다.</div>
+      </div>
+      <div class="lrow">
+        <div class="lk"><span class="n">주의</span><span class="t">저작권 · 출처</span></div>
+        <div class="d">남의 강의안은 <b>구조를 배우는 용도</b>까지 — 문장 · 사진을 배포 자료에 옮기지 않습니다. 기관 구매 자료도 재배포 범위를 확인합니다.</div>
+      </div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr">
+      <div class="pbox">
+        <div class="ph"><span class="pk">PROMPT</span><span class="pt">본보기 분석 → 생성 연결</span></div>
+        <div class="pp">첨부한 강의안(PDF)의 <b>① 장 구성 순서 ② 한 장당 정보량
+③ 실습 장표의 짜임새</b>를 분석해 규칙 5개로 정리하라.
+
+그 규칙대로, 실습 1에서 만든 기획서의
+<em>1차시 「스마트폰으로 농산물 사진 잘 찍기」</em> 강의 슬라이드
+<b>10장 구성안</b>을 만들어라. 장별 제목과 들어갈 내용 2줄씩.</div>
+        <div class="pf">구성안 승인 후 → <b>“이 구성안대로 장별 본문을 써라”</b> 2단계로 시키면 품질이 좋아집니다</div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">순서</span><span class="t">본보기 분석 → <b>구성안(목차) 승인</b> → 본문 생성 — 한 번에 다 시키지 않습니다</span><span class="r">다음 — 반복 피드백</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>14</b> / 28</span></div>
+</section>
+
+<!-- 15 · 반복 제작 시연 -->
+<section class="slide ev" id="q15" data-role="시연" data-layout="revise-loop" data-purpose="프레젠테이션 반복 제작 — 회차별 피드백">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">시연 3</span><span class="lb">강의안 · 반복 제작</span></div>
+      <h1>1차는 재료, <em>고치는 지시</em>가 완성을 만듭니다</h1>
+      <div class="headsub">시연에서 같은 슬라이드를 <b>세 번 고쳐 봅니다</b> — 회차마다 지시가 어떻게 구체적으로 변하는지 보십시오.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:1fr auto">
+    <div class="stack" style="grid-auto-rows:minmax(0,1fr)">
+      <div class="stkrow"><div class="sn">1차<small>생성</small></div>
+        <div class="sv">본보기 규칙 + 구성안으로 슬라이드 초안 생성 — 여기서 멈추면 <b>“어디서 본 듯한 자료”</b>입니다. 초안은 판단 재료일 뿐입니다.</div></div>
+      <div class="stkrow g"><div class="sn">2차<small>대상 맞춤</small></div>
+        <div class="sv">“3번 장의 용어가 어렵다 — <b>70대 농업인이 아는 말로</b> 바꾸고, 각 장에 우리 군 사례 자리를 [사진: ] 로 비워라” — 대상과 지역을 입힙니다.</div></div>
+      <div class="stkrow hot"><div class="sn">3차<small>수업 맞춤</small></div>
+        <div class="sv">“실습 장표에 <b>완료 신호</b>(‘사진 3장이 갤러리에 있으면 성공’)와 <b>막힌 사람용 안내</b> 한 줄을 추가하라” — 현장 운영이 들어가면 비로소 교안입니다.</div></div>
+    </div>
+    <div class="srcline"><span class="dk play">관찰</span><span class="dt">피드백의 공통점 — “더 좋게”가 아니라 <b>몇 번 장을 · 무엇을 · 어떻게</b>. 구체적인 지시만 결과를 바꿉니다</span></div>
+  </div>
+  <div class="anchor"><span class="k">기준</span><span class="t">2–3회 고친 뒤에도 마음에 안 들면 — 지시를 늘리지 말고 <b>본보기를 더 좋은 것으로</b> 바꿉니다</span><span class="r">다음 — 요령을 스킬로 저장</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>15</b> / 28</span></div>
+</section>
+
+<!-- 16 · 스킬로 저장 -->
+<section class="slide ev" id="q16" data-role="구조" data-layout="demo-stage" data-purpose="완성된 프레젠테이션 요령을 스킬로 저장">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">03</span><span class="lb">강의안 · 스킬화</span></div>
+      <h1>오늘의 반복 지시를 <em>스킬 문서</em>로 저장합니다</h1>
+      <div class="headsub">2차 · 3차에서 했던 피드백이 바로 여러분의 노하우입니다 — 다음부터는 <b>1차 생성에 전부 반영</b>되게 만듭니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose">
+      <div class="lead">스킬 만들기도 <em>AI에게 시킵니다</em></div>
+      <p>강의안이 완성된 대화창에서 그대로 요청합니다 — <b>“지금까지 내가 준 피드백을
+        모두 모아, 다음에 재사용할 강의안 제작 규칙 문서로 정리하라.”</b></p>
+      <p>나온 문서를 다듬어 <b>ChatGPT 프로젝트 지침</b>에 넣거나 파일로 저장합니다.
+        다음 차시 강의안부터는 <b>“스킬 문서대로, 주제는 OO”</b> 한 줄이면
+        3차 품질이 1차에 나옵니다. 팀 동료에게 파일로 공유하면 <b>과 전체의 표준</b>이 됩니다.</p>
+      <div class="note"><span class="dk think">효과</span>교육 담당이 바뀌어도 — 스킬 문서가 남으면 <b>품질이 유지</b>됩니다</div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr">
+      <div class="pbox">
+        <div class="ph"><span class="pk">SKILL</span><span class="pt">오늘 만들어질 스킬 문서 (예)</span></div>
+        <div class="pp"><b>## 우리 군 농업인 강의안 스킬 v1</b>
+- 대상: 50–70대, 용어마다 한 줄 풀이
+- 구성: 도입 → 개념 → 시연 → 실습 → 정리
+- 한 장 한 메시지, 제목은 판단이 보이게
+- 실습 장표: 완료 신호 + 막힘 안내 포함
+- 사진 자리 [사진: 설명], 지역 사례 자리 필수
+- [확인 필요] 표시 규칙 유지
+- 금지: 효능 단정, 타 자료 문장 복사</div>
+        <div class="pf">버전을 붙여 관리합니다 — 교육을 한 번 할 때마다 <b>v2, v3로 갱신</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">정리</span><span class="t">반복 피드백은 소모품이 아니라 <b>축적되는 자산</b> — 스킬로 저장하는 순간부터입니다</span><span class="r">다음 — 실습 2</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>16</b> / 28</span></div>
+</section>
+
+<!-- 17 · 실습 2 -->
+<section class="slide ev" id="q17" data-role="실습" data-layout="activity-brief" data-purpose="실습 2 — 강의 슬라이드 초안 + 스킬 저장">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no g">실습 2</span><span class="lb">강의안 · 35분</span></div>
+      <h1>기획서의 1차시 <em>강의 슬라이드 초안</em>을 만들고 <em>스킬로 저장</em>합니다</h1>
+      <div class="headsub">실습 1 기획서의 시간표에서 <b>차시 하나</b>를 골라 진행합니다. 오늘의 핵심 실습입니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose" style="gap:11px">
+      <div class="abmeta"><span class="bt">2인 1조</span><span class="bi">⏱ <b>35분</b></span><span class="bi">도구 · ChatGPT</span></div>
+      <div class="abgoal">본보기 분석 → 구성안 → 본문 → 피드백 2회<br>→ <em>스킬 문서 저장</em>까지 한 바퀴</div>
+      <div class="abin"><span class="h">입력 재료</span><p>실습 1 기획서, 본보기 강의안 파일(가져온 것 또는 강사 제공 샘플), 14–16장 프롬프트</p></div>
+      <div class="abobs"><span class="h">피드백 소재가 안 떠오르면</span><p>세 가지만 보십시오 — <b>① 용어가 어려운 장 ② 지역 사례가 없는 장 ③ 실습 장의 완료 신호 유무</b></p></div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr auto">
+      <div class="vflow" style="grid-template-rows:repeat(3,1fr)">
+        <div class="vstep"><span class="n">1</span><div class="b"><div class="t">본보기 분석 + 구성안 <span style="color:var(--mut);font-size:12px;font-weight:700">· 10분</span></div>
+          <div class="s">14장 프롬프트로 규칙 5개 추출 → <b>10장 구성안</b> 생성 → 목차만 보고 순서 · 빠진 장을 고칩니다.</div></div></div>
+        <div class="vstep on"><span class="n">2</span><div class="b"><div class="t">본문 생성 + 피드백 2회 <span style="color:var(--mut);font-size:12px;font-weight:700">· 18분</span></div>
+          <div class="s">장별 본문 생성 → <b>대상 맞춤(용어 · 지역)</b> 1회 → <b>수업 맞춤(완료 신호 · 막힘 안내)</b> 1회. 지시는 “몇 번 장을 · 무엇을 · 어떻게”.</div></div></div>
+        <div class="vstep"><span class="n">3</span><div class="b"><div class="t">스킬 문서 저장 <span style="color:var(--mut);font-size:12px;font-weight:700">· 7분</span></div>
+          <div class="s">“피드백을 모아 규칙 문서로” 요청 → 파일로 저장 — <b>파일명: 우리군_강의안_스킬_v1</b>.</div></div></div>
+      </div>
+      <div class="srcline"><span class="dk think">공유</span><span class="dt">옆 조와 스킬 문서를 바꿔 읽고 — <b>우리 조에 없는 규칙 하나</b>를 가져옵니다</span></div>
+    </div>
+  </div>
+  <div class="anchor green"><span class="k">완료 신호</span><span class="t">슬라이드 초안 10장 + <b>스킬 문서 v1</b>이 저장되면 완료</span><span class="r">이 스킬은 4 · 5부에서도 씁니다</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>17</b> / 28</span></div>
+</section>
+
+<!-- 18 · 명제 4 · NotebookLM -->
+<section class="slide key stmt" id="q18" data-role="chapter" data-layout="proposition" data-purpose="NotebookLM — 내 문서 근거로만 답하는 도구">
+  <div class="ktop"><span class="kt1">생성형 AI를 활용한 농업인 교육기획과 교육자료 제작<small>AI COURSE DESIGN · 4H</small></span><span class="kt2">신성진 · 한국데이터사이언티스트협회</span></div>
+  <div class="khdr"><div class="keyebrow">PART 4 · NotebookLM · 40분</div></div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">04</div>
+    <div class="ktxt">
+      <h2>같은 재료를 <em>NotebookLM</em>에 넣으면<br>보조자료가 <em class="g">저절로</em> 나옵니다</h2>
+      <div class="lead">Google NotebookLM은 <b>올려 둔 문서 근거로만</b> 답하는 도구입니다.
+        기획안과 강의안을 넣으면 — 요약 · 학습 가이드 · <b>슬라이드 · 오디오 개요</b>까지 만들어 줍니다.
+        출처가 문서에 남아 <em>공공 업무에 특히</em> 적합합니다.</div>
+      <div class="kmeta"><span>구글 계정만 있으면 무료</span><span class="dot"></span><span class="pair">다음 장 — 사용 4단계</span></div>
+    </div>
+  </div></div>
+  <span class="kpg">18</span>
+</section>
+
+<!-- 19 · NotebookLM 사용법 -->
+<section class="slide ev" id="q19" data-role="시연" data-layout="setup-steps" data-purpose="NotebookLM — 소스 업로드부터 슬라이드·오디오까지">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">시연 4</span><span class="lb">NotebookLM · 사용 4단계</span></div>
+      <h1><em>NotebookLM</em> — 업로드에서 슬라이드 · 오디오까지 네 단계</h1>
+      <div class="headsub">notebooklm.google.com — 실습 1 · 2에서 만든 파일이 그대로 소스가 됩니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split rev" style="grid-template-columns:1.15fr .85fr">
+    <div class="vflow" style="grid-template-rows:repeat(4,1fr)">
+      <div class="vstep"><span class="n">1</span><div class="b"><div class="t">노트북 만들기 · 소스 업로드</div>
+        <div class="s">새 노트북 생성 → <b>기획서 · 강의안 초안 · 도 추진계획</b>을 소스로 업로드합니다. PDF · 문서 · 복사한 텍스트 모두 가능합니다.</div></div></div>
+      <div class="vstep"><span class="n">2</span><div class="b"><div class="t">질문으로 검증</div>
+        <div class="s">“이 과정의 교육목표를 요약하라” — 답마다 <b>출처 번호</b>가 붙습니다. 출처를 눌러 원문과 맞는지 확인하는 습관이 핵심입니다.</div></div></div>
+      <div class="vstep on"><span class="n">3</span><div class="b"><div class="t">슬라이드 · 오디오 생성</div>
+        <div class="s">스튜디오에서 <b>슬라이드(발표자료) · 오디오 개요</b>를 생성합니다 — 강의안을 근거로 한 <b>보조 발표자료</b>와, 이동 중 듣는 <b>과정 소개 오디오</b>가 나옵니다.</div></div></div>
+      <div class="vstep"><span class="n">4</span><div class="b"><div class="t">내려받아 다듬기</div>
+        <div class="s">생성물은 <b>초안</b>입니다 — 내려받아 지역 사례 · 로고를 넣고, 사실 확인 후 배포합니다. 원문에 없는 내용이 생겼는지 훑어봅니다.</div></div></div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr auto">
+      <div class="evcard" style="min-height:0">
+        <div class="ec">담당자에게 좋은 점</div>
+        <div class="eh">출처가 남는 AI</div>
+        <div class="ed">일반 챗봇과 달리 <b>올린 문서 밖에서 지어내지 않는 것</b>이 기본 동작입니다. 감사 · 보고에 근거를 대기 좋고, 여러 문서를 한 번에 묶어 <b>“작년과 올해 계획의 달라진 점”</b> 같은 비교 질문에 강합니다.</div>
+        <div class="ef">활용 → <b>강사 인수인계 · 신규자 교육</b>에도</div>
+      </div>
+      <div class="srcline"><span class="dk play">관찰</span><span class="dt">시연에서 볼 것 — 오디오 개요가 <b>기획서 내용만으로</b> 대담을 만드는 장면</span></div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">위치</span><span class="t">ChatGPT는 <b>만들 때</b>, NotebookLM은 <b>모아 두고 뽑아 쓸 때</b> — 역할이 다릅니다</span><span class="r">다음 — 실습 3</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>19</b> / 28</span></div>
+</section>
+
+<!-- 20 · 실습 3 -->
+<section class="slide ev" id="q20" data-role="실습" data-layout="strip-activity" data-purpose="실습 3 — NotebookLM 자료 세트">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no g">실습 3</span><span class="lb">NotebookLM · 20분</span></div>
+      <h1>내 기획서 · 강의안으로 <em>NotebookLM 자료 세트</em>를 만듭니다</h1>
+      <div class="headsub">오늘 만든 파일 두 개면 충분합니다 — 업로드하고, 검증하고, 생성합니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:auto 1fr auto auto">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="abmeta"><span class="bt">개인 실습</span><span class="bi">⏱ <b>20분</b></span><span class="bi">도구 · NotebookLM</span></div>
+      <div class="abgoal" style="margin-left:auto;font-size:15px;text-align:right">출처 확인 습관과 함께 <em>슬라이드 또는 오디오 1건</em>을 생성합니다</div>
+    </div>
+    <div class="flow" style="grid-template-columns:1fr 30px 1fr 30px 1.08fr;column-gap:0">
+      <div class="step topline"><span class="stepno">1</span><div class="cno">업로드 · 5분</div><div class="ct">소스 2개 올리기</div>
+        <div class="cs">새 노트북에 <b>실습 1 기획서 · 실습 2 강의안</b>을 소스로 올립니다. 파일이 없으면 텍스트 붙여넣기도 됩니다.</div>
+        <div class="cf">확인 → <b>소스 2개 표시</b></div></div>
+      <div class="arrow">→</div>
+      <div class="step topline"><span class="stepno">2</span><div class="cno">검증 · 5분</div><div class="ct">질문 2개로 출처 확인</div>
+        <div class="cs">“이 과정의 대상과 목표는?” · “실습 시간은 총 몇 분?” — 답의 <b>출처 번호를 눌러</b> 원문과 대조합니다.</div>
+        <div class="cf">확인 → <b>출처 2회 열람</b></div></div>
+      <div class="arrow">→</div>
+      <div class="step hotg"><span class="stepno">3</span><div class="cno">생성 · 10분</div><div class="ct">슬라이드 · 오디오 1건</div>
+        <div class="cs">스튜디오에서 하나를 생성하고 <b>앞 3장 · 처음 1분</b>을 검토 — 원문에 없는 내용이 있는 장은 지우거나 고칩니다.</div>
+        <div class="cf">확인 → <b>쓸 부분 · 버릴 부분 표시</b></div></div>
+    </div>
+    <div class="lay-split even" style="min-height:0">
+      <div class="abin"><span class="h">입력 재료</span><p>실습 1 기획서, 실습 2 강의안 초안 — <b>파일 또는 텍스트 붙여넣기</b> 모두 가능</p></div>
+      <div class="abobs"><span class="h">관찰 포인트</span><p>생성된 슬라이드에 <b>원문에 없는 내용</b>이 섞였는지 한 장씩 확인 — 있으면 그 장은 지우거나 고칩니다</p></div>
+    </div>
+    <div class="srcline"><span class="dk think">응용</span><span class="dt">오디오 개요는 <b>강사 섭외 때 과정 소개용</b>으로, 학습 가이드는 <b>교육생 복습자료</b>로 쓸 수 있습니다</span></div>
+  </div>
+  <div class="anchor green"><span class="k">완료 신호</span><span class="t">출처 확인 2회 + <b>생성물 1건 검토</b>가 끝나면 완료</span><span class="r">이제 마지막 — 모집 상세페이지</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>20</b> / 28</span></div>
+</section>
+
+<!-- 21 · 명제 5 · 상세페이지 -->
+<section class="slide key stmt" id="q21" data-role="chapter" data-layout="proposition" data-purpose="상세페이지 — 모집의 얼굴">
+  <div class="ktop"><span class="kt1">생성형 AI를 활용한 농업인 교육기획과 교육자료 제작<small>AI COURSE DESIGN · 4H</small></span><span class="kt2">신성진 · 한국데이터사이언티스트협회</span></div>
+  <div class="khdr"><div class="keyebrow">PART 5 · 상세페이지 · 검수 · 30분</div></div>
+  <div class="kbody"><div class="krow">
+    <div class="knum">05</div>
+    <div class="ktxt">
+      <h2>좋은 교육도 <em>모집 페이지</em>가 없으면<br>정원을 못 채웁니다</h2>
+      <div class="lead">공문과 현수막만으로는 부족한 시대입니다. 강의안 내용을 근거로
+        <b>교육 소개 상세페이지</b>를 만들면 — 문자 · 밴드 · 홈페이지 어디에나 <em>링크 하나로</em> 홍보가 됩니다.
+        만드는 것은 <b>Antigravity(에이전트)</b>가 합니다.</div>
+      <div class="kmeta"><span>1부에서 설치한 도구를 드디어 씁니다</span><span class="dot"></span><span class="pair">다음 장 — 벤치마킹부터</span></div>
+    </div>
+  </div></div>
+  <span class="kpg">21</span>
+</section>
+
+<!-- 22 · 상세페이지 벤치마킹 -->
+<section class="slide ev" id="q22" data-role="과정" data-layout="formula-flow" data-purpose="기존 상세페이지 벤치마킹 — 구조 추출">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">05</span><span class="lb">상세페이지 · 벤치마킹</span></div>
+      <h1>잘 만든 <em>교육 상세페이지</em>의 구조부터 훔칩니다</h1>
+      <div class="headsub">평생학습관 · 민간 교육 플랫폼의 인기 강좌 페이지 — 신청을 부르는 구조는 이미 검증돼 있습니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:auto 1fr auto">
+    <div class="flow" style="grid-template-columns:1fr 30px 1fr 30px 1.1fr;column-gap:0">
+      <div class="step topline"><span class="stepno">1</span><div class="cno">수집</div><div class="ct">잘된 페이지 2–3개</div>
+        <div class="cs">신청이 잘 되는 <b>교육 · 강좌 상세페이지 주소</b>를 모읍니다 — 도 평생교육 포털, 민간 클래스 플랫폼의 인기 강좌면 충분합니다.</div></div>
+      <div class="arrow">→</div>
+      <div class="step topline"><span class="stepno">2</span><div class="cno">분석</div><div class="ct">구조 추출</div>
+        <div class="cs">Antigravity에 주소를 주고 — “이 페이지들의 <b>정보 배치 순서</b>를 분석해 목차로 정리하라”. 공통 패턴: <b>한 줄 약속 → 대상 호명 → 커리큘럼 → 후기 → 신청</b>.</div></div>
+      <div class="arrow">→</div>
+      <div class="step hot"><span class="stepno">3</span><div class="cno">적용</div><div class="ct">우리 페이지 뼈대</div>
+        <div class="cs">추출한 목차에 <b>내 기획서 · 강의안 내용</b>을 대응시킵니다 — “첫 화면 약속은 교육목표에서, 커리큘럼은 시간표에서”.</div></div>
+    </div>
+    <div class="gtbl" style="grid-template-columns:150px 1fr 1fr;grid-auto-rows:minmax(0,1fr)">
+      <div class="gh">벤치마킹 관찰</div><div class="gh">무엇을 보는가</div><div class="gh">내 페이지에 대응할 재료</div>
+      <div class="gr"><span class="t">첫 화면</span></div><div class="gc"><p>3초 안에 읽히는 <b>한 줄 약속</b>과 신청 버튼 위치</p></div><div class="gc"><p>기획서의 <b>교육목표 행동 문장</b></p></div>
+      <div class="gr"><span class="t">커리큘럼</span></div><div class="gc"><p>차시가 <b>표 · 아이콘</b>으로 정리된 방식</p></div><div class="gc"><p>기획서의 <b>차시별 시간표</b></p></div>
+      <div class="gr"><span class="t">신뢰 · 신청</span></div><div class="gc"><p>후기 · 강사 소개 위치, <b>신청 절차 단계 수</b></p></div><div class="gc"><p>강사 이력 · <b>전년 교육 사진(비식별)</b> · 접수처</p></div>
+    </div>
+    <div class="srcline"><span class="dk think">주의</span><span class="dt">벤치마킹 대상의 <b>사진 · 문구를 복사하지 않습니다</b> — 가져오는 것은 배치 순서뿐입니다</span></div>
+  </div>
+  <div class="anchor"><span class="k">공식</span><span class="t">상세페이지 = <b>검증된 구조 × 내 강의안 내용</b> — 재료는 이미 오늘 다 만들었습니다</span><span class="r">다음 — Antigravity로 제작</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>22</b> / 28</span></div>
+</section>
+
+<!-- 23 · Antigravity 상세페이지 제작 -->
+<section class="slide ev" id="q23" data-role="시연" data-layout="demo-stage" data-purpose="Antigravity로 상세페이지 HTML 생성">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">시연 5</span><span class="lb">상세페이지 · Antigravity</span></div>
+      <h1><em>Antigravity</em>가 상세페이지 파일을 직접 만듭니다</h1>
+      <div class="headsub">챗봇과의 차이가 여기서 보입니다 — 대화가 아니라 <b>열리는 HTML 파일</b>이 폴더에 생깁니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-rows:1fr">
+    <div class="prose">
+      <div class="lead">폴더에 재료를 넣고, <em>일을 시킵니다</em></div>
+      <p>1부에서 만든 「2027새해교육」 폴더에 <b>기획서 · 강의안 · 스킬 문서</b>를 넣어 두고
+        오른쪽 지시를 내립니다. Antigravity가 <b>계획을 보여 주고 → 파일을 만들고 →
+        브라우저로 확인</b>까지 해 줍니다.</p>
+      <p>결과물이 마음에 안 들면 강의안 때와 같습니다 — <b>“신청 버튼을 위로,
+        커리큘럼은 표로”</b>처럼 구체적으로 고치게 합니다. 완성 파일은
+        기관 홈페이지 담당자에게 전달하거나 <b>링크로 공유</b>합니다.</p>
+      <div class="note"><span class="dk play">관찰</span>에이전트가 <b>스스로 단계를 계획하는 화면</b>과, 폴더에 파일이 생기는 순간을 보십시오</div>
+    </div>
+    <div class="side" style="grid-template-rows:1fr">
+      <div class="pbox">
+        <div class="ph"><span class="pk">AGENT 지시</span><span class="pt">Antigravity 대화창에</span></div>
+        <div class="pp">이 폴더의 <b>기획서.docx와 강의안초안.docx</b>를 읽고,
+벤치마킹 목차(붙여넣기) 순서대로
+<b>교육 모집 상세페이지 HTML 한 파일</b>을 만들어라.
+- 첫 화면: 과정명 + 한 줄 약속 + 신청 버튼
+- 대상 호명 · 커리큘럼 표 · 강사 소개 · 자주 묻는 질문 · 신청 방법
+- 사진 자리는 회색 상자로 비워 두어라
+- 글자는 크게, 스마트폰 화면 기준으로
+완성하면 브라우저로 열어 보여라.</div>
+        <div class="pf">전화번호 · 일정 등 <b>신청 정보는 게시 전에 반드시 원본과 대조</b>합니다</div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">확장</span><span class="t">같은 방법으로 <b>만족도 설문 · 수료증 · 교육 안내문</b>도 파일로 만들 수 있습니다</span><span class="r">다음 — 실습 4</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>23</b> / 28</span></div>
+</section>
+
+<!-- 24 · 실습 4 -->
+<section class="slide ev" id="q24" data-role="실습" data-layout="run-sheet" data-purpose="실습 4 — 우리 교육 상세페이지 초안">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no g">실습 4</span><span class="lb">상세페이지 · 15분</span></div>
+      <h1>우리 교육의 <em>상세페이지 초안</em>을 만듭니다</h1>
+      <div class="headsub">Antigravity가 설치된 조 기준입니다. 설치가 막힌 조는 ChatGPT로 <b>상세페이지 문안</b>까지 만듭니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:auto 1fr auto">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="abmeta"><span class="bt">2인 1조</span><span class="bi">⏱ <b>15분</b></span><span class="bi">도구 · Antigravity (또는 ChatGPT)</span></div>
+      <div class="abgoal" style="margin-left:auto;font-size:15px;text-align:right">오늘 만든 재료가 <em>신청 페이지</em>로 바뀌는 것을 확인합니다</div>
+    </div>
+    <div class="stack" style="grid-auto-rows:minmax(0,1fr)">
+      <div class="stkrow"><div class="sn">1 · 지시<small>5분</small></div>
+        <div class="sv">폴더에 <b>기획서 · 강의안 파일</b>을 넣고 23장 지시문을 붙여 실행 — 에이전트가 보여 주는 <b>계획을 읽고 승인</b>합니다.</div></div>
+      <div class="stkrow hot"><div class="sn">2 · 수정<small>7분</small></div>
+        <div class="sv">브라우저로 열어 보고 <b>한 가지만 구체적으로</b> 고치게 합니다 — “커리큘럼을 표로” · “신청 버튼을 첫 화면에” 수준이면 충분합니다.</div></div>
+      <div class="stkrow g"><div class="sn">3 · 대조<small>3분</small></div>
+        <div class="sv"><b>일정 · 장소 · 연락처</b>를 기획서 원본과 대조 — 다르면 그 자리에서 고칩니다. 첫 화면만 보고 “신청하고 싶은가”를 서로 물어봅니다.</div></div>
+    </div>
+    <div class="srcline"><span class="dk link">대안</span><span class="dt">ChatGPT 조 — 같은 지시로 <b>문안 + 구성표</b>를 만들면, 홈페이지 담당자에게 넘길 원고가 됩니다</span></div>
+  </div>
+  <div class="anchor green"><span class="k">완료 신호</span><span class="t">브라우저에서 열리는 페이지(또는 완성 문안)가 있고 <b>신청 정보가 원본과 일치</b>하면 완료</span><span class="r">마지막 — 배포 전 검수</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>24</b> / 28</span></div>
+</section>
+
+<!-- 25 · 검수·배포 -->
+<section class="slide ev" id="q25" data-role="검수" data-layout="checklist-cards" data-purpose="배포 전 검수 4구역 — 공공 기준">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no">05</span><span class="lb">검수 · 배포</span></div>
+      <h1>배포 전 검수 <em>네 구역</em> — 공공 자료의 기준입니다</h1>
+      <div class="headsub">발표되는 자료와 <b>배포되는 자료는 검수 범위가 다릅니다</b>. 오늘 만든 모든 산출물에 적용합니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:1fr auto">
+    <div class="evc c4">
+      <div class="evcard hot"><div class="ec">구역 1</div><div class="eh">사실 · 숫자</div>
+        <div class="ed">일정 · 장소 · 정원 · 연락처 · 예산 — <b>[확인 필요] 표시가 남아 있으면 배포 금지</b>.</div>
+        <div class="ex">AI가 쓴 통계 · 보조금 액수는 <b>원자료 대조 전까지 미확정</b></div>
+        <div class="ef">원본 → <b>기획서 · 공문</b></div></div>
+      <div class="evcard a"><div class="ec">구역 2</div><div class="eh">개인정보</div>
+        <div class="ed">교육생 명단 · 사진 · 연락처가 <b>배포본에 섞이지 않았는지</b> — 음성 정리문의 실명도 확인합니다.</div>
+        <div class="ex">사진 속 <b>얼굴 · 차량번호</b>도 개인정보입니다</div>
+        <div class="ef">기준 → <b>개인정보보호법</b></div></div>
+      <div class="evcard b"><div class="ec">구역 3</div><div class="eh">저작권 · 출처</div>
+        <div class="ed">벤치마킹한 자료의 <b>문장 · 사진 · 디자인</b>이 그대로 들어가지 않았는지 확인합니다.</div>
+        <div class="ex">AI 생성 이미지도 <b>기관 지침</b>에 따라 표기</div>
+        <div class="ef">원칙 → <b>구조만 빌린다</b></div></div>
+      <div class="evcard g"><div class="ec">구역 4</div><div class="eh">버전 관리</div>
+        <div class="ed"><b>원본(작업용) · 발표본 · 배포본</b>을 구분해 저장 — 강사 메모 · 내부 코멘트가 배포본에 남지 않게 합니다.</div>
+        <div class="ex">파일명 규칙 — <b>날짜_문서명_v버전_용도</b></div>
+        <div class="ef">보관 → <b>스킬 문서와 함께</b></div></div>
+    </div>
+    <div class="srcline"><span class="dk link">도움</span><span class="dt">1차 점검은 AI에게 — <b>“이 문서에서 개인정보로 보이는 것과 확인 필요 표시를 모두 찾아라”</b>. 최종 판단은 담당자가 합니다</span></div>
+  </div>
+  <div class="anchor"><span class="k">기준</span><span class="t">AI가 만든 자료의 책임은 <b>배포한 기관</b>에 있습니다 — 그래서 검수가 업무의 일부입니다</span><span class="r">다음 — 오늘의 정리</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>25</b> / 28</span></div>
+</section>
+
+<!-- 26 · 회수 -->
+<section class="slide ev" id="q26" data-role="회수" data-layout="recap-map" data-purpose="오늘의 흐름과 산출물 재연결">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no k">정리</span><span class="lb">Recap · 오늘의 지도</span></div>
+      <h1>오늘 배운 것은 도구 세 개가 아니라 <em>하나의 업무 흐름</em>입니다</h1>
+      <div class="headsub">2027년 다른 교육 · 다른 사업에도 같은 흐름을 돌립니다 — 바뀌는 것은 컨텍스트뿐입니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split" style="grid-template-columns:1fr 1fr">
+    <div class="vflow" style="grid-template-rows:repeat(4,1fr)">
+      <div class="vstep"><span class="n">①</span><div class="b"><div class="t">재료 모으기 — 컨텍스트</div>
+        <div class="s">벤치마킹 자료 + 공식 계획 + <b>내 지역 지식(음성 3분)</b> — 좋은 재료가 좋은 초안을 만든다.</div></div></div>
+      <div class="vstep"><span class="n">②</span><div class="b"><div class="t">ChatGPT — 기획서 · 강의안</div>
+        <div class="s">구조 분석 → 구성안 승인 → 본문 → <b>구체 피드백 반복</b> → 요령은 <b>스킬 문서로 저장</b>.</div></div></div>
+      <div class="vstep"><span class="n">③</span><div class="b"><div class="t">NotebookLM — 보조자료</div>
+        <div class="s">문서를 모아 두면 <b>출처 있는 답 · 슬라이드 · 오디오</b>가 나온다 — 공공 업무의 검증 파트너.</div></div></div>
+      <div class="vstep on"><span class="n">④</span><div class="b"><div class="t">Antigravity — 결과물 파일</div>
+        <div class="s">에이전트가 <b>상세페이지 파일을 직접</b> 만든다 — 승인과 검수는 끝까지 사람이.</div></div></div>
+    </div>
+    <div class="side" style="grid-template-rows:auto 1fr">
+      <div class="sechd"><span class="tx">오늘의 산출물 · <i>내 노트북에 저장된 것</i></span><span class="ln"></span></div>
+      <div class="stack" style="grid-auto-rows:minmax(0,1fr)">
+        <div class="stkrow"><div class="sn">기획서</div><div class="sv">과정 기획서 초안 + <b>[확인 필요] 목록</b> — 결재의 출발점</div></div>
+        <div class="stkrow"><div class="sn">강의안</div><div class="sv">1차시 슬라이드 초안 10장 + <b>우리군 강의안 스킬 v1</b></div></div>
+        <div class="stkrow"><div class="sn">보조자료</div><div class="sv">NotebookLM 노트북(요약 · 슬라이드 · 오디오)</div></div>
+        <div class="stkrow g"><div class="sn">모집자료</div><div class="sv">교육 상세페이지 초안 + 배포 전 검수표</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">한 문장</span><span class="t">재료는 담당자가, 초안은 AI가, <b>판단과 책임은 사람이</b> — 이 순서만 지키면 됩니다</span><span class="r">마지막 — 복귀 후 30일</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>26</b> / 28</span></div>
+</section>
+
+<!-- 27 · 30일 로드맵 -->
+<section class="slide ev" id="q27" data-role="실행" data-layout="action-roadmap" data-purpose="복귀 후 30일 — 초안을 결재로">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no k">실행</span><span class="lb">Next 30 Days · 복귀 후</span></div>
+      <h1>복귀 후 30일 — 오늘의 초안을 <em>결재와 모집</em>으로 잇습니다</h1>
+      <div class="headsub">워크숍 자료는 서랍에서 잊히기 쉽습니다. <b>날짜가 붙은 다음 행동</b>만이 남습니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main" style="grid-template-rows:1fr auto">
+    <div class="tband" style="grid-template-columns:repeat(4,1fr)">
+      <div class="tcol"><div class="tm">1주차</div><div class="tt">확인 목록 처리</div>
+        <div class="td">기획서의 <b>[확인 필요]</b>를 통계 · 예산 담당과 확인해 채웁니다. 음성 정리문은 실명 제거 후 보관.</div>
+        <div class="tx2">도구 — AI 1차 점검 <b>“확인 필요 표시를 모두 찾아라”</b></div><div class="to">신호 → <b>[확인 필요] 0개</b></div></div>
+      <div class="tcol"><div class="tm">2주차</div><div class="tt">기획서 결재 상신</div>
+        <div class="td">기관 양식으로 옮겨 <b>초안 결재</b>를 올립니다 — “AI 초안 + 담당자 검증”이라는 작업 방식도 함께 보고해 봅니다.</div>
+        <div class="tx2">도구 — 기관 양식 변환도 <b>ChatGPT에 양식을 먹여서</b></div><div class="to">신호 → <b>결재 1건 상신</b></div></div>
+      <div class="tcol"><div class="tm">3주차</div><div class="tt">강의안 확장</div>
+        <div class="td">스킬 문서로 <b>나머지 차시 강의안</b>을 만듭니다 — 차시당 30분 목표. 강사 섭외 시 NotebookLM 오디오로 과정을 소개합니다.</div>
+        <div class="tx2">도구 — <b>우리군 강의안 스킬 v1</b> + 차시 주제만 교체</div><div class="to">신호 → <b>전 차시 초안 완성</b></div></div>
+      <div class="tcol on"><div class="tm">4주차</div><div class="tt">팀 공유 · 표준화</div>
+        <div class="td">과 회의에서 <b>스킬 문서와 오늘 흐름</b>을 15분 공유합니다 — 한 명의 요령이 팀의 표준이 되는 순간입니다.</div>
+        <div class="tx2">도구 — 배포되는 <b>프롬프트 모음 · 스킬 양식</b> 공유</div><div class="to">신호 → <b>동료 1명이 같은 흐름으로 문서 1건</b></div></div>
+    </div>
+    <div class="srcline"><span class="dk think">기억</span><span class="dt">막히면 순서는 같습니다 — <b>재료를 다시 모으고, 구체적으로 다시 시키고, 검수표를 폅니다</b></span></div>
+  </div>
+  <div class="anchor coral"><span class="k">마무리</span><span class="t">2027년 새해교육의 차별점은 도구가 아니라 <b>재료와 판단을 쥔 담당자</b>입니다</span><span class="r">수고하셨습니다 · 질문은 지금</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>27</b> / 28</span></div>
+</section>
+
+<!-- 28 · 부록 · 준비 안내 -->
+<section class="slide ev" id="q28" data-role="부록" data-layout="setup-notes" data-purpose="부록 — 사전 준비 안내">
+  <div class="head">
+    <div>
+      <div class="kick"><span class="no k">부록</span><span class="lb">Before Class · 사전 안내</span></div>
+      <h1>워크숍 전 <em>준비 안내</em> — 참석자 · 주관기관용</h1>
+      <div class="headsub">이 장은 사전 안내문 · 강사 준비용입니다. 발표에서는 건너뜁니다.</div>
+    </div>
+    <div class="brand"><div class="t1">PLAN → <span>COURSE</span></div><div class="t2">담당자 워크숍 · 신성진</div></div>
+  </div>
+  <div class="main lay-split even" style="grid-template-rows:1fr">
+    <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="sechd"><span class="tx">참석자 · <i>가져올 것</i></span><span class="ln"></span></div>
+      <div class="stack" style="flex:1;grid-auto-rows:minmax(0,1fr)">
+        <div class="stkrow"><div class="sn">장비</div><div class="sv"><b>노트북 필수</b> (설치 권한 있는 개인 노트북 권장) + 충전기</div></div>
+        <div class="stkrow"><div class="sn">계정</div><div class="sv"><b>ChatGPT 계정 · 구글 계정</b> 로그인 확인 (무료 계정 가능)</div></div>
+        <div class="stkrow"><div class="sn">자료</div><div class="sv">전년 <b>새해교육 결과보고 · 계획서</b> 파일 (공개 가능 버전), 잘 만든 강의자료 1건</div></div>
+        <div class="stkrow g"><div class="sn">선택</div><div class="sv">가능하면 <b>Antigravity 사전 설치</b> (antigravity.google) — 현장 시간이 절약됩니다</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-height:0">
+      <div class="sechd"><span class="tx">주관기관 · 강사 · <i>준비할 것</i></span><span class="ln"></span></div>
+      <div class="stack" style="flex:1;grid-auto-rows:minmax(0,1fr)">
+        <div class="stkrow"><div class="sn">환경</div><div class="sv"><b>와이파이(25대 동시) · 전원</b>, 스크린 미러링, 다운로드 차단 여부 사전 확인</div></div>
+        <div class="stkrow"><div class="sn">대체 시연본</div><div class="sv">네트워크 · 설치 장애 대비 <b>전 시연 캡처본</b> (강사)</div></div>
+        <div class="stkrow"><div class="sn">배포 자료</div><div class="sv">프롬프트 모음 · 스킬 문서 양식 · 검수표 · <b>설치 요청 공문 문구</b> — 교육 후 파일 배포</div></div>
+        <div class="stkrow a"><div class="sn">보안 안내</div><div class="sv">실습 자료는 <b>공개 가능 · 비식별 자료만</b> — 사전 안내문에 명시</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="anchor"><span class="k">문의</span><span class="t">㈜한국데이터사이언티스트협회 · 신성진 — 자료 제출 및 문의는 <b>센터 담당자</b>를 통해</span><span class="r">끝</span></div>
+  <div class="foot"><span>생성형 AI를 활용한 농업인 교육기획과 교육자료 제작</span><span>담당자 워크숍 · 2026. 10. 12.</span><span class="pg"><b>28</b> / 28</span></div>
+</section>
+
+</div>
+<script>// ---- per-slide shot mode: ?slide=N ----
+(function(){
+  const p = new URLSearchParams(location.search).get('slide');
+  if(p){
+    document.body.classList.add('shot');
+    document.querySelectorAll('.slide').forEach((s,i)=>{ if(i+1!==+p) s.style.display='none'; });
+    window.scrollTo(0,0);
+  }
+})();
+
+// ---- presentation / edit / save / pdf ----
+(function(){
+  if(document.body.classList.contains('shot')) return;
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0, present=false;
+  const SEL='.head .kick,.head h1,.head .headsub,.head .brand,.sl,.step,.arrow,'+
+            '.anchor,.cover h1,.cv-thesis,.cv-sub,.cflow,.cv-foot .spk,.cv-foot .whn,'+
+            '.ktop,.keyebrow,.knum,.ktxt h2,.lead,.kmeta,.sechd,.srcline,'+
+            '.evcard,.stkrow,.prose,.erow,.vstep,.note,.lrow,.pbox,'+
+            '.gtbl .gh,.gtbl .gr,.gtbl .gc,.abmeta,.abgoal,.abin,.abobs,.tcol,.chips';
+  let editing=false;
+  const bar=document.createElement('div');
+  bar.className='ptools';
+  bar.innerHTML='<span class="hintxt">P 발표 · ←→ 이동 · Esc 종료</span>'+
+    '<button type="button" data-act="edit">✏ 편집</button>'+
+    '<button type="button" data-act="save">💾 저장 HTML</button>'+
+    '<button type="button" data-act="pdf">📄 PDF</button>'+
+    '<button type="button" class="primary" data-act="play">▶ 발표</button>';
+  document.body.appendChild(bar);
+  const btnEdit=bar.querySelector('[data-act="edit"]');
+  function setEdit(on){
+    editing=on;
+    document.body.classList.toggle('editing',on);
+    document.querySelectorAll('.slide').forEach(s=>{
+      if(on){ s.setAttribute('contenteditable','true'); s.setAttribute('data-editable',''); }
+      else s.removeAttribute('contenteditable');
+    });
+    btnEdit.classList.toggle('on',on);
+    btnEdit.textContent=on?'✔ 편집 완료':'✏ 편집';
+  }
+  function saveHTML(){
+    if(editing) setEdit(false);
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.ptools').forEach(e=>e.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.a-el').forEach(e=>{
+      e.classList.remove('a-el'); e.style.removeProperty('--d');
+      if(!e.getAttribute('style')) e.removeAttribute('style');
+    });
+    const b=clone.querySelector('body'); if(b) b.removeAttribute('class');
+    clone.querySelectorAll('.slide').forEach(s=>{
+      s.classList.remove('cur','reveal');
+      s.style.removeProperty('--sc'); s.style.removeProperty('display');
+      if(!s.getAttribute('style')) s.removeAttribute('style');
+    });
+    const html='<!DOCTYPE html>\n'+clone.outerHTML;
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    const d=new Date(), z=n=>String(n).padStart(2,'0');
+    const base=(document.title||'deck').replace(/[\\/:*?"<>|]/g,'_');
+    a.download=base+'_수정_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+'.html';
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+  bar.addEventListener('click',e=>{
+    const btn=e.target.closest('button'); if(!btn) return;
+    const act=btn.dataset.act;
+    if(act==='edit') setEdit(!editing);
+    else if(act==='save') saveHTML();
+    else if(act==='pdf'){ if(editing) setEdit(false); setTimeout(()=>window.print(),120); }
+    else if(act==='play'){ if(editing) setEdit(false); enter(); }
+  });
+  function mark(slide){
+    slide.querySelectorAll(SEL).forEach((e,i)=>{
+      e.classList.add('a-el');
+      e.style.setProperty('--d',Math.min(i*55,1500)+'ms');
+    });
+  }
+  function fit(){
+    const sc=Math.min(innerWidth/1280,innerHeight/720);
+    slides.forEach(s=>s.style.setProperty('--sc',sc));
+  }
+  function show(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{s.classList.toggle('cur',i===cur);s.classList.remove('reveal');});
+    const s=slides[cur];
+    mark(s);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ s.classList.add('reveal'); }));
+  }
+  function enter(){
+    if(present) return;
+    let idx=0;
+    slides.forEach((s,i)=>{ if(s.getBoundingClientRect().top < innerHeight/2) idx=i; });
+    present=true; document.body.classList.add('present'); fit();
+    show(idx);
+    if(document.documentElement.requestFullscreen)
+      document.documentElement.requestFullscreen().catch(()=>{});
+  }
+  function exit(){
+    if(!present) return;
+    present=false; document.body.classList.remove('present');
+    slides.forEach(s=>s.classList.remove('cur','reveal'));
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    slides[cur].scrollIntoView();
+  }
+  document.addEventListener('dblclick',()=>{ if(!present && !editing) enter(); });
+  addEventListener('resize',()=>{ if(present) fit(); });
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) exit(); });
+  document.addEventListener('keydown',e=>{
+    if(editing){ if(e.key==='Escape') setEdit(false); return; }
+    if(!present){
+      if(e.key==='p'||e.key==='P'){ enter(); return; }
+      if(e.key==='ArrowRight'||e.key==='PageDown'){ cur=Math.min(slides.length-1,cur+1); slides[cur].scrollIntoView({behavior:'smooth'}); }
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){ cur=Math.max(0,cur-1); slides[cur].scrollIntoView({behavior:'smooth'}); }
+      return;
+    }
+    if(e.key==='Escape'){ exit(); return; }
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){ e.preventDefault(); show(cur+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); show(cur-1); }
+    else if(e.key==='Home'){ show(0); }
+    else if(e.key==='End'){ show(slides.length-1); }
+  });
+  if(new URLSearchParams(location.search).get('present')) setTimeout(enter,120);
+})();
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>

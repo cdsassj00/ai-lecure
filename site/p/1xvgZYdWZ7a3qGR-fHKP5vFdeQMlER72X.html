@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹 · AI · 에이전트 — 그림 5장 개념 지도 (3D 프레젠테이션)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fbf7e9'/%3E%3Ccircle cx='12' cy='14' r='7' fill='none' stroke='%232b6cb0' stroke-width='2.5'/%3E%3Crect x='18' y='16' width='9' height='9' rx='2' fill='none' stroke='%23dd7a1f' stroke-width='2.5'/%3E%3Cpath d='M14 16l6 3' stroke='%232f9e5f' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<style>
+/* ═══════════ 기본 ═══════════ */
+:root{
+  --paper:#fbf7e9; --card:#fffdf4; --ink:#2d3f63; --dim:#6b7690;
+  --blue:#2b6cb0; --orange:#dd7a1f; --green:#2f9e5f; --red:#d64545; --violet:#7b5cd6;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+code,.mono{font-family:"Cascadia Code",Consolas,monospace}
+::selection{background:rgba(43,108,176,.22)}
+
+/* ═══════════ 로더 ═══════════ */
+#loader{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:16px;
+  transition:opacity .5s,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .pl{width:54px;height:54px;border-radius:14px;border:3px solid var(--blue);
+  border-top-color:var(--orange);animation:spin 1s linear infinite}
+#loader p{font-size:13px;letter-spacing:.14em;color:var(--dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══════════ 무대 / 월드 ═══════════ */
+#stage{position:fixed;inset:0;overflow:hidden;perspective:1500px;z-index:1;
+  background:
+   radial-gradient(1100px 700px at 18% -8%, rgba(43,108,176,.07), transparent 60%),
+   radial-gradient(900px 650px at 88% 108%, rgba(221,122,31,.08), transparent 60%),
+   var(--paper)}
+#world{position:absolute;left:0;top:0;width:8000px;height:5200px;
+  transform-origin:0 0;will-change:transform}
+.wdots{position:absolute;inset:0;
+  background-image:radial-gradient(rgba(45,63,99,.13) 2.4px,transparent 2.4px);
+  background-size:64px 64px;pointer-events:none}
+
+/* ═══════════ 보드(종이 카드) ═══════════ */
+.board{position:absolute;background:var(--card);border:2.5px solid rgba(45,63,99,.8);
+  border-radius:26px;box-shadow:0 26px 60px rgba(45,63,99,.16), 0 4px 14px rgba(45,63,99,.09);
+  padding:34px 40px 30px}
+.board::before{content:"";position:absolute;top:-16px;left:50%;translate:-50% 0;width:150px;height:32px;
+  background:var(--tape,rgba(43,108,176,.32));border-radius:4px;transform:rotate(-2deg);
+  box-shadow:0 2px 5px rgba(45,63,99,.15)}
+.bd-kicker{font-size:17px;font-weight:800;letter-spacing:.16em;color:var(--bc,var(--blue));margin-bottom:6px}
+.bd-title{font-size:44px;font-weight:850;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.bd-sub{font-size:20px;color:var(--dim);margin-bottom:18px}
+.diag{position:relative}
+.diag svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+/* 스텝 등장 */
+.st{opacity:0;transform:translateY(26px) scale(.94);
+  transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s var(--spring)}
+.st.on{opacity:1;transform:none}
+/* 화살표 선 그리기 */
+.arrow{fill:none;stroke-width:4.5;stroke-linecap:round;
+  stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);
+  transition:stroke-dashoffset 1s cubic-bezier(.3,.6,.25,1)}
+.arrow.on{stroke-dashoffset:0}
+.a-blue{stroke:var(--blue)}
+.a-orange{stroke:var(--orange)}
+.a-green{stroke:var(--green)}
+.arrow.on.a-blue{marker-end:url(#ah-blue)}
+.arrow.on.a-orange{marker-end:url(#ah-orange)}
+.arrow.on.a-green{marker-end:url(#ah-green)}
+.a-red{stroke:var(--red);marker-end:url(#ah-red);stroke-dasharray:10 10!important;stroke-dashoffset:0!important;
+  opacity:0;transition:opacity .6s}
+.a-red.on{opacity:1}
+
+/* ═══════════ 공용 부품 ═══════════ */
+.node{position:absolute;border:2.5px solid var(--nc,var(--blue));border-radius:18px;
+  background:#fff;padding:14px 16px;transition:box-shadow .3s,translate .4s var(--spring),opacity .65s,transform .65s var(--spring);
+  cursor:help}
+.node:hover{box-shadow:0 10px 26px rgba(45,63,99,.22);translate:0 -5px;z-index:5}
+.node h4{font-size:19px;font-weight:800;color:var(--nc,var(--blue));display:flex;gap:8px;align-items:center}
+.node p{font-size:14.5px;color:var(--dim);margin-top:4px}
+.node .big-ico{font-size:30px}
+.win{position:absolute;background:#fff;border:2.5px solid var(--wc,var(--ink));border-radius:16px;overflow:hidden;
+  transition:opacity .65s,transform .65s var(--spring);cursor:default}
+.win .bar{display:flex;align-items:center;gap:7px;background:rgba(45,63,99,.08);
+  border-bottom:2px solid rgba(45,63,99,.18);padding:8px 12px;font-size:13px;color:var(--dim)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#e0655f;font-style:normal}
+.win .bar i:nth-child(2){background:#e8b93e}.win .bar i:nth-child(3){background:#57b46a}
+.win .addr{flex:1;background:#fff;border:1.5px solid rgba(45,63,99,.2);border-radius:8px;
+  padding:2px 10px;font-size:12.5px}
+.win .body{padding:14px;position:relative}
+.chipbtn{display:inline-block;border:2px solid var(--blue);color:var(--blue);border-radius:10px;
+  padding:5px 14px;font-size:14px;font-weight:700;background:#fff}
+.cyl{position:absolute;border:2.5px solid var(--orange);border-top:none;background:#fff;
+  border-radius:0 0 26px 26px;transition:opacity .65s,transform .65s var(--spring);cursor:help}
+.cyl::before{content:"";position:absolute;top:-16px;left:-2.5px;right:-2.5px;height:34px;
+  border:2.5px solid var(--orange);border-radius:50%;background:#fff}
+.cyl .lbl{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:21px;font-weight:800;color:var(--orange)}
+.cyl .rows{position:absolute;left:14%;right:14%;top:78px;display:flex;flex-direction:column;gap:7px}
+.cyl .rows i{height:11px;border-radius:6px;background:rgba(221,122,31,.28);font-style:normal;
+  transform-origin:left;transition:transform .5s var(--spring)}
+.banner{position:absolute;border-radius:14px;padding:13px 20px;font-size:17px;font-weight:700;
+  border:2.5px dashed;transition:opacity .65s,transform .65s var(--spring)}
+.bn-warn{border-color:var(--red);color:var(--red);background:rgba(214,69,69,.06)}
+.bn-ok{border-color:var(--green);color:var(--green);background:rgba(47,158,95,.07)}
+.bn-note{border-color:var(--blue);color:var(--blue);background:rgba(43,108,176,.06)}
+.xmark,.vmark{position:absolute;font-size:52px;font-weight:900;transition:opacity .5s,transform .5s var(--spring)}
+.xmark{color:var(--red)}.vmark{color:var(--green)}
+.tag{position:absolute;background:var(--ink);color:#fff;font-size:14.5px;font-weight:700;
+  border-radius:999px;padding:6px 16px;transition:opacity .6s,transform .6s var(--spring)}
+.minivec{font-size:12px;color:var(--violet);background:rgba(123,92,214,.08);
+  border:1.5px dashed var(--violet);border-radius:8px;padding:4px 8px;margin-top:6px}
+
+/* 패킷(데이터 점) */
+.pk{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--pc,var(--blue));
+  box-shadow:0 0 10px var(--pc,var(--blue));offset-rotate:0deg;opacity:0}
+.on-anim .pk,.pk.on{opacity:1;animation:pkmove 2.4s linear infinite}
+@keyframes pkmove{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+
+/* ═══════════ 챕터별 커스텀 ═══════════ */
+/* B1 프론트 — CSS 입히기 전/후 */
+#b1 .pgh{height:44px;border-radius:9px;background:#cfd4dd;transition:background .8s}
+#b1 .pgc{height:80px;border-radius:9px;background:#dfe3ea;margin-top:10px;transition:background .8s}
+#b1 .pgb{margin-top:12px;display:inline-block;border-radius:9px;background:#c7ccd6;color:#fff;
+  padding:9px 22px;font-weight:800;font-size:15px;transition:background .8s,transform .3s}
+#b1.s2 .pgh{background:var(--blue)}
+#b1.s2 .pgc{background:linear-gradient(120deg,rgba(43,108,176,.25),rgba(47,158,95,.25))}
+#b1.s2 .pgb{background:var(--orange)}
+#b1.s3 .pgb{animation:btnpulse 1.4s ease-in-out infinite}
+@keyframes btnpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-2deg)}}
+/* B6 터미널 타이핑 */
+.term{position:absolute;background:#1d2536;border-radius:14px;border:2.5px solid #101625;
+  color:#9fe8b2;font-family:Consolas,monospace;font-size:14.5px;padding:34px 16px 12px;
+  transition:opacity .65s,transform .65s var(--spring)}
+.term::before{content:"cmd · powershell";position:absolute;top:8px;left:14px;font-size:11px;color:#7a87a5}
+.tline{overflow:hidden;white-space:nowrap;width:0;line-height:1.9}
+.tline b{color:#ffd479;font-weight:400}
+#b6.s3 .tline:nth-child(1){animation:type .9s steps(26) forwards .1s}
+#b6.s3 .tline:nth-child(2){animation:type .9s steps(26) forwards 1.15s}
+#b6.s3 .tline:nth-child(3){animation:type .9s steps(26) forwards 2.2s}
+@keyframes type{from{width:0}to{width:100%}}
+/* B7 방화벽 */
+.wall{position:absolute;width:84px;border-radius:12px;border:2.5px solid #a8452f;
+  background:repeating-linear-gradient(0deg,#e0876b 0 34px,#d5734f 34px 38px),#e0876b;
+  transition:opacity .65s,transform .65s var(--spring);cursor:help}
+.wall::after{content:"방 화 벽";position:absolute;left:50%;top:50%;translate:-50% -50%;
+  writing-mode:vertical-rl;letter-spacing:.5em;font-weight:900;color:#7c2d12;font-size:19px}
+/* B5 에이전트 링 */
+.ring{position:absolute;border:3.5px dashed var(--green);border-radius:50%;opacity:0;
+  transition:opacity .8s,transform .8s var(--spring);transform:scale(.8);pointer-events:none}
+.ring.on{opacity:.8;transform:none}
+.llm-face{position:absolute;border-radius:50%;border:3px solid var(--blue);background:#fff;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;cursor:help;
+  transition:box-shadow .3s,translate .4s var(--spring)}
+.llm-face:hover{box-shadow:0 10px 30px rgba(43,108,176,.3);translate:0 -5px}
+.llm-face b{font-size:34px;font-weight:850;color:var(--blue)}
+.llm-face span{font-size:14px;color:var(--dim)}
+
+/* ═══════════ 피날레 지도 라벨 ═══════════ */
+.maplabel{position:absolute;background:var(--ink);color:#fff;border-radius:999px;
+  padding:14px 30px;font-size:30px;font-weight:800;opacity:0;transform:translateY(30px) scale(.9);
+  transition:opacity .7s,transform .7s var(--spring);box-shadow:0 14px 30px rgba(45,63,99,.3);z-index:9}
+body.ch8 .maplabel{opacity:1;transform:none}
+.maplabel em{font-style:normal;color:#ffd479;margin-right:10px}
+#journeysvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#journeypath{fill:none;stroke:var(--red);stroke-width:7;stroke-dasharray:22 16;opacity:0;transition:opacity .6s}
+#finale-title{position:absolute;left:3050px;top:2350px;width:1800px;text-align:center;
+  font-size:86px;font-weight:900;letter-spacing:-.02em;color:var(--ink);opacity:0;
+  transition:opacity .8s,transform .8s var(--spring);transform:scale(.85);z-index:9;
+  text-shadow:0 4px 0 #fff,0 10px 30px rgba(45,63,99,.2)}
+#finale-title small{display:block;font-size:30px;font-weight:700;color:var(--dim);margin-top:10px}
+body.ch8 #finale-title{opacity:1;transform:none}
+
+/* ═══════════ 고정 UI ═══════════ */
+#progressbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--orange));border-radius:0 3px 3px 0}
+#hud{position:fixed;top:20px;left:26px;z-index:50;pointer-events:none}
+#hud .hk{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--hc,var(--blue));transition:color .4s}
+#hud .ht{font-size:21px;font-weight:850;transition:opacity .3s}
+#srcbtn{position:fixed;top:20px;right:26px;z-index:50;font-size:12.5px;color:var(--dim);
+  text-decoration:none;border:1.5px solid rgba(45,63,99,.3);border-radius:999px;padding:7px 15px;
+  background:rgba(255,253,244,.85);backdrop-filter:blur(6px);transition:all .3s}
+#srcbtn:hover{color:var(--ink);border-color:var(--blue);transform:translateY(-2px)}
+#caption{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:50;width:min(760px,92vw);
+  background:rgba(255,253,244,.94);border:2px solid rgba(45,63,99,.55);border-radius:18px;
+  padding:15px 24px;box-shadow:0 14px 34px rgba(45,63,99,.18);backdrop-filter:blur(8px);
+  display:flex;gap:14px;align-items:center}
+#caption .cno{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--hc,var(--blue));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:16px;transition:background .4s}
+#caption .ctx{font-size:16.5px;font-weight:600;transition:opacity .25s}
+#caption .ctx.fade{opacity:0}
+#dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:11px}
+#dots a{width:11px;height:11px;border-radius:50%;background:rgba(45,63,99,.22);position:relative;
+  transition:all .35s var(--spring);cursor:pointer}
+#dots a.on{background:var(--blue);transform:scale(1.4);box-shadow:0 0 0 5px rgba(43,108,176,.15)}
+#dots a span{position:absolute;right:22px;top:50%;translate:0 -50%;white-space:nowrap;font-size:12px;
+  font-weight:700;color:var(--ink);background:rgba(255,253,244,.95);padding:4px 11px;border-radius:8px;
+  border:1.5px solid rgba(45,63,99,.25);opacity:0;pointer-events:none;transition:opacity .25s}
+#dots a:hover span{opacity:1}
+#hint{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:49;font-size:12px;letter-spacing:.2em;
+  color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .5s}
+#hint span{width:2px;height:38px;background:linear-gradient(var(--blue),transparent);
+  animation:drip 1.7s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+body.scrolled #hint{opacity:0}
+#tip{position:fixed;z-index:90;max-width:290px;background:var(--ink);color:#fff;font-size:13.5px;
+  line-height:1.5;border-radius:12px;padding:10px 14px;pointer-events:none;opacity:0;
+  transition:opacity .2s;box-shadow:0 12px 30px rgba(45,63,99,.35)}
+#tip b{color:#ffd479}
+#tip.show{opacity:1}
+#spacer{position:relative;z-index:0}
+
+@media(max-width:720px){#dots{display:none}#caption .ctx{font-size:14px}#hud .ht{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .st,.arrow{opacity:1;stroke-dashoffset:0!important;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="pl"></div><p>개념 지도 펼치는 중…</p></div>
+
+<!-- 화살촉 마커 정의 (문서 전역 참조) -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker>
+  <marker id="ah-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dd7a1f"/></marker>
+  <marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f9e5f"/></marker>
+  <marker id="ah-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker>
+</defs></svg>
+
+<div id="stage"><div id="world">
+<div class="wdots"></div>
+
+<!-- ─────────── B0 타이틀 ─────────── -->
+<div class="board" id="b0" style="left:3150px;top:300px;width:1700px;height:820px;--tape:rgba(221,122,31,.35)">
+  <p class="bd-kicker" style="text-align:center">BEGINNER'S CONCEPT MAP · 손그림 5장</p>
+  <h1 class="bd-title st" data-step="0" style="text-align:center;font-size:74px;margin-top:24px">웹 · AI · 에이전트<br><span style="color:var(--blue)">그림 5장</span>으로 끝내는 개념 지도</h1>
+  <p class="bd-sub st" data-step="0" style="text-align:center;font-size:24px;margin-top:18px">
+    "HTML을 만들면 게시판도 되는 거 아니야?" — 그 오해에서 출발해<br>
+    프론트 · 백엔드 · API · 에이전트 · 하네스 · 폐쇄망까지 한 바퀴 돕니다.</p>
+  <div class="st" data-step="1" style="display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap">
+    <span class="chipbtn" style="border-color:var(--blue);color:var(--blue)">① 프론트엔드</span>
+    <span class="chipbtn" style="border-color:var(--orange);color:var(--orange)">② 백엔드</span>
+    <span class="chipbtn" style="border-color:var(--green);color:var(--green)">③ 호스팅·URL</span>
+    <span class="chipbtn" style="border-color:var(--violet);color:var(--violet)">④ API × AI</span>
+    <span class="chipbtn" style="border-color:var(--blue);color:var(--blue)">⑤ 에이전트</span>
+    <span class="chipbtn" style="border-color:var(--orange);color:var(--orange)">⑥ 하네스</span>
+    <span class="chipbtn" style="border-color:var(--red);color:var(--red)">⑦ 폐쇄망</span>
+  </div>
+</div>
+
+<!-- ─────────── B1 프론트엔드 ─────────── -->
+<div class="board" id="b1" style="left:750px;top:1220px;width:1520px;height:960px;transform:rotate(-5deg);--bc:var(--blue);--tape:rgba(43,108,176,.3)">
+  <p class="bd-kicker">CHAPTER 1 · FRONTEND</p>
+  <h2 class="bd-title">프론트엔드 — 눈에 보이는 <span style="color:var(--blue)">전부</span></h2>
+  <p class="bd-sub">여러분이 브라우저에서 보는 화면. 재료는 딱 세 가지입니다.</p>
+  <div class="diag" style="height:640px">
+    <div class="win st" data-step="0" data-tip="<b>브라우저</b> — 크롬·엣지처럼 HTML/CSS/JS를 읽어 화면으로 '그려주는' 프로그램. 프론트엔드 코드는 전부 여기서 실행됩니다." style="left:20px;top:20px;width:600px;height:520px;--wc:var(--blue)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">cdsa.site</span></div>
+      <div class="body">
+        <div class="pgh"></div>
+        <div class="pgc"></div>
+        <div class="pgc" style="height:56px"></div>
+        <span class="pgb">가입하기</span>
+        <p style="margin-top:14px;font-size:13px;color:var(--dim)">← 처음엔 뼈대(HTML)만. 스크롤하면 옷을 입습니다</p>
+      </div>
+    </div>
+    <div class="node st" data-step="1" data-tip="<b>HTML</b> — 페이지의 뼈대. '여기 제목, 여기 버튼'처럼 구조를 정합니다. 프로그래밍 언어가 아니라 '문서 구조' 언어예요." style="left:700px;top:30px;width:420px;--nc:var(--blue)">
+      <h4><span class="big-ico">🦴</span>HTML — 뼈대</h4><p>제목·글·버튼이 "어디에 무엇이" 있는지 구조를 잡습니다.</p>
+    </div>
+    <div class="node st" data-step="2" data-tip="<b>CSS</b> — 뼈대에 입히는 옷. 색·크기·배치를 담당합니다. (tailwind는 CSS를 빨리 쓰게 해주는 도구)" style="left:700px;top:200px;width:420px;--nc:var(--green)">
+      <h4><span class="big-ico">🎨</span>CSS — 옷·화장</h4><p>색과 배치를 입힙니다. 왼쪽 화면에 방금 색이 칠해졌죠?</p>
+    </div>
+    <div class="node st" data-step="3" data-tip="<b>JavaScript(JS)</b> — 페이지에 움직임을 주는 프로그래밍 언어. 버튼 클릭 반응, 계산, 서버에 데이터 요청까지 담당. (React·Next.js는 JS를 크게 쓰는 도구들)" style="left:700px;top:370px;width:420px;--nc:var(--orange)">
+      <h4><span class="big-ico">⚡</span>JavaScript — 움직임</h4><p>클릭하면 반응하는 건 전부 JS. 왼쪽 버튼이 두근거립니다.</p>
+    </div>
+    <div class="banner bn-warn st" data-step="4" style="left:20px;top:566px;width:1400px">
+      ⚠️ 그런데 — 이 화면은 <b>"보이기"만</b> 합니다. "가입하기"를 눌러도 <b>저장할 곳이 없어요.</b> 그게 다음 장, 백엔드 이야기.
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── B2 백엔드 ─────────── -->
+<div class="board" id="b2" style="left:3120px;top:1310px;width:1580px;height:990px;transform:rotate(3deg);--bc:var(--orange);--tape:rgba(221,122,31,.32)">
+  <p class="bd-kicker" style="color:var(--orange)">CHAPTER 2 · BACKEND</p>
+  <h2 class="bd-title">백엔드 — <span style="color:var(--orange)">받고 · 저장하고 · 지키는</span> 뒷무대</h2>
+  <p class="bd-sub">게시판에 글 하나가 저장되는 여정으로 이해해 봅시다.</p>
+  <div class="diag" style="height:660px">
+    <div class="win st" data-step="0" style="left:10px;top:60px;width:360px;height:300px;--wc:var(--blue)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">게시판 — 글쓰기</span></div>
+      <div class="body">
+        <div style="border:1.5px solid rgba(45,63,99,.3);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--dim)">제목: 오늘 점심 뭐 먹지</div>
+        <div style="border:1.5px solid rgba(45,63,99,.3);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--dim);margin-top:8px;height:80px">내용…</div>
+        <span class="chipbtn" style="margin-top:12px">저장 ▶</span>
+      </div>
+    </div>
+    <div class="node st" data-step="1" data-tip="<b>서버</b> — 요청을 받아 일을 처리하는 '항상 켜져 있는 컴퓨터'. 규칙 확인, DB에 저장 지시, API 키 보관까지 담당하는 문지기입니다." style="left:540px;top:80px;width:280px;--nc:var(--orange)">
+      <h4><span class="big-ico">🛡️</span>서버</h4><p>요청을 받는 문지기.<br>"이 글 저장해도 돼?" 검사 후 DB에 전달. <b>비밀 키도 여기 보관.</b></p>
+    </div>
+    <div class="node st" data-step="3" data-tip="<b>인증</b> — '너 누구야?'를 확인하는 절차. 로그인·권한 확인. 인증이 없으면 아무나 남의 글을 지울 수 있겠죠." style="left:540px;top:330px;width:280px;--nc:var(--violet)">
+      <h4><span class="big-ico">🔐</span>인증</h4><p>누가 쓴 글인지 확인.<br>로그인이 바로 이 부품.</p>
+    </div>
+    <div class="cyl st" data-step="2" data-tip="<b>DB(데이터베이스)</b> — 데이터를 넣어두는 거대한 서랍장. 글·회원·주문이 전부 여기 '행'으로 쌓입니다. 브라우저를 꺼도 남아있는 이유." style="left:940px;top:90px;width:250px;height:250px">
+      <span class="lbl">DB</span>
+      <div class="rows"><i></i><i></i><i></i><i style="background:var(--green);transform:scaleX(0)" id="newrow"></i></div>
+      <p style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--dim)">데이터 서랍장</p>
+    </div>
+    <div class="win st" data-step="4" style="left:1230px;top:300px;width:330px;height:290px;--wc:var(--green)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">다른 사람 브라우저</span></div>
+      <div class="body">
+        <p style="font-size:13px;color:var(--dim);border-bottom:1.5px dashed rgba(45,63,99,.25);padding:6px 0">어제 쓴 글</p>
+        <p style="font-size:13px;color:var(--dim);border-bottom:1.5px dashed rgba(45,63,99,.25);padding:6px 0">지난주 공지</p>
+        <p style="font-size:13.5px;color:var(--green);font-weight:800;padding:6px 0">🆕 오늘 점심 뭐 먹지</p>
+      </div>
+    </div>
+    <svg class="arrows">
+      <path class="arrow a-blue"  data-step="1" d="M375 200 C 450 190, 470 180, 530 165"/>
+      <path class="arrow a-orange" data-step="2" d="M825 165 C 880 170, 890 180, 930 195"/>
+      <path class="arrow a-green" data-step="4" d="M1065 350 C 1120 420, 1150 430, 1225 440"/>
+    </svg>
+    <div class="banner bn-note st" data-step="5" style="left:10px;top:590px;width:1490px">
+      📌 정리 — <b>프론트 = 보여주기</b> / <b>백엔드 = 받고·저장하고·지키기.</b> HTML 파일만 만들면 게시판이 안 되는 이유가 이 그림입니다.
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── B3 호스팅 · URL ─────────── -->
+<div class="board" id="b3" style="left:5520px;top:1110px;width:1580px;height:990px;transform:rotate(-3deg);--bc:var(--green);--tape:rgba(47,158,95,.3)">
+  <p class="bd-kicker" style="color:var(--green)">CHAPTER 3 · HOSTING & URL</p>
+  <h2 class="bd-title">호스팅 — URL이 생겨도 <span style="color:var(--red)">저장은 별개</span></h2>
+  <p class="bd-sub">내 HTML을 인터넷에 올리면 무슨 일이 생길까요?</p>
+  <div class="diag" style="height:660px">
+    <div class="node st" data-step="0" data-tip="내 PC에 있는 .html 파일. 더블클릭하면 나만 볼 수 있습니다 — 남에게 보여주려면 '인터넷 위 컴퓨터'에 올려야 해요." style="left:10px;top:60px;width:300px;--nc:var(--ink)">
+      <h4><span class="big-ico">💻</span>내 컴퓨터</h4><p>📄 index.html<br>나만 볼 수 있는 상태</p>
+    </div>
+    <div class="node st" data-step="1" data-tip="<b>호스팅</b> — 내 파일을 '인터넷에 항상 켜져 있는 컴퓨터(웹서버)'에 올려두는 것. netlify, github pages 같은 무료 서비스가 대표적." style="left:480px;top:40px;width:380px;--nc:var(--green)">
+      <h4><span class="big-ico">☁️</span>호스팅 서버 (웹서버)</h4><p>netlify · github pages…<br>내 HTML을 24시간 배달 대기시킴</p>
+    </div>
+    <div class="tag st" data-step="1" style="left:520px;top:190px;background:var(--green)">🔗 https://cdsa.site 발급!</div>
+    <div class="win st" data-step="2" style="left:1140px;top:20px;width:330px;height:230px;--wc:var(--blue)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">A의 브라우저 — cdsa.site</span></div>
+      <div class="body"><div class="pgh" style="height:30px;background:var(--blue);border-radius:7px"></div><div class="pgc" style="height:56px;background:rgba(43,108,176,.15);border-radius:7px;margin-top:8px"></div></div>
+    </div>
+    <div class="win st" data-step="2" style="left:1140px;top:290px;width:330px;height:230px;--wc:var(--blue)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">B의 브라우저 — cdsa.site</span></div>
+      <div class="body"><div class="pgh" style="height:30px;background:var(--blue);border-radius:7px"></div><div class="pgc" style="height:56px;background:rgba(43,108,176,.15);border-radius:7px;margin-top:8px"></div></div>
+    </div>
+    <div class="cyl st" data-step="4" style="left:180px;top:330px;width:230px;height:210px;opacity:0" id="b3db">
+      <span class="lbl">DB</span>
+      <p style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--dim)">+ 서버 = 백엔드</p>
+    </div>
+    <div class="xmark st" data-step="3" style="left:700px;top:390px">✗</div>
+    <div class="vmark st" data-step="4" style="left:700px;top:470px">✓</div>
+    <svg class="arrows">
+      <path class="arrow a-green" data-step="1" d="M315 130 C 380 120, 400 110, 470 105"/>
+      <path class="arrow a-blue"  data-step="2" d="M865 110 C 990 90, 1030 85, 1130 90"/>
+      <path class="arrow a-blue"  data-step="2" d="M865 150 C 1000 220, 1040 300, 1130 360"/>
+      <path class="arrow a-red"   data-step="3" d="M1140 430 C 950 470, 850 450, 740 420"/>
+      <path class="arrow a-green" data-step="4" d="M740 500 C 620 520, 520 500, 420 460"/>
+    </svg>
+    <div class="banner bn-warn st" data-step="3" style="left:480px;top:560px;width:620px">
+      "URL이 생겼으니 게시판 완성?" — <b>아니요.</b> 글을 저장할 백엔드가 없으면 ✗
+    </div>
+    <div class="banner bn-ok st" data-step="4" style="left:10px;top:590px;width:440px">
+      호스팅 = <b>배달</b> / 저장·로그인 = <b>백엔드</b>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── B4 API × AI ─────────── -->
+<div class="board" id="b4" style="left:5820px;top:2880px;width:1580px;height:1010px;transform:rotate(4deg);--bc:var(--violet);--tape:rgba(123,92,214,.3)">
+  <p class="bd-kicker" style="color:var(--violet)">CHAPTER 4 · API × AI</p>
+  <h2 class="bd-title">API — 내 페이지에 <span style="color:var(--violet)">AI를 꽂는 콘센트</span></h2>
+  <p class="bd-sub">직접 만들 필요 없이, 남의 능력을 "빌려 꽂는" 규격입니다.</p>
+  <div class="diag" style="height:680px">
+    <div class="win st" data-step="0" style="left:10px;top:30px;width:480px;height:440px;--wc:var(--violet)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">내가 만든 HTML — 사내 챗봇</span></div>
+      <div class="body">
+        <div class="st" data-step="2" style="background:rgba(43,108,176,.1);border-radius:12px 12px 2px 12px;padding:9px 13px;font-size:13.5px;max-width:85%;margin-left:auto">연차 규정 알려줘</div>
+        <div class="st" data-step="2" style="background:rgba(123,92,214,.12);border-radius:12px 12px 12px 2px;padding:9px 13px;font-size:13.5px;max-width:88%;margin-top:10px">연차는 입사일 기준 연 15일이며… 🤖</div>
+        <div style="border:1.5px solid rgba(45,63,99,.25);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--dim);margin-top:14px">메시지 입력…</div>
+      </div>
+    </div>
+    <div class="node st" data-step="1" data-tip="<b>API</b> — 프로그램끼리 대화하는 '규격 콘센트'. 정해진 주소로 요청을 보내면 정해진 형식으로 답이 옵니다. 전기 제품을 콘센트에 꽂듯, 내 코드에 남의 능력을 꽂는 것." style="left:560px;top:200px;width:210px;text-align:center;--nc:var(--violet)">
+      <h4 style="justify-content:center"><span class="big-ico">🔌</span>API</h4><p>요청 → 응답<br>규격 콘센트</p>
+    </div>
+    <div class="node st" data-step="2" data-tip="<b>LLM API</b> — claude·gemini 같은 AI 회사가 열어둔 콘센트. openrouter는 여러 AI를 한 콘센트로 묶어주는 중계 서비스." style="left:850px;top:30px;width:420px;--nc:var(--blue)">
+      <h4><span class="big-ico">🤖</span>AI (LLM)</h4><p>claude · gemini · openrouter…<br>질문을 보내면 답 문장이 돌아옴</p>
+    </div>
+    <div class="node st" data-step="3" data-tip="공공데이터포털·기상청·환율 등 — 국가와 기관이 열어둔 무료 API. RSS는 뉴스 최신 글을 규격으로 받아보는 오래된 API 형태." style="left:850px;top:230px;width:200px;--nc:var(--green)">
+      <h4><span class="big-ico">🏛️</span>공공데이터</h4><p>날씨·환율·통계</p>
+    </div>
+    <div class="node st" data-step="3" style="left:1070px;top:230px;width:200px;--nc:var(--green)" data-tip="<b>RSS</b> — 사이트의 새 글 목록을 규격으로 나눠주는 피드. 뉴스 모니터링 자동화의 단골 재료.">
+      <h4><span class="big-ico">📰</span>RSS</h4><p>뉴스·블로그 피드</p>
+    </div>
+    <div class="node st" data-step="4" data-tip="<b>API 키</b> — 콘센트를 쓸 자격을 증명하는 비밀번호. 사용량 요금이 이 키로 청구되므로, 남에게 보이는 HTML/JS에 넣으면 도용됩니다. 반드시 서버(백엔드)에 숨기세요." style="left:1300px;top:120px;width:250px;--nc:var(--red)">
+      <h4><span class="big-ico">🔑</span>API 키</h4><p>= 비밀번호이자 요금 청구서.<br><b>HTML에 넣으면 다 보임!</b><br>→ 서버(백엔드)에 보관</p>
+    </div>
+    <svg class="arrows">
+      <path class="arrow a-violet a-blue" data-step="1" d="M495 240 C 520 235, 530 233, 550 230"/>
+      <path class="arrow a-blue"  data-step="2" d="M775 220 C 810 190, 820 170, 845 140"/>
+      <path class="arrow a-green" data-step="3" d="M845 300 C 820 290, 800 280, 778 265"/>
+    </svg>
+    <div class="pk" id="pk4" style="--pc:var(--violet);offset-path:path('M495 240 C 560 230, 700 180, 845 120');left:0;top:0"></div>
+    <div class="banner bn-ok st" data-step="5" style="left:10px;top:600px;width:1540px">
+      ✨ 정리 — <b>내 HTML(프론트) + API 한 줄 = 챗봇·요약·자동화.</b> AI를 "만드는" 게 아니라 <b>"꽂는"</b> 겁니다. 단, 키는 백엔드에.
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── B5 에이전트 ─────────── -->
+<div class="board" id="b5" style="left:3470px;top:3280px;width:1680px;height:1080px;transform:rotate(-3deg);--bc:var(--blue);--tape:rgba(43,108,176,.3)">
+  <p class="bd-kicker">CHAPTER 5 · AI AGENT</p>
+  <h2 class="bd-title">에이전트 — 글만 잘 쓰던 녀석에게 <span style="color:var(--blue)">손발 달아주기</span></h2>
+  <p class="bd-sub">LLM 혼자는 "말"만 합니다. 도구를 하나씩 붙여 봅시다.</p>
+  <div class="diag" style="height:740px">
+    <div class="ring" data-step="5" style="left:120px;top:0px;width:1380px;height:660px"></div>
+    <div class="llm-face st" data-step="0" data-tip="<b>LLM</b>(대형 언어 모델) — 글을 아주 잘 읽고 잘 쓰는 프로그램. claude·gemini·GPT의 본체. 하지만 혼자서는 '문장 생성'만 할 수 있습니다." style="left:640px;top:210px;width:300px;height:300px">
+      <b>LLM</b><span>글 잘 읽고<br>잘 쓰는 녀석</span><span style="font-size:26px">👀 ✍️</span>
+    </div>
+    <div class="node st" data-step="1" data-tip="<b>웹 검색 도구</b> — 학습 시점 이후의 최신 정보를 실시간으로 가져오는 '눈'. 검색 API를 도구로 붙입니다." style="left:120px;top:40px;width:330px;--nc:var(--green)">
+      <h4><span class="big-ico">🔍</span>눈 — WEB 검색</h4><p>최신 정보를 직접 찾아 읽음</p>
+    </div>
+    <div class="node st" data-step="2" data-tip="<b>RAG</b> — 회사 문서를 잘게 쪼개(chunk) 숫자 벡터로 바꿔(embedding) 벡터DB에 넣어두고, 질문과 비슷한 조각을 찾아 LLM에게 건네는 '기억 서랍'." style="left:60px;top:420px;width:400px;--nc:var(--violet)">
+      <h4><span class="big-ico">🗄️</span>기억 — 문서·RAG</h4><p>사내 문서 → 벡터DB에 넣고 필요할 때 꺼내 읽힘</p>
+      <div class="minivec mono">"물을 마신 뒤 마이크를 켰다" → [-0.115, 0.604, 0.092, …]</div>
+    </div>
+    <div class="node st" data-step="3" data-tip="<b>MCP</b> — 외부 프로그램·API를 LLM에 꽂는 표준 멀티탭. 슬랙, 노션, 사내 시스템을 '도구'로 등록하면 LLM이 호출합니다." style="left:1180px;top:40px;width:340px;--nc:var(--orange)">
+      <h4><span class="big-ico">🔌</span>손 — MCP·외부 프로그램</h4><p>슬랙·노션·사내 API를 도구로 호출</p>
+    </div>
+    <div class="node st" data-step="4" data-tip="OS 실행 도구 — 파이썬 코드를 짜서 돌리고, bash/cmd 명령을 날리고, 엑셀을 조작. '생각'이 '실행'이 되는 지점." style="left:1200px;top:420px;width:330px;--nc:var(--orange)">
+      <h4><span class="big-ico">🦿</span>발 — OS 실행</h4><p>파이썬 · bash · 엑셀을 직접 실행</p>
+    </div>
+    <div class="node st" data-step="5" data-tip="<b>지침(시스템 프롬프트)</b> — '너는 우리 회사 경비 담당이야. 규정집 기준으로만 답해' 같은 역할 설명서. 콘텍스트 엔지니어링의 시작." style="left:640px;top:10px;width:300px;--nc:var(--green)">
+      <h4><span class="big-ico">📋</span>지침</h4><p>역할·규칙 설명서 장착</p>
+    </div>
+    <svg class="arrows">
+      <path class="arrow a-green"  data-step="1" d="M455 130 C 540 160, 580 190, 640 240"/>
+      <path class="arrow a-violet a-blue" data-step="2" d="M460 470 C 540 440, 580 420, 640 390"/>
+      <path class="arrow a-orange" data-step="3" d="M1175 140 C 1080 170, 1030 200, 945 245"/>
+      <path class="arrow a-orange" data-step="4" d="M1195 470 C 1100 440, 1040 420, 945 395"/>
+      <path class="arrow a-green"  data-step="5" d="M790 120 C 790 140, 790 160, 790 200"/>
+    </svg>
+    <div class="banner bn-ok st" data-step="5" style="left:220px;top:672px;width:1240px">
+      🤝 <b>정보를 "가져오는" 것을 넘어 도구를 "호출·실행"까지 하면 — 그게 에이전트</b>입니다.
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── B6 하네스 ─────────── -->
+<div class="board" id="b6" style="left:1650px;top:3420px;width:1640px;height:1030px;transform:rotate(4deg);--bc:var(--orange);--tape:rgba(221,122,31,.32)">
+  <p class="bd-kicker" style="color:var(--orange)">CHAPTER 6 · HARNESS</p>
+  <h2 class="bd-title">하네스 — <span style="color:var(--orange)">내 컴퓨터가 무대</span>가 된다</h2>
+  <p class="bd-sub">claude code를 켜는 순간 일어나는 일을 그려봅니다.</p>
+  <div class="diag" style="height:700px">
+    <div class="node st" data-step="2" data-tip="LLM 본체는 AI 회사의 클라우드에 있습니다. 인터넷(API)으로 내 컴퓨터의 하네스와 대화합니다." style="left:10px;top:120px;width:280px;--nc:var(--blue)">
+      <h4><span class="big-ico">☁️</span>LLM (클라우드)</h4><p>머리는 저 멀리 서버에</p>
+    </div>
+    <div class="node st" data-step="1" data-tip="<b>하네스</b> — LLM이 내 컴퓨터를 조작할 수 있게 하는 '조종석' 프로그램. LLM의 지시를 받아 명령을 실제로 실행하고 결과를 되돌려 줍니다." style="left:380px;top:60px;width:290px;height:400px;--nc:var(--orange)">
+      <h4><span class="big-ico">🎮</span>하네스 (조종석)</h4>
+      <p style="line-height:2" class="mono">claude code<br>cursor<br>codex<br>antigravity<br>openclaw<br>vscode</p>
+    </div>
+    <div class="win st" data-step="0" style="left:750px;top:20px;width:820px;height:560px;--wc:var(--ink)" data-tip="<b>런타임</b>(쉽게 말해 '무대') — 코드가 실제로 돌아가는 곳. 하네스를 쓰면 그 무대가 클라우드가 아니라 '내 컴퓨터'가 됩니다.">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">내 컴퓨터 (윈도우) = 무대(런타임)</span></div>
+      <div class="body" style="height:500px">
+        <div class="term st" data-step="3" style="left:14px;top:14px;width:380px;height:200px">
+          <p class="tline">&gt; <b>dir</b>  — 폴더 확인</p>
+          <p class="tline">&gt; <b>python report.py</b> 실행</p>
+          <p class="tline">&gt; 보고서 3건 생성 완료 ✔</p>
+        </div>
+        <div class="node st" data-step="3" style="left:430px;top:14px;width:170px;--nc:var(--green);position:absolute"><h4>🐍 파이썬</h4></div>
+        <div class="node st" data-step="4" style="left:620px;top:14px;width:170px;--nc:var(--green);position:absolute"><h4>📊 엑셀</h4></div>
+        <div class="node st" data-step="4" style="left:430px;top:120px;width:360px;--nc:var(--blue);position:absolute"><h4>🌐 브라우저</h4><p>사이트 열고 클릭까지 대신</p></div>
+        <div class="node st" data-step="0" style="left:14px;top:250px;width:776px;--nc:var(--dim);border-style:dashed;position:absolute;cursor:default">
+          <p style="font-size:14.5px">💡 <b>런타임 = 무대.</b> 유튜브 서버가 아니라 <b>내 방 컴퓨터</b>에서 코드가 돌아간다는 뜻입니다. 그래서 내 파일·내 엑셀·내 프로그램을 직접 만질 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+    <svg class="arrows">
+      <path class="arrow a-blue"   data-step="2" d="M295 180 C 330 175, 340 170, 370 160"/>
+      <path class="arrow a-orange" data-step="3" d="M675 140 C 710 130, 720 125, 745 120"/>
+      <path class="arrow a-orange" data-step="4" d="M675 280 C 780 320, 900 330, 1160 300"/>
+    </svg>
+    <div class="pk" id="pk6" style="--pc:var(--orange);offset-path:path('M295 180 C 400 150, 550 130, 745 110')"></div>
+    <div class="banner bn-ok st" data-step="5" style="left:10px;top:620px;width:1560px">
+      🧠 <b>LLM(머리) + 하네스(조종석) + 내 컴퓨터(무대)</b> — cmd·powershell을 날리고, 파이썬·JS를 짜서 돌리고, 브라우저를 조작하는 "내 자리의 AI 직원" 완성.
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── B7 폐쇄망 ─────────── -->
+<div class="board" id="b7" style="left:280px;top:2280px;width:1560px;height:1010px;transform:rotate(-4deg);--bc:var(--red);--tape:rgba(214,69,69,.28)">
+  <p class="bd-kicker" style="color:var(--red)">CHAPTER 7 · CLOSED NETWORK</p>
+  <h2 class="bd-title">폐쇄망 — 벽을 넘는 건 <span style="color:var(--red)">코드와 사람</span></h2>
+  <p class="bd-sub">회사망이 인터넷과 끊겨 있다면? 두 세계를 비교합니다.</p>
+  <div class="diag" style="height:680px">
+    <p class="st on" style="position:absolute;left:40px;top:0;font-size:19px;font-weight:800;color:var(--blue)">🌐 외부망 (인터넷 되는 세상)</p>
+    <p class="st on" style="position:absolute;left:900px;top:0;font-size:19px;font-weight:800;color:var(--red)">🔒 폐쇄망 (인터넷 끊긴 회사망)</p>
+    <div class="wall st" data-step="0" data-tip="<b>폐쇄망</b> — 보안을 위해 인터넷과 물리적으로 분리한 내부망. 외부 클라우드(LLM)와 통신 자체가 안 되므로, 하네스·에이전트도 접속 불가." style="left:700px;top:40px;height:600px"></div>
+    <div class="node st" data-step="0" style="left:20px;top:50px;width:280px;--nc:var(--blue)">
+      <h4><span class="big-ico">☁️</span>LLM · 클라우드</h4><p>claude · gemini…</p>
+    </div>
+    <div class="node st" data-step="1" style="left:330px;top:50px;width:280px;--nc:var(--orange)" data-tip="하네스는 클라우드의 LLM과 실시간 통신이 필요합니다. 폐쇄망에서는 접속이 차단되어 동작하지 않습니다.">
+      <h4><span class="big-ico">🎮</span>하네스·에이전트</h4><p>실시간 접속 필요</p>
+    </div>
+    <div class="xmark st" data-step="1" style="left:712px;top:110px">⛔</div>
+    <div class="node st" data-step="2" style="left:120px;top:260px;width:420px;--nc:var(--green)" data-tip="<b>바이브코딩</b> — 코드를 몰라도 말로 요구하며 LLM과 함께 프로그램을 완성하는 방식. 외부망에서 완성품(exe·스크립트)을 만든 뒤 보안 승인을 받아 반입합니다.">
+      <h4><span class="big-ico">📦</span>방법① 바이브코딩 → 완성품 반입</h4>
+      <p>밖에서 LLM과 프로그램을 완성 → USB·자료 반입 절차로 안에 들여놓기</p>
+    </div>
+    <div class="node st" data-step="3" style="left:120px;top:450px;width:420px;--nc:var(--violet)" data-tip="가장 단순한 방법 — 밖에서 LLM에게 코드를 받아 텍스트로 복사, 안의 컴퓨터 편집기에 붙여넣어 실행. 사람이 다리 역할을 합니다.">
+      <h4><span class="big-ico">📋</span>방법② 코드 받아 복붙</h4>
+      <p>LLM에게 코드 문장을 받음 → 사람이 복사해 안에서 붙여넣기</p>
+    </div>
+    <div class="win st" data-step="0" style="left:880px;top:180px;width:620px;height:400px;--wc:var(--red)">
+      <div class="bar"><i></i><i></i><i></i><span class="addr">사내 컴퓨터 (인터넷 없음)</span></div>
+      <div class="body" style="position:relative;height:340px">
+        <div class="node st" data-step="2" style="left:10px;top:10px;width:270px;--nc:var(--green);position:absolute"><h4>📦 반입된 프로그램</h4><p>더블클릭 실행 — LLM 없이 동작</p></div>
+        <div class="node st" data-step="3" style="left:300px;top:10px;width:280px;--nc:var(--violet);position:absolute"><h4>🐍 파이썬·엑셀에 붙여넣기</h4><p>받은 코드를 그대로 실행</p></div>
+        <div class="node st" data-step="0" style="left:10px;top:170px;width:570px;--nc:var(--dim);border-style:dashed;position:absolute;cursor:default">
+          <p style="font-size:14px">안에는 파이썬·엑셀·bash 같은 <b>실행 도구</b>는 있습니다. 없는 건 "머리(LLM)와의 연결"뿐.</p>
+        </div>
+      </div>
+    </div>
+    <svg class="arrows">
+      <path class="arrow a-red"   data-step="1" d="M615 120 C 660 120, 680 120, 705 120"/>
+      <path class="arrow a-green" data-step="2" d="M545 330 C 680 330, 780 300, 890 260"/>
+      <path class="arrow a-violet a-blue" data-step="3" d="M545 520 C 720 540, 900 480, 1180 420"/>
+    </svg>
+    <div class="banner bn-note st" data-step="4" style="left:20px;top:610px;width:1500px">
+      🧱 정리 — 폐쇄망에는 <b>프로그램(하네스)이 아니라 "코드"가 넘어가고, 그 다리는 "사람"</b>입니다. 그래서 폐쇄망일수록 바이브코딩·복붙 실행 역량이 무기가 됩니다.
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── 피날레: 여정 연결선 + 라벨 ─────────── -->
+<svg id="journeysvg"><path id="journeypath" d="M4000 1120 C 3000 1300, 1800 1300, 1510 1700 C 2600 1900, 3400 1700, 3910 1800 C 4900 1900, 5800 1400, 6310 1600 C 6900 2200, 6800 3000, 6610 3380 C 5900 3900, 5000 3800, 4310 3820 C 3600 4000, 3000 3900, 2470 3830 C 1700 3700, 1300 3300, 1120 2960"/></svg>
+<div class="maplabel" style="left:1310px;top:1130px">①<em></em>보이는 곳</div>
+<div class="maplabel" style="left:3700px;top:1220px">②<em></em>저장하는 곳</div>
+<div class="maplabel" style="left:6100px;top:1020px">③<em></em>배달하는 곳</div>
+<div class="maplabel" style="left:6450px;top:2790px">④<em></em>능력을 꽂는 곳</div>
+<div class="maplabel" style="left:4090px;top:3200px">⑤<em></em>손발 달린 AI</div>
+<div class="maplabel" style="left:2240px;top:3240px">⑥<em></em>내 자리의 AI</div>
+<div class="maplabel" style="left:850px;top:2200px">⑦<em></em>벽 너머로</div>
+<div id="finale-title">다섯 장이, 한 장이 됐습니다<small>프론트가 보여주고 · 백엔드가 지키고 · API가 능력을 꽂고 · 에이전트가 실행하고 · 사람이 벽을 넘습니다</small></div>
+
+</div></div><!-- /world /stage -->
+
+<!-- 고정 UI -->
+<div id="progressbar"></div>
+<div id="hud"><p class="hk">PROLOGUE</p><p class="ht">개념 지도</p></div>
+<a id="srcbtn" href="../explain/image.png" target="_blank" rel="noopener">원본 손그림 보기 ↗</a>
+<div id="caption"><span class="cno">0</span><span class="ctx">스크롤을 내리면 여행이 시작됩니다.</span></div>
+<div id="dots"></div>
+<div id="hint"><span></span>SCROLL</div>
+<div id="tip"></div>
+<div id="spacer"></div>
+
+<script>
+(function () {
+"use strict";
+const REDUCE = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+
+/* ─── 챕터 정의: 보드 / 카메라 / 캡션 ─── */
+const IMG = encodeURI("../explain/");
+const CH = [
+  { el:"#b0", kicker:"PROLOGUE", title:"개념 지도", color:"var(--blue)", rot:0, src:"image.png",
+    caps:["다섯 장의 손그림이면, 웹과 AI의 큰 그림이 잡힙니다.",
+          "\"HTML만 만들면 게시판도 되는 거 아니야?\" — 이 오해를 풀며 시작합니다.",
+          "스크롤로 이동하고, 궁금한 상자에 마우스를 올려 보세요. 오른쪽 점으로 언제든 점프!"] },
+  { el:"#b1", kicker:"CHAPTER 1", title:"프론트엔드", color:"var(--blue)", rot:-5, src:"image.png",
+    caps:["프론트엔드 = 브라우저에 '보이는' 모든 것. 무대의 앞면입니다.",
+          "HTML이 뼈대를 세웁니다 — 제목·글·버튼의 자리 잡기.",
+          "CSS가 옷을 입힙니다 — 방금 왼쪽 화면에 색이 칠해졌죠?",
+          "JavaScript가 움직임을 줍니다 — 버튼이 반응하기 시작!",
+          "하지만 '보이기'만 합니다. 저장할 곳이 없어요 — 백엔드로 갑시다."] },
+  { el:"#b2", kicker:"CHAPTER 2", title:"백엔드", color:"var(--orange)", rot:3, src:"image copy 3.png",
+    caps:["게시판에서 [저장]을 누르는 순간을 따라가 봅시다.",
+          "요청은 먼저 서버(문지기)에게 갑니다 — 비밀 키도 여기 보관.",
+          "서버가 DB(데이터 서랍장)에 글을 넣습니다 — 초록 줄이 새 글!",
+          "인증이 '누가 썼는지'를 확인합니다 — 로그인이 바로 이것.",
+          "저장된 글이 다른 사람 브라우저에도 나타납니다.",
+          "프론트=보여주기, 백엔드=받고·저장하고·지키기. 역할이 다릅니다."] },
+  { el:"#b3", kicker:"CHAPTER 3", title:"호스팅 · URL", color:"var(--green)", rot:-3, src:"image copy 3.png",
+    caps:["내 컴퓨터의 HTML은 나만 봅니다. 남에게 보여주려면?",
+          "호스팅 서버에 올리면 — URL(주소)이 생깁니다.",
+          "A도 B도 그 URL로 같은 화면을 받아봅니다. 여기까지가 호스팅.",
+          "그런데 글을 저장하려니… ✗ 백엔드가 없으면 안 됩니다.",
+          "호스팅은 '배달', 저장·로그인은 '백엔드'. URL이 생겨도 별개입니다."] },
+  { el:"#b4", kicker:"CHAPTER 4", title:"API × AI", color:"var(--violet)", rot:4, src:"image.png",
+    caps:["내가 만든 HTML 페이지가 있습니다. 여기에 AI를 붙이고 싶다면?",
+          "API는 '규격 콘센트' — 정해진 주소로 요청하면 정해진 형식으로 답이 옵니다.",
+          "콘센트에 claude·gemini를 꽂으면 — 내 페이지가 챗봇이 됩니다.",
+          "공공데이터·RSS도 같은 콘센트 방식 — 날씨·환율·뉴스가 재료로 들어옵니다.",
+          "단, API 키는 비밀번호! HTML에 쓰면 훔쳐 갑니다 — 서버(백엔드)에 숨기세요.",
+          "프론트 + API = 업무자동화의 시작. AI는 만드는 게 아니라 꽂는 겁니다."] },
+  { el:"#b5", kicker:"CHAPTER 5", title:"에이전트", color:"var(--blue)", rot:-3, src:"image copy.png",
+    caps:["LLM은 글을 잘 읽고 잘 쓰는 녀석 — 그런데 혼자서는 '말'만 합니다.",
+          "눈을 달아줍니다 — 웹 검색으로 최신 정보를 직접 찾아 읽습니다.",
+          "기억을 달아줍니다 — 문서를 벡터로 바꿔 서랍(벡터DB)에 넣고 꺼내 읽는 RAG.",
+          "손을 달아줍니다 — MCP로 슬랙·노션·외부 프로그램을 호출합니다.",
+          "발을 달아줍니다 — 파이썬·bash·엑셀을 직접 실행합니다.",
+          "지침까지 장착 — 정보를 가져오는 걸 넘어 '실행'까지 하면, 에이전트 완성."] },
+  { el:"#b6", kicker:"CHAPTER 6", title:"하네스", color:"var(--orange)", rot:4, src:"image copy 2.png",
+    caps:["먼저 무대 개념 — 런타임이란 '코드가 실제로 돌아가는 곳'입니다. 여기선 내 컴퓨터!",
+          "하네스는 조종석 — claude code·cursor·codex가 LLM과 내 컴퓨터를 잇습니다.",
+          "클라우드의 LLM(머리)이 API로 조종석에 접속하고 —",
+          "cmd·powershell을 날리고, 파이썬 코드를 짜서 그 자리에서 실행합니다.",
+          "엑셀을 고치고 브라우저를 조작합니다 — 전부 내 컴퓨터 위에서.",
+          "LLM(머리) + 하네스(조종석) + 내 컴퓨터(무대) = 내 자리의 AI 직원."] },
+  { el:"#b7", kicker:"CHAPTER 7", title:"폐쇄망", color:"var(--red)", rot:-4, src:"image copy 4.png",
+    caps:["왼쪽은 인터넷 되는 외부망, 오른쪽은 인터넷 끊긴 폐쇄망 — 가운데 방화벽.",
+          "하네스·에이전트는 클라우드 접속이 필수 — 벽에 막혀 못 들어갑니다 ⛔",
+          "방법① 밖에서 바이브코딩으로 프로그램을 '완성품'으로 만들어 반입 절차로 들여옵니다.",
+          "방법② 더 간단하게 — LLM에게 코드를 받아, 사람이 복붙해서 안에서 실행합니다.",
+          "벽을 넘는 건 프로그램이 아니라 코드, 다리는 사람. 그래서 복붙 실행 역량이 무기입니다."] },
+  { el:null, kicker:"FINALE", title:"전체 지도", color:"var(--ink)", rot:0, src:"image.png",
+    caps:["줌 아웃 — 일곱 장이 하나의 지도로 연결됩니다.",
+          "보이는 곳 → 저장하는 곳 → 배달 → 콘센트 → 손발 → 조종석 → 벽 너머. 이제 전체가 보입니다."] },
+];
+
+/* ─── 내비 점 ─── */
+const dotsNav = $("#dots");
+CH.forEach((c, i) => {
+  const a = document.createElement("a");
+  a.innerHTML = `<span>${c.kicker === "PROLOGUE" ? "홈" : c.kicker === "FINALE" ? "전체 지도" : (i + "장 · " + c.title)}</span>`;
+  a.addEventListener("click", () => scrollTo({ top: i * secPx() + 10, behavior: REDUCE ? "auto" : "smooth" }));
+  dotsNav.appendChild(a);
+});
+const dotEls = $$("#dots a");
+
+/* ─── 카메라 앵커 계산 ─── */
+const world = $("#world"), stage = $("#stage");
+const boards = CH.map(c => c.el ? $(c.el) : null);
+function anchors() {
+  const vw = innerWidth, vh = innerHeight;
+  return CH.map((c, i) => {
+    if (!c.el) { /* 피날레: 전체 보기 */
+      const s = Math.min(vw / 8100, vh / 5300) * 1.06;
+      return { x: 3950, y: 2560, s, rot: 0 };
+    }
+    const b = boards[i];
+    const bx = parseFloat(b.style.left), by = parseFloat(b.style.top);
+    const bw = parseFloat(b.style.width), bh = parseFloat(b.style.height);
+    const s = Math.min(vw / (bw + 130), vh / (bh + 190)) * (REDUCE ? 1 : .97);
+    return { x: bx + bw / 2, y: by + bh / 2 + 10, s, rot: -c.rot };
+  });
+}
+let A = anchors();
+const SEC_VH = 2.4;
+const secPx = () => innerHeight * SEC_VH;
+function measure() {
+  A = anchors();
+  $("#spacer").style.height = ((CH.length - 1) * SEC_VH * 100 + 100) + "vh";
+}
+measure();
+addEventListener("resize", measure);
+
+/* ─── 스텝/캡션 상태 ─── */
+const stepEls = CH.map((c, i) => c.el ? $$(".st,[data-step].arrow,.ring,.pk", boards[i]).filter(e => e.dataset.step !== undefined || e.classList.contains("st")) : []);
+/* data-step 붙은 모든 요소(보드별) */
+const stepped = CH.map((c, i) => c.el ? $$("[data-step]", boards[i]) : []);
+let capChapter = -1, capIdx = -1;
+
+function applySteps(active, stepP) {
+  CH.forEach((c, ci) => {
+    if (!c.el) return;
+    const n = c.caps.length;
+    const idx = ci < active ? 99 : ci > active ? -1 : Math.floor(stepP * n);
+    stepped[ci].forEach(el => {
+      const k = +el.dataset.step;
+      el.classList.toggle("on", k <= idx);
+    });
+    boards[ci].className = boards[ci].className.replace(/\bs\d+\b/g, "").trim();
+    for (let k = 0; k <= Math.min(idx, n - 1); k++) boards[ci].classList.add("s" + k);
+  });
+  /* 캡션 */
+  const c = CH[active];
+  const ci2 = clamp(Math.floor(stepP * c.caps.length), 0, c.caps.length - 1);
+  if (active !== capChapter || ci2 !== capIdx) {
+    capChapter = active; capIdx = ci2;
+    const ctx = $("#caption .ctx");
+    ctx.classList.add("fade");
+    setTimeout(() => { ctx.textContent = c.caps[ci2]; ctx.classList.remove("fade"); }, REDUCE ? 0 : 180);
+    $("#caption .cno").textContent = active === 0 ? "★" : active === CH.length - 1 ? "🗺" : active;
+    $("#caption .cno").style.background = c.color;
+    $("#hud .hk").textContent = c.kicker; $("#hud .hk").style.color = c.color;
+    $("#hud .ht").textContent = c.title;
+    $("#srcbtn").href = IMG + c.src;
+    dotEls.forEach((d, k) => d.classList.toggle("on", k === active));
+    document.body.className = (scrollY > 40 ? "scrolled " : "") + "ch" + active;
+  }
+}
+
+/* ─── 여정 경로(피날레) 길이 ─── */
+const jp = $("#journeypath");
+const jpLen = jp.getTotalLength();
+jp.style.strokeDasharray = "22 16";
+
+/* 화살표 길이 측정 */
+$$(".arrow").forEach(p => {
+  try { const L = p.getTotalLength() + 12; p.style.setProperty("--len", L); } catch (e) { }
+});
+
+/* ─── 메인 루프: 스크롤 → 카메라 ─── */
+let scrollY_ = scrollY;
+addEventListener("scroll", () => { scrollY_ = scrollY; }, { passive: true });
+const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+addEventListener("pointermove", e => {
+  mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5;
+}, { passive: true });
+
+const HOLD = .68;
+let cur = null, last = performance.now();
+
+function targetCam() {
+  const f = clamp(scrollY_ / secPx(), 0, CH.length - 1);
+  const i = Math.min(CH.length - 2, Math.floor(f));
+  const local = f - i;
+  let cam, active, stepP, travel = 0;
+  if (local <= HOLD || i === CH.length - 1) {
+    cam = { ...A[i] }; active = i; stepP = clamp(local / HOLD, 0, 1);
+    if (f >= CH.length - 1 - 1e-6) { active = CH.length - 1; cam = { ...A[CH.length - 1] }; stepP = 1; }
+  } else {
+    const t = ease((local - HOLD) / (1 - HOLD));
+    travel = Math.sin(t * Math.PI);
+    const a = A[i], b = A[i + 1];
+    cam = {
+      x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t),
+      s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), t)) * (1 - travel * .38),
+      rot: lerp(a.rot, b.rot, t)
+    };
+    active = t < .5 ? i : i + 1;
+    stepP = t < .5 ? 1 : 0;
+  }
+  /* 마지막 챕터(피날레) 스텝 = 마지막 구간 진행도 */
+  if (active === CH.length - 1) {
+    const lf = clamp((f - (CH.length - 2) - HOLD) / (1 - HOLD + 0.0001), 0, 1);
+    stepP = Math.max(stepP, lf);
+    jp.style.opacity = .15 + .45 * stepP;
+  } else jp.style.opacity = 0;
+  return { cam, active, stepP, travel };
+}
+
+(function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const { cam, active, stepP, travel } = targetCam();
+  if (!cur) cur = { ...cam, travel: 0 };
+  const k = REDUCE ? 1 : 1 - Math.pow(.002, dt);
+  cur.x = lerp(cur.x, cam.x, k); cur.y = lerp(cur.y, cam.y, k);
+  cur.s = Math.exp(lerp(Math.log(cur.s), Math.log(cam.s), k));
+  cur.rot = lerp(cur.rot, cam.rot, k);
+  cur.travel = lerp(cur.travel, travel, k);
+  mouse.sx = lerp(mouse.sx, mouse.x, .06); mouse.sy = lerp(mouse.sy, mouse.y, .06);
+
+  const cx = innerWidth / 2, cy = innerHeight / 2;
+  const rx = cur.travel * 7 - mouse.sy * 2.2, ry = mouse.sx * 2.6;
+  /* 저배율에서 8000px 레이어에 3D 회전을 걸면 GPU 래스터화가 실패(화면 백지)하므로 2D로 강등 */
+  const tilt = cur.s > 0.32 ? `rotateX(${rx}deg) rotateY(${ry}deg) ` : "";
+  world.style.transform =
+    `translate(${cx}px,${cy}px) ${tilt}rotate(${cur.rot}deg) scale(${cur.s}) translate(${-cur.x}px,${-cur.y}px)`;
+
+  applySteps(active, stepP);
+  $("#progressbar").style.width =
+    (clamp(scrollY_ / (document.documentElement.scrollHeight - innerHeight), 0, 1) * 100) + "%";
+  if (scrollY_ > 40 && !document.body.classList.contains("scrolled")) document.body.classList.add("scrolled");
+  if (scrollY_ <= 40) document.body.classList.remove("scrolled");
+})(performance.now());
+
+/* ─── 키보드 ─── */
+addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const f = Math.round(scrollY_ / secPx());
+  const n = clamp(f + (e.key === "ArrowRight" ? 1 : -1), 0, CH.length - 1);
+  scrollTo({ top: n * secPx() + 10, behavior: REDUCE ? "auto" : "smooth" });
+});
+
+/* ─── 툴팁 ─── */
+const tip = $("#tip");
+$$("[data-tip]").forEach(el => {
+  el.addEventListener("pointerenter", e => {
+    tip.innerHTML = el.dataset.tip;
+    tip.classList.add("show");
+  });
+  el.addEventListener("pointermove", e => {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = clamp(e.clientX - w / 2, 10, innerWidth - w - 10) + "px";
+    tip.style.top = (e.clientY - h - 22 < 10 ? e.clientY + 24 : e.clientY - h - 22) + "px";
+  });
+  el.addEventListener("pointerleave", () => tip.classList.remove("show"));
+});
+
+/* ─── 패킷 표시 제어 (스텝과 연동) ─── */
+setInterval(() => {
+  const p4 = $("#pk4"), p6 = $("#pk6");
+  if (p4) p4.classList.toggle("on", $("#b4").classList.contains("s2") && !REDUCE);
+  if (p6) p6.classList.toggle("on", $("#b6").classList.contains("s2") && !REDUCE);
+}, 500);
+
+/* ─── 로더 ─── */
+const done = () => setTimeout(() => $("#loader").classList.add("done"), 300);
+document.fonts && document.fonts.ready ? document.fonts.ready.then(done) : done();
+setTimeout(done, 2500);
+})();
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>
