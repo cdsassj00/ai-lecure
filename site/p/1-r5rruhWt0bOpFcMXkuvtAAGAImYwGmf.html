@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI·데이터기반행정 전문인재 양성과정 · 커리큘럼 페이지뷰</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;500;700&family=Pretendard&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf4e6; --paper-2:#f1e8d2; --paper-3:#e9dcc0;
+  --ink:#1f1810; --ink-soft:#3a2e20; --ink-mute:#6a5a44;
+  --dark:#2b2015; --dark-2:#1a1208; --dark-ink:#f5ecd6; --dark-mute:#c8b895;
+  --accent:#8a3d1f; --accent-warm:#c96238; --accent-soft:#e07a4a;
+  --line:#c8b898; --line-soft:#e5d9bf; --code-bg:#ede0c3;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#c9bfa8 0%,#b8ac92 100%);
+  min-height:100vh;font-family:'Inter','Pretendard','Noto Sans KR',sans-serif;
+  color:var(--ink-soft);font-size:10pt;line-height:1.7}
+
+/* ===== TOPBAR ===== */
+.topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;
+  background:rgba(43,32,21,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;align-items:center;gap:14px;padding:0 24px;
+  border-bottom:1px solid rgba(201,184,149,.25)}
+.topbar .brand{font-family:'Noto Serif KR',serif;font-weight:700;font-size:13pt;
+  color:var(--dark-ink);letter-spacing:-.2px}
+.topbar .brand-sub{font-family:'Inter',sans-serif;font-size:8.5pt;font-weight:500;
+  letter-spacing:2pt;text-transform:uppercase;color:var(--dark-mute);margin-left:4px}
+.topbar .spacer{flex:1}
+.topbar button{height:34px;padding:0 14px;border-radius:4px;cursor:pointer;
+  font:700 11.5px 'Inter',sans-serif;letter-spacing:1.4px;text-transform:uppercase;
+  border:1px solid rgba(245,236,214,.35);background:transparent;color:var(--dark-ink)}
+.topbar button:hover{background:rgba(245,236,214,.08)}
+.topbar .btn-edit.active{background:var(--accent-warm);border-color:var(--accent-warm);color:#fff}
+.topbar .btn-pdf{background:#111;color:#fff;border-color:#111}
+.topbar .btn-pdf:hover{background:#000}
+
+/* ===== PAGE STACK ===== */
+.stack{padding:84px 0 60px;display:flex;flex-direction:column;align-items:center;gap:16mm}
+.sheet{width:210mm;min-height:297mm;background:var(--paper);color:var(--ink-soft);
+  padding:20mm 18mm 24mm;position:relative;overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 56px rgba(0,0,0,.26),0 40px 100px rgba(0,0,0,.14)}
+.sheet::after{content:counter(pg,decimal-leading-zero) " / 10  ·  AI·데이터기반행정 전문인재 양성과정";
+  counter-increment:pg;
+  position:absolute;bottom:0;left:18mm;right:18mm;height:14mm;
+  font:700 7.5pt/1 'Inter',sans-serif;letter-spacing:2pt;
+  text-transform:uppercase;color:var(--ink-mute);
+  border-top:.3mm solid var(--line);padding-top:4mm;
+  display:flex;justify-content:space-between;align-items:flex-start}
+body{counter-reset:pg}
+.sheet.cover::after{display:none}
+body.edit-mode .sheet{box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 56px rgba(0,0,0,.26),
+  0 0 0 3px rgba(201,98,56,.25)}
+
+/* ===== COVER ===== */
+.sheet.cover{padding:0;background:var(--dark);color:var(--dark-ink);
+  display:flex;flex-direction:column;overflow:hidden}
+.sheet.cover::before{content:"";position:absolute;top:0;left:0;right:0;
+  height:5mm;background:var(--accent-warm);z-index:3}
+.pc-content{flex:1;padding:24mm 22mm 12mm;display:flex;flex-direction:column;
+  justify-content:space-between}
+.pc-top .pc-org-en{font-family:'Inter',sans-serif;font-size:8pt;letter-spacing:3pt;
+  text-transform:uppercase;color:var(--dark-mute);line-height:2}
+.pc-top .pc-org-en strong{display:block;color:var(--accent-soft);font-weight:700;
+  font-size:8.5pt;margin-bottom:3mm}
+.pc-center .pc-year{font-family:'Noto Serif KR',serif;font-weight:300;font-size:22pt;
+  color:var(--accent-soft);margin-bottom:4mm;letter-spacing:-.5pt}
+.pc-center .pc-title{font-family:'Noto Serif KR',serif;font-weight:700;font-size:36pt;
+  color:var(--dark-ink);line-height:1.18;letter-spacing:-1.2pt;margin:0 0 6mm}
+.pc-center .pc-rule{width:48mm;height:1.2mm;background:var(--accent-warm);margin:6mm 0}
+.pc-center .pc-doc-type{font-family:'Noto Serif KR',serif;font-weight:400;font-size:24pt;
+  color:var(--paper-2);margin-bottom:3mm}
+.pc-center .pc-subtitle{font-family:'Noto Serif KR',serif;font-weight:400;font-size:12pt;
+  color:var(--paper-2);line-height:1.7;max-width:130mm}
+.pc-bottom .pc-meta{display:grid;grid-template-columns:1fr 1fr 1fr;
+  border-top:.4mm solid rgba(245,236,214,.25);padding-top:6mm;gap:8mm}
+.pc-meta .m .ml{font:700 7pt/1 'Inter',sans-serif;letter-spacing:2.5pt;
+  text-transform:uppercase;color:var(--accent-soft);margin-bottom:3mm}
+.pc-meta .m .mv{font-family:'Noto Serif KR',serif;font-size:12pt;font-weight:500;
+  color:var(--dark-ink)}
+.pc-footer-strip{background:#fff;color:var(--dark);padding:9mm 22mm 11mm;
+  display:flex;justify-content:space-between;align-items:center;position:relative}
+.pc-footer-strip::before{content:"";position:absolute;top:0;left:0;right:0;
+  height:.8mm;background:var(--accent-warm)}
+.pc-fs-logo{height:11mm;width:auto;display:block;object-fit:contain}
+.pc-fs-meta{text-align:right;font:600 7.5pt/1.6 'Inter',sans-serif;
+  letter-spacing:1.8pt;color:var(--ink-mute);text-transform:uppercase;
+  max-width:80mm}
+
+/* ===== DOC TITLE PAGE ===== */
+.sheet.title-page{display:flex;flex-direction:column;justify-content:center;padding:30mm 24mm}
+.title-page .kicker{font:700 9pt/1 'Inter',sans-serif;letter-spacing:3.5pt;
+  text-transform:uppercase;color:var(--accent);margin-bottom:8mm}
+.title-page h1{font-family:'Noto Serif KR',serif;font-weight:700;font-size:28pt;
+  line-height:1.25;letter-spacing:-1pt;color:var(--ink);margin:0 0 10mm}
+.title-page .rule{width:40mm;height:.8mm;background:var(--accent-warm);margin-bottom:8mm}
+.title-page .lede{font-family:'Noto Serif KR',serif;font-weight:400;font-size:12pt;
+  font-style:italic;color:var(--ink-soft);margin-bottom:12mm;line-height:1.7}
+.title-page p{font-size:10pt;line-height:1.85;color:var(--ink-soft);
+  margin:3mm 0;text-align:justify}
+.title-page .callout{background:var(--paper-2);border-left:3pt solid var(--accent-warm);
+  padding:6mm 8mm;margin-top:10mm}
+.title-page .callout .label{font:700 7.5pt/1 'Inter',sans-serif;letter-spacing:2.5pt;
+  text-transform:uppercase;color:var(--accent);margin-bottom:3mm}
+.title-page .callout p{margin:2mm 0;font-size:9.5pt;color:var(--ink)}
+
+/* ===== SESSION SHEET ===== */
+.sheet.session{padding:0 0 24mm}
+.session h2{background:var(--dark);color:var(--dark-ink);padding:16mm 18mm 12mm;
+  margin:0;border-left:4pt solid var(--accent-warm);
+  font-family:'Noto Serif KR',serif;font-weight:700;font-size:17pt;line-height:1.3}
+.session h2 .num{display:block;font:700 7.5pt/1 'Inter',sans-serif;letter-spacing:3pt;
+  text-transform:uppercase;color:var(--accent-soft);margin-bottom:3mm}
+.session h2 .sub{display:block;font-family:'Pretendard',sans-serif;font-size:9.5pt;
+  font-weight:400;color:var(--dark-mute);margin-top:2.5mm;letter-spacing:-.1pt}
+.session-body{padding:10mm 18mm 0}
+.session-body p{font-size:10pt;line-height:1.8;color:var(--ink-soft);
+  margin:3mm 0;text-align:justify}
+.session-body h3{font-family:'Inter','Pretendard',sans-serif;font-weight:700;
+  font-size:11.5pt;color:var(--ink);margin:8mm 0 3mm;letter-spacing:-.2px;
+  padding-left:3mm;border-left:3pt solid var(--accent-warm);page-break-after:avoid}
+.session-body ul{margin:2mm 0 5mm;padding:0;list-style:none}
+.session-body ul li{position:relative;padding:1.5mm 0 1.5mm 7mm;font-size:9.8pt;
+  line-height:1.68;color:var(--ink-soft);border-bottom:.2mm dashed var(--line-soft)}
+.session-body ul li:last-child{border-bottom:none}
+.session-body ul li::before{content:"";position:absolute;left:2mm;top:4.2mm;
+  width:2mm;height:2mm;background:var(--accent-warm)}
+.session-body ul li b,.session-body ul li strong{color:var(--ink);font-weight:700}
+.callout{background:var(--paper-2);border-left:3pt solid var(--accent-warm);
+  padding:5mm 7mm;margin:6mm 0;page-break-inside:avoid}
+.callout .label{font:700 7.5pt/1 'Inter',sans-serif;letter-spacing:2.5pt;
+  text-transform:uppercase;color:var(--accent);margin-bottom:3mm}
+.callout p{margin:1mm 0;font-size:9.5pt;color:var(--ink);line-height:1.7}
+.dark-panel{background:var(--dark);color:var(--dark-ink);
+  border-left:4pt solid var(--accent-warm);padding:6mm 8mm;margin:6mm 0;
+  page-break-inside:avoid}
+.dark-panel .lbl{font:700 7.5pt/1 'Inter',sans-serif;letter-spacing:2.5pt;
+  text-transform:uppercase;color:var(--accent-soft);margin-bottom:3mm}
+.dark-panel p{margin:1mm 0;font-size:9.5pt;color:var(--dark-ink);line-height:1.7}
+code{background:var(--code-bg);padding:1pt 4pt;border-radius:2pt;
+  font:9pt 'JetBrains Mono',monospace;color:var(--ink)}
+
+/* ===== EDIT MODE ===== */
+[contenteditable="true"]{outline:2px dashed var(--accent-warm) !important;
+  outline-offset:3px !important;background:rgba(255,243,200,.95) !important;
+  color:var(--ink) !important;cursor:text !important;
+  caret-color:var(--accent-warm);border-radius:2px}
+[contenteditable="true"] *{color:var(--ink) !important}
+[contenteditable="true"]:focus{outline-style:solid !important;
+  outline-color:var(--accent) !important;background:rgba(255,236,170,.98) !important}
+/* 다크 영역의 편집 요소도 본문색으로 강제 (가독성) */
+.session h2[contenteditable="true"],
+.session h2[contenteditable="true"] .num,
+.session h2[contenteditable="true"] .sub,
+.dark-panel [contenteditable="true"],
+.dark-panel [contenteditable="true"] *{color:var(--ink) !important}
+body.edit-mode::after{content:"편집 모드 · 텍스트 클릭 수정 · 완료 후 [HTML 저장] 클릭";
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--dark);color:var(--dark-ink);padding:10px 20px;border-radius:24px;
+  font:700 11px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;
+  box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:100;pointer-events:none;
+  border:1px solid rgba(201,98,56,.5)}
+
+/* ===== PRINT ===== */
+@media print{
+  @page{size:A4 portrait;margin:16mm 15mm 18mm 15mm}
+  @page:first{margin:0}
+  html,body{background:#fff !important}
+  .topbar{display:none !important}
+  .stack{padding:0;gap:0}
+  .sheet{width:auto;min-height:auto;box-shadow:none !important;margin:0;padding:0 0 6mm;
+    page-break-after:always}
+  .sheet:last-child{page-break-after:auto}
+  .sheet.cover{margin:0;padding:0;min-height:297mm;page-break-after:always}
+  .sheet.cover::before{height:5mm}
+  .sheet.session{margin:0;padding:0 0 10mm;page-break-before:always}
+  .session h2{margin:0;padding:14mm 15mm 10mm;page-break-after:avoid}
+  .sheet.title-page{padding:30mm 15mm}
+  .session-body{padding:8mm 15mm 0}
+  .session-body ul li,.callout,.dark-panel,.course-head{page-break-inside:avoid}
+  .sheet::after{display:none}
+  [contenteditable]{outline:none !important;background:transparent !important}
+  body.edit-mode .sheet{box-shadow:none !important}
+  body.edit-mode::after{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">AI·데이터기반행정 전문인재 양성과정</div>
+  <div class="brand-sub">커리큘럼 · 페이지뷰</div>
+  <div class="spacer"></div>
+  <button class="btn-edit" onclick="toggleEditMode()">✎ 편집</button>
+  <button class="btn-save" onclick="saveEditedHTML()">⬇ HTML 저장</button>
+  <button class="btn-pdf" onclick="window.print()">⬇ PDF 저장</button>
+</div>
+
+<div class="stack">
+
+<!-- ===== COVER ===== -->
+<section class="sheet cover">
+  <div class="pc-content">
+    <div class="pc-top">
+      <div class="pc-org-en">
+        <strong>2026 CURRICULUM GUIDEBOOK</strong>
+        AI · Data-Driven Public Administration
+      </div>
+    </div>
+    <div class="pc-center">
+      <div class="pc-year">2026</div>
+      <h1 class="pc-title">AI · 데이터기반행정<br>전문인재 양성과정</h1>
+      <div class="pc-rule"></div>
+      <div class="pc-doc-type">커리큘럼 안내서</div>
+      <div class="pc-subtitle">기획하는 거점리더를 위한 8주 실전 여정의 전체 구성·학습 목표·산출물·운영 방식을 정리한 문서임.</div>
+    </div>
+    <div class="pc-bottom">
+      <div class="pc-meta">
+        <div class="m"><div class="ml">Track</div><div class="mv">Hub Leader</div></div>
+        <div class="m"><div class="ml">Sessions</div><div class="mv">8 회차</div></div>
+        <div class="m"><div class="ml">Hours</div><div class="mv">64 H</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pc-footer-strip">
+    <img class="pc-fs-logo" src="data:image/jpeg;base64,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" alt="행정안전부 · NIA 한국지능정보원">
+    <div class="pc-fs-meta">2026 AI·데이터기반행정 전문인재 양성과정 커리큘럼 안내서</div>
+  </div>
+</section>
+
+<!-- ===== TITLE PAGE ===== -->
+<section class="sheet title-page">
+  <div class="kicker">Program Overview · 2026</div>
+  <h1>기획하는 거점리더를 위한<br>8주 AI 실전 여정</h1>
+  <div class="rule"></div>
+  <div class="lede">Before the agent can build, the planner must imagine.</div>
+  <p>본 과정은 기술자를 양성하는 과정이 아님. 공공 현장의 <strong>거점리더</strong>, 즉 자기 부서의 문제를 가장 잘 이해하고 동료에게 AI 활용을 코칭·확산할 수 있는 인력을 양성함을 목적으로 함. 수강생은 REST API의 내부나 벡터 DB의 작동 원리를 파고들지 않음. 대신 "어떤 재료를 어떤 순서로 엮으면 이 문제가 풀릴까"를 아키텍처로 그릴 수 있는 역량을 체득함. 구현은 에이전트가 담당함.</p>
+  <p>전체 8회차는 세 개의 구간으로 구성됨. <strong>1~3회차</strong>는 AI 서비스 생태계를 재료 창고로 삼아 워크플로우를 기획하는 구간, <strong>4~5회차</strong>는 외부망 AI 어시스트로 코드를 받아 내부망에서 실행하는 공공 현실 기반의 바이브 코딩 구간, <strong>6~8회차</strong>는 에이전트 도구로 본격 개발에 들어가 RAG·웹서비스·API·MCP를 조합해 풀스택 서비스를 기획·구축하는 구간임.</p>
+  <div class="callout">
+    <div class="label">Design Philosophy</div>
+    <p>· 이론은 개념 수준까지만 다룸. 심층 기술은 에이전트가 담당함.</p>
+    <p>· 9가지 공공 구현 유형을 어시스트 버전과 에이전트 버전으로 두 차례 경험함.</p>
+    <p>· 모든 회차는 문제 제시 → 도구 조합 → 산출물 → 공유·축적 사이클로 종결됨.</p>
+    <p>· 수강생의 최종 목표는 비즈니스 모델 캔버스처럼 AI 아키텍처를 1장에 기획하는 역량임.</p>
+  </div>
+</section>
+
+<!-- ===== SESSION 1 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 01</span>AI 에이전트 시대의 개막과 공공 구현 지형도<span class="sub">공공 AI 거점리더의 기술 지형과 환경 세팅</span></h2>
+  <div class="session-body">
+    <p>과정의 출발점에서 수강생은 두 가지를 얻어야 함. 첫째는 현재 서 있는 기술적 위치에 대한 감각임. Bard·PaLM에서 시작해 GPT 시대를 거쳐 에이전트 시대로 넘어온 진화사를 한 호흡에 정리하고, MicroGPT를 뜯어보며 트랜스포머의 Q·K·V·멀티헤드 구조를 시각적으로 체감함. 프롬프트가 컨텍스트로, 컨텍스트가 하네스로 진화한 맥락도 같은 흐름에서 짚음. 심층 학습은 지양하며, 과정의 필요성을 납득시키는 것이 목적임.</p>
+    <p>둘째는 과정 종료 시점에 만들 수 있는 것에 대한 구체적 지도임. 공공 현장에 도입 가능한 '민첩한 AI' 9가지 구현 유형을 개괄 수준으로 제시하며, 각 유형이 어느 회차에서 어떻게 다뤄지는지 미리 인지하도록 구성함.</p>
+    <h3>이 회차에서 다루는 것</h3>
+    <ul>
+      <li>AI·NLP 트렌드 개괄 — Bard/PaLM → GPT → Agent 진화사</li>
+      <li>MicroGPT로 트랜스포머 개념 터치 (Q·K·V, 멀티헤드)</li>
+      <li>프롬프트의 진화 — 프롬프트 → 컨텍스트 → 하네스</li>
+      <li>프론티어 모델 지형도 (GPT / Claude / Gemini / Grok / 오픈소스)</li>
+      <li><b>공공 도입 9가지 구현 유형 개괄</b> — 이 과정에서 만들 수 있는 것</li>
+      <li>외부망/내부망 현실과 학습 전략</li>
+      <li>환경 세팅 — Git, GitHub, WSL, Vercel, Netlify, Node.js, Python, VS Code, <b>Power BI Desktop</b></li>
+      <li>공용 발굴 노트·아카이브 저장소 개설</li>
+      <li>수강생별 거점 미션 선언 — 현업 과제 1개와 목표 유형 지정</li>
+    </ul>
+    <div class="dark-panel">
+      <div class="lbl">9가지 공공 구현 유형</div>
+      <p>① AI가 준 파이썬 코드를 내부망에서 실행 · ② VBA 업무 자동화 + 로컬 sLLM · ③ 파이썬 + PyInstaller 독립 프로그램 · ④ Electron 앱 · ⑤ HTML+CSS+JS + CDN 로컬화 단일 파일 앱 · ⑥ Node.js 기반 로컬 툴 · ⑦ Ollama 기반 로컬 RAG · ⑧ 백엔드 결합 웹서비스 · ⑨ API/MCP 기반 풀스택 에이전트 서비스</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SESSION 2 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 02</span>프론티어 모델 심층 탐구와 AI 도구 생태계 50선<span class="sub">재료 창고를 가득 채우는 시간</span></h2>
+  <div class="session-body">
+    <p>거점리더의 무기는 보유 도구의 개수가 아니라 새 서비스 출현 시 당황하지 않는 적응력임. 본 회차는 해당 적응력을 체화하기 위해 두 층위로 구성됨. 앞 절반은 플래그십 모델의 숨은 킥을, 뒤 절반은 50개 AI 도구 사이트를 카테고리별로 훑는 투어임.</p>
+    <p>앞 절반에서는 ChatGPT·Claude·Gemini·Perplexity를 '남들이 잘 모르는 킥' 중심으로 파헤침. Grok·Z.AI 대안도 함께 다룸. DeepSeek·Qwen·MiniMax 등 중국 계열은 '이런 것이 존재함' 수준으로 사이트 접속만 체험하되 공공 데이터 업로드는 엄격 금지함. 이어서 Ollama·LM Studio·AnythingLLM·MSTY를 직접 설치해 한 번씩 구동해봄. 해당 경험은 5회차 VBA 엑셀 AI 함수와 7회차 Ollama RAG로 연결되는 복선임.</p>
+    <p>뒤 절반은 50개 사이트를 10개 카테고리로 투어함. 빠른 호흡으로 쏟아붓되 각 도구의 UI 공통 패턴을 관찰하게 함. '새 서비스 출현 시 5분 이내 파악 루틴'을 체크리스트로 도출하는 것이 본 회차의 실질 목표임.</p>
+    <h3>플래그십 · 오픈소스 모델 (Part A)</h3>
+    <ul>
+      <li><b>ChatGPT</b> — Projects, Custom GPTs, Canvas, o1/o3 추론, 메모리, Agent 모드</li>
+      <li><b>Claude</b> — Projects, Artifacts, Skills, Computer Use, 긴 컨텍스트, Styles</li>
+      <li><b>Gemini</b> — Deep Research, Canvas, Gem, Workspace 통합</li>
+      <li><b>Perplexity</b> — Spaces, Pages, Focus 모드, Labs</li>
+      <li><b>Grok · Z.AI</b> — 실시간 검색, GLM 계열 접근법</li>
+      <li><b>DeepSeek · Qwen · MiniMax</b> — 접속 체험 (데이터 업로드 금지)</li>
+      <li><b>로컬 모델 설치 체험</b> — Ollama, LM Studio, AnythingLLM, MSTY + Llama/Qwen/Gemma 소형 모델</li>
+    </ul>
+    <h3>AI 도구 생태계 50선 카테고리 투어 (Part B)</h3>
+    <ul>
+      <li>문서·슬라이드 생성 — Gamma, Genspark, Napkin, Tome, Beautiful.ai</li>
+      <li>이미지 생성 — Midjourney, Ideogram, Flux, Nano Banana, Recraft</li>
+      <li>이미지 편집·업스케일 — Magnific, Krea, Hikshield</li>
+      <li>영상 생성 — Runway, Kling, Sora, Pika, Hailuo</li>
+      <li>음성·음악 — ElevenLabs, Suno, Udio</li>
+      <li>음성→텍스트·회의록 — Whisper, Clova Note, Otter, Fireflies</li>
+      <li>번역·언어 — DeepL, Lilys AI</li>
+      <li>논문·학술 검색 — Elicit, Consensus, Scite, SciSpace, ResearchRabbit</li>
+      <li>검색·리서치 — Exa, Phind, Felo, Liner</li>
+      <li>데이터·분석 — Julius, Rows AI, Code Interpreter</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SESSION 3 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 03</span>메타 프롬프트 설계와 AI 서비스 워크플로우 오케스트레이션<span class="sub">프롬프트 기법을 외우지 않고 워크플로우를 조립함</span></h2>
+  <div class="session-body">
+    <p>본 회차 전반부는 메타 프롬프트임. 역할·맥락·제약·예시·검증 같은 전통 기법을 암기하는 방식이 아님. 생성 AI에게 '내 상황·목표·제약을 전달하니 최적 프롬프트를 설계해달라'고 요청해 프롬프트 자체를 AI에게 생성시키는 접근임. 생성된 프롬프트는 다른 모델에 교차 투입해 검증·개선함.</p>
+    <p>핵심은 프롬프트 공유 문화임. 수강생 20~40명이 각자 자주 쓰는 프롬프트 2개씩만 메타 프롬프트로 생성해 공용 저장소에 등록해도 80개 시드 라이브러리가 확보됨. 동료 프롬프트를 자기 부서 맥락에 맞게 변형·재사용하는 훈련, 실패 프롬프트도 실패 사유와 함께 공유하는 훈련이 거점리더 역할의 본질과 직결됨.</p>
+    <p>회차의 메인은 AI 서비스 워크플로우 오케스트레이션임. 본 단계에서는 에이전트 툴을 사용하지 않음. 2회차에서 채운 재료 창고 내의 AI 서비스들을 여러 개 연결해 하나의 과제를 해결하는 경험이 학습 목표임. 강사가 6가지 워크플로우 타입을 전부 시연한 후, 수강생은 그중 하나를 재현하거나 자기 현업 과제를 직접 조립함.</p>
+    <h3>메타 프롬프트 (Part A)</h3>
+    <ul>
+      <li>메타 프롬프트 개념 — 프롬프트를 AI에게 생성시키는 접근</li>
+      <li>교차 검증 — 생성된 프롬프트를 다른 모델에 투입해 개선</li>
+      <li>시스템 프롬프트 · 프로젝트 지침 · Custom GPT 지침 메타 생성</li>
+      <li><b>프롬프트 공유 활동</b> — 1인 2개 × 20~40명 = 80개 시드 라이브러리</li>
+      <li>거점리더의 부서 이식 가이드</li>
+    </ul>
+    <h3>AI 스마트 워크플로우 6가지 타입 (Part B)</h3>
+    <ul>
+      <li><b>문서 취합·변환</b> — HWP 30개 예산표 통합, PDF 100페이지 브리핑, 회의록 요약</li>
+      <li><b>데이터 분석·시각화</b> — CSV 10종 조인 분석, 공공 데이터 대시보드</li>
+      <li><b>문서 변환·재구성</b> — 엑셀→슬라이드 4경로 시연, 정책 문서→주민 안내문→카드뉴스</li>
+      <li><b>논문·리서치</b> — 논문 10편 메타 요약, 정책 벤치마킹, 주간 브리핑 자동화</li>
+      <li><b>이미지·콘텐츠 생성</b> — 보고서 인포그래픽, 캠페인 SNS 카드, 안내문 포스터</li>
+      <li><b>영상 콘텐츠</b> — 보고서→스크립트→TTS→영상 파이프라인</li>
+    </ul>
+    <div class="callout">
+      <div class="label">진행 방식</div>
+      <p>강사가 6개 워크플로우를 시연하며 사용 서비스 체인을 명시함. 수강생은 1개 재현 또는 자기 현업 과제 조립 후 결과물·서비스 체인을 공용 저장소에 등록함. 본 기록이 거점리더 배포용 워크플로우 레시피 라이브러리의 시드가 됨.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SESSION 4 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 04</span>어시스트 바이브 코딩 ① 데이터 시각화와 분석<span class="sub">외부망에서 코드를 수령해 내부망에서 실행함</span></h2>
+  <div class="session-body">
+    <p>공공 현장에서는 Claude Code·Cursor·Codex 등 에이전트 도구를 내부망에서 자유롭게 활용할 수 없음. 본 현실이 4·5회차의 구조를 결정함. 외부망에서 ChatGPT·Claude·Gemini의 어시스트로 코드를 수령하고, 해당 코드를 검증해 내부망에서 실행하는 루틴이 두 회차의 공통 토대임. 에러 발생 시 로그를 외부망으로 재투입해 수정을 받는 사이클을 체화함. 민감 데이터는 반드시 비식별화 후 질의함.</p>
+    <p>4회차는 해당 루틴 위에서 데이터 시각화와 분석을 다룸. 분량이 많아 강사가 수강생 수준과 관심에 따라 모듈을 선택해 진행하는 구조임. 파이썬 시각화, HTML/JS 시각화, Power BI + DAX, pandas 분석, scikit-learn 머신러닝 맛보기, 약 1시간의 딥러닝 맛보기까지 7개 모듈이 준비됨. 말미에는 .ipynb 분석 결과를 AI에 전달해 자연어 보고서로 변환하는 실습으로 종결함.</p>
+    <h3>외부망↔내부망 바이브 코딩 루틴 (Part A)</h3>
+    <ul>
+      <li>어시스트 선행 학습의 이유 — 공공 내부망 현실</li>
+      <li>AI 요구사항 전달법 — 데이터 구조·기대 출력·제약 명시</li>
+      <li>에러 로그 복붙 → 수정 요청 → 재실행 사이클</li>
+      <li>민감 데이터 비식별화 원칙</li>
+      <li>파이썬 가상환경·패키지·한글 폰트 점검</li>
+    </ul>
+    <h3>강사 선택 모듈 (Part B~H)</h3>
+    <ul>
+      <li><b>파이썬 시각화</b> — matplotlib, seaborn, plotly, 한글 폰트</li>
+      <li><b>HTML · JS 시각화</b> — Chart.js, ECharts, D3, CDN 로컬화 (유형 5 접점)</li>
+      <li><b>Power BI + DAX</b> — Power Query, 측정값, 공공 데이터 대시보드</li>
+      <li><b>pandas 데이터 분석</b> — 읽기·필터·그룹·조인·피벗, EDA</li>
+      <li><b>scikit-learn 머신러닝 맛보기</b> — 회귀·분류·비지도</li>
+      <li><b>딥러닝 맛보기 (약 1시간)</b> — MLP까지 or MicroGPT 심화</li>
+      <li><b>분석 보고서 자동화</b> — .ipynb → AI → 1페이지 브리핑</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SESSION 5 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 05</span>어시스트 바이브 코딩 ② 업무 자동화와 로컬 AI 연동<span class="sub">반복 업무를 체질로 축소하는 기술</span></h2>
+  <div class="session-body">
+    <p>5회차도 여전히 어시스트 모드임. 다만 주제가 업무 자동화로 전환됨. 파일 시스템 제어와 엑셀·PDF·메일 자동화에서 출발해, 공공 현장의 핵심 포맷인 HWP 자동화에 약 2시간을 할애함. pyhwpx·win32com을 통한 HWP OLE 제어, 30개 HWP에서 데이터를 일괄 추출해 통합 문서를 구성하는 실습이 포함됨.</p>
+    <p>본 회차의 하이라이트는 엑셀 AI 함수임. GPT for Sheets and Docs의 <code>=GPT()</code> 수준 함수를 VBA + Ollama로 완전 내부망에서 구동시킴. 2회차에서 설치한 Ollama가 로컬에서 구동 중이면 엑셀 셀에서 <code>=AI_SUMMARIZE(A1)</code>, <code>=AI_CLASSIFY(A1,"긍정/부정/중립")</code>, <code>=AI_EXTRACT(A1,"날짜")</code> 등의 함수를 직접 호출할 수 있게 됨. 외부 API 없이 완전히 부서 PC 내부에서 동작하는 AI 함수임. 이것이 9가지 유형 중 유형 2(VBA + 로컬 sLLM)의 핵심 실습임.</p>
+    <p>회차 말미에는 Node.js 맛보기로 유형 6의 감각을 열어두고, 4·5회차 어시스트 경험을 회고함. '어시스트만으로 어디까지 가능하고 어디서 막히는가'를 수강생이 정리하는 과정이 6회차 에이전트 진입의 자연스러운 브릿지로 작용함.</p>
+    <h3>파이썬 업무 자동화 (Part A)</h3>
+    <ul>
+      <li>파일 시스템 제어 — 폴더 순회·분류·이름 정리·백업</li>
+      <li>엑셀 자동화 — openpyxl, pandas, 다중 시트·피벗</li>
+      <li>PDF 자동화 — 병합·분할·추출·워터마크</li>
+      <li>메일 자동화 — smtplib, Outlook</li>
+      <li>웹 스크래핑 기초 — requests, BeautifulSoup</li>
+    </ul>
+    <h3>HWP 자동화 · 약 2시간 (Part B)</h3>
+    <ul>
+      <li>pyhwpx 기본 / win32com HWP OLE 제어</li>
+      <li>일괄 텍스트 추출·치환, HWP 30개 → 통합 데이터</li>
+      <li>HWP 양식 자동 채우기, 공공 문서 포맷 변환</li>
+    </ul>
+    <h3>엑셀 AI 함수 · VBA + Ollama 연동 (Part C)</h3>
+    <ul>
+      <li>VBA 래퍼 함수 작성 — Ollama API 호출</li>
+      <li><code>=AI_SUMMARIZE</code> · <code>=AI_CLASSIFY</code> · <code>=AI_EXTRACT</code> · <code>=AI_TRANSLATE</code> · <code>=AI_ASK</code></li>
+      <li>완전 내부망 동작 — 외부 API 미사용</li>
+      <li>공공 사례 — 민원 분류, 제목 요약, 카테고리 태깅</li>
+    </ul>
+    <h3>Node.js 맛보기 · 통합 과제 · 회고 (Part D~F)</h3>
+    <ul>
+      <li>Node.js 단일 파일 스크립트 (유형 6 맛보기)</li>
+      <li>수강생별 현업 반복 업무 1건 자동화</li>
+      <li>어시스트 한계 회고 → 6회차 에이전트 진입 브릿지</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SESSION 6 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 06</span>AI 에이전트 툴 마스터리와 에이전트 기반 개발 입문<span class="sub">기획서로 지시하면 에이전트가 구현함</span></h2>
+  <div class="session-body">
+    <p>6회차부터 관점이 전환됨. 지금까지는 AI에게 단건씩 질의하는 조수 모드였다면, 이제부터는 팀원에게 프로젝트를 통째로 위임하는 모드임. 본 차이를 수강생이 체감하는 것이 회차의 출발점임. 루프·도구 호출·자율 반복 같은 개념은 기술 용어 없이 '일하는 방식의 차이'로 설명함.</p>
+    <p>Claude Code, Antigravity, Codex CLI, Cursor, OpenCode 등 에이전트 도구를 한 바퀴 순회함. 설치하고 기본 명령을 체득하는 수준까지만 진행함. Rule, Skill, Sub-agent 등 확장 개념은 '존재 인지, 에이전트가 자율 활용' 수준으로만 터치함. 수강생의 역할은 각 도구의 성격 차이를 감각적으로 구분하는 것임.</p>
+    <p>후반부는 에이전트에게 지시하는 법을 다룸. 요구사항을 코드가 아닌 아키텍처로 그려 전달하는 법, 에이전트가 막혔을 때 단계 관점에서 확인하는 법, 결과물 검수 체크리스트를 체득함. 실습은 4·5회차에서 어시스트로 제작한 것을 에이전트로 재구현해 차이를 체감함.</p>
+    <h3>에이전트 도구 한 바퀴 (Part A~B)</h3>
+    <ul>
+      <li>어시스트 vs 에이전트 — 일하는 방식의 차이</li>
+      <li>Claude Code / Antigravity / Codex CLI / Cursor / OpenCode</li>
+      <li>슬래시 명령어 · Rule · Skill · Sub-agent 개념 감각</li>
+      <li>도구별 성격 차이, 상황별 선택 판단 프레임</li>
+    </ul>
+    <h3>에이전트에게 지시하는 법 (Part C)</h3>
+    <ul>
+      <li>요구사항을 아키텍처로 그려 전달</li>
+      <li>'데이터 → 처리 → 결과물' 흐름으로 진술</li>
+      <li>정체 구간에서 단계 관점으로 점검</li>
+      <li>결과물 검수 체크리스트 — 동작·정확·배포 가능성</li>
+    </ul>
+    <h3>에이전트로 첫 개발 · 유형 3·4·5 (Part D)</h3>
+    <ul>
+      <li><b>유형 3</b> — 파이썬 독립 프로그램 (tkinter/PyQt → PyInstaller)</li>
+      <li><b>유형 4</b> — Electron 앱 맛보기</li>
+      <li><b>유형 5</b> — HTML+CSS+JS 단일 파일 앱</li>
+      <li>4·5회차 어시스트 버전과 비교 — 동일 과제의 상이한 제작 방식 체감</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SESSION 7 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 07</span>RAG 파이프라인과 웹서비스 구축<span class="sub">재료로서의 RAG 감각 체득</span></h2>
+  <div class="session-body">
+    <p>RAG를 기술자 버전이 아니라 기획자 버전으로 이해하는 회차임. RAG는 '내 문서 창고를 AI가 탐색해 응답하게 하는 구조'이며, 파이프라인은 4단계로 기억함: 넣기·쪼개기·찾기·답하기. 문서를 넣고(파싱), 의미 단위로 자르고(청킹), 질문과 유사한 조각을 꺼내오고(벡터 검색), 해당 조각을 AI에게 전달해 답을 생성함. 리랭크·하이브리드·GraphRAG 같은 고급 기법은 '정확도 향상 옵션' 수준으로 명칭만 인지함.</p>
+    <p>실습은 에이전트에게 위임함. 'Ollama + 내 PDF 10개로 부서 Q&A 구성해달라'고 요청하고, 완성된 결과물에서 변경 지점별 출력 변화를 실험하는 방식임. 본 경험이 법령 RAG, 민원 매뉴얼 RAG, 회의록 RAG 등 공공 사례 기획으로 확장됨.</p>
+    <p>웹서비스도 재료로 이해함. 프론트(표시)·백엔드(처리)·저장소 3덩어리만 인지하면 충분함. FastAPI·Express 등 프레임워크 선택은 에이전트가 담당함. 수강생의 역할은 프론트+백엔드+RAG 결합을 아키텍처 그림으로 설계하고 에이전트에 구현을 위임하는 것임.</p>
+    <h3>RAG 파이프라인 — 4단계 (Part A)</h3>
+    <ul>
+      <li><b>넣기</b> — DeepSeek-OCR, 한컴 PDF 파서, LangChain 로더</li>
+      <li><b>쪼개기</b> — 의미 단위 청킹, 임베딩은 'AI가 이해하는 지문'</li>
+      <li><b>찾기</b> — 벡터 DB (Chroma, FAISS)로 유사 조각 검색</li>
+      <li><b>답하기</b> — 검색된 조각을 AI에 전달해 답 생성</li>
+      <li>고급 옵션 — 리랭크, 하이브리드, GraphRAG (명칭만)</li>
+    </ul>
+    <h3>에이전트로 RAG 구현 · 유형 7 (Part B)</h3>
+    <ul>
+      <li>Ollama 기반 로컬 RAG — 완전 내부망 동작</li>
+      <li>간단 RAG → 복잡 RAG 단계 확장</li>
+      <li>공공 사례 기획 — 법령 RAG, 민원 매뉴얼 RAG, 회의록 RAG</li>
+      <li>RAG 방식 연구논문 메타분석 과제</li>
+    </ul>
+    <h3>백엔드 결합 웹서비스 · 유형 8 (Part C)</h3>
+    <ul>
+      <li>웹서비스 3덩어리 — 프론트 + 백엔드 + 저장소</li>
+      <li>프론트+백엔드+RAG 결합 아키텍처 설계</li>
+      <li>에이전트 전담 구현</li>
+      <li>외부망 개발 → 내부망 이관 체크리스트</li>
+    </ul>
+    <h3>코드 기반 콘텐츠 자동화 (Part D)</h3>
+    <ul>
+      <li>Remotion 기반 데이터→영상 자동화</li>
+      <li>SVG 생성 자동화 — 데이터 → 차트/인포그래픽</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== SESSION 8 ===== -->
+<section class="sheet session">
+  <h2><span class="num">Session 08</span>API · MCP 기반 멀티 에이전트 아키텍처 기획 및 구축<span class="sub">조합의 끝, 기획자로 완성되는 회차</span></h2>
+  <div class="session-body">
+    <p>최종 회차는 아키텍처 기획자로 완성되는 자리임. API와 MCP를 인문학도의 언어로 이해하고, 그 위에서 비즈니스 모델 캔버스와 같은 방식으로 AI 아키텍처를 1장에 설계하는 워크숍이 본 회차의 하이라이트임.</p>
+    <p>API는 '타인이 구축한 기능을 호출해 사용하는 창구'임. 구성 원리는 단순함 — 질의 송신 시 응답 수신. 수강생이 인지해야 할 상식은 세 가지 — 키는 비밀번호이므로 노출 금지, 유료인 경우가 많으므로 쿼터·요금 주의, 간헐적 실패이므로 재시도 필요. REST·헤더·JSON 등 용어는 에이전트가 전담 처리함.</p>
+    <p>MCP는 '에이전트가 외부 도구를 연결하는 표준 콘센트'로 이해함. 기존 MCP 서버 카탈로그를 재료 목록처럼 순회하고, 에이전트에 MCP를 연결하는 작업은 설정 1회 수준으로 시연함. MCP 서버 직접 제작도 에이전트에게 위임하면 됨.</p>
+    <p>이 모든 기반 위에서 AI 아키텍처 캔버스 워크숍이 진행됨. 트리거·재료·처리·시스템 프롬프트·산출물·배포 6칸에 각자의 거점 미션을 1장으로 설계함. 최종 발표는 1회차에 선언한 거점 미션이 어떻게 현실화되었는지 연결하는 자리임.</p>
+    <h3>API를 인문학도의 언어로 (Part A)</h3>
+    <ul>
+      <li>API = 타인이 구축한 기능을 호출해 사용하는 창구</li>
+      <li>상식 3종 — 키 보안, 쿼터·요금, 재시도</li>
+      <li>REST·헤더·JSON은 에이전트가 전담</li>
+      <li>수강생의 실질 질문 — '이 서비스에 API가 존재하는가?'</li>
+    </ul>
+    <h3>공공 API 카탈로그 투어 (Part B)</h3>
+    <ul>
+      <li>OpenWeather · SerpAPI · 국가법령정보 · 기상청 API 허브 · 공공데이터포털 · 행정안전부 표준 API</li>
+      <li>각 API를 재료 카드로 정리 — 제공 데이터 / 활용 영역</li>
+      <li>수강생별 '쓸만한 API 1건 발굴' 공유</li>
+    </ul>
+    <h3>MCP를 인문학도의 언어로 (Part C)</h3>
+    <ul>
+      <li>MCP = 에이전트가 외부 도구를 연결하는 표준 콘센트</li>
+      <li>기존 MCP 서버 카탈로그 투어</li>
+      <li>에이전트에 MCP 연결 — 설정 1회 시연</li>
+      <li>MCP 서버 직접 제작 — 에이전트 위임</li>
+    </ul>
+    <div class="dark-panel">
+      <div class="lbl">AI 아키텍처 캔버스 워크숍</div>
+      <p>비즈니스 모델 캔버스처럼 6칸으로 AI 아키텍처를 1장에 설계함. <b>트리거</b>(무엇이 시작시키나) · <b>재료</b>(어떤 데이터·API·문서·모델) · <b>처리</b>(어떤 순서로 엮나) · <b>시스템 프롬프트</b>(AI에게 무엇을 지시하나) · <b>산출물</b>(최종 결과 형태) · <b>배포</b>(누가 어떻게 사용하나).</p>
+    </div>
+    <h3>워크숍 · 구현 · 최종 발표 (Part D~F)</h3>
+    <ul>
+      <li>강사 시연 — 날씨 API + 재해 API + AI → 주민 안내 문자 → 엑셀 저장</li>
+      <li>강사 시연 — 법령 API + 부서 RAG + AI → 정책 영향 브리핑 슬라이드</li>
+      <li>수강생 워크숍 — 1회차 거점 미션을 캔버스 1장으로, 동료 리뷰, 에이전트 구현</li>
+      <li>단일 에이전트 vs 멀티 에이전트 선택 (기획 관점)</li>
+      <li>멀티 에이전트 7가지 유형을 '조합 패턴 카드'로</li>
+      <li><b>거점리더 최종 발표</b> — 1회차 미션 ↔ 8회차 산출물 연결</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<script>
+var EDITABLE_TAGS={P:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,TD:1,TH:1,LI:1,
+  SPAN:1,STRONG:1,EM:1,SMALL:1,DIV:1,B:1};
+function isInExcludedArea(el){
+  while(el){
+    if(el.classList && (el.classList.contains('topbar')||el.classList.contains('pc-footer-strip'))) return true;
+    el=el.parentElement;
+  }
+  return false;
+}
+document.addEventListener('dblclick',function(e){
+  var el=e.target;
+  if(!el||!EDITABLE_TAGS[el.tagName])return;
+  if(isInExcludedArea(el))return;
+  if(el.getAttribute('contenteditable')==='true')return;
+  el.setAttribute('contenteditable','true');el.focus();
+  function endEdit(){el.setAttribute('contenteditable','false');}
+  el.addEventListener('blur',endEdit,{once:true});
+  el.addEventListener('keydown',function(ev){if(ev.key==='Escape')el.blur();});
+});
+window.toggleEditMode=function(){
+  var on=document.body.classList.toggle('edit-mode');
+  document.querySelectorAll(
+    '.session h2,.session h2 .num,.session h2 .sub,'+
+    '.session-body p,.session-body h3,.session-body li,'+
+    '.callout .label,.callout p,'+
+    '.dark-panel .lbl,.dark-panel p,'+
+    '.title-page p,.title-page h1,.title-page .lede,.title-page .kicker,'+
+    '.pc-title,.pc-doc-type,.pc-subtitle,.pc-year,'+
+    '.pc-meta .ml,.pc-meta .mv,.pc-fs-meta'
+  ).forEach(function(el){
+    el.setAttribute('contenteditable',on?'true':'false');
+  });
+  document.querySelector('.btn-edit').classList.toggle('active',on);
+};
+window.saveEditedHTML=function(){
+  document.querySelectorAll('[contenteditable="true"]').forEach(function(el){
+    el.setAttribute('contenteditable','false');
+  });
+  document.body.classList.remove('edit-mode');
+  document.querySelector('.btn-edit').classList.remove('active');
+  var html='<!doctype html>\n'+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  a.download='AI데이터기반행정 전문인재 양성과정_'+new Date().toISOString().slice(0,10)+'.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+};
+</script>
+
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+</html>

@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SHEETS://VERSE — 구글 스프레드시트 × 생성형 AI 3D 실무 교안</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+/* ═══════════════ SHEETS://VERSE — 3D 교안 스타일 ═══════════════ */
+:root {
+    --bg: #070b14;
+    --bg2: #0b1120;
+    --ink: #eaf1fb;
+    --mut: #8fa3c0;
+    --faint: #5b6b84;
+    --green: #3ecf8e;
+    --blue: #5b8dd9;
+    --amber: #f5b942;
+    --coral: #ff6b5e;
+    --violet: #a78bfa;
+    --cyan: #4fd8e8;
+    --card: rgba(16, 24, 44, .72);
+    --line: rgba(120, 150, 200, .16);
+    --mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: rgba(62, 207, 142, .35)
+}
+
+::-webkit-scrollbar {
+    width: 10px
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg)
+}
+
+::-webkit-scrollbar-thumb {
+    background: #223254;
+    border-radius: 5px
+}
+
+/* ── 3D 배경 캔버스 ── */
+#bg3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(4, 6, 12, .72) 100%)
+}
+
+header,
+section,
+footer,
+main {
+    position: relative;
+    z-index: 2
+}
+
+/* ── 로더 ── */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    transition: opacity .7s ease, visibility .7s
+}
+
+#loader.off {
+    opacity: 0;
+    visibility: hidden
+}
+
+.ld-cell {
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--green);
+    border-radius: 8px;
+    position: relative;
+    animation: cellspin 1.6s cubic-bezier(.65, .05, .36, 1) infinite
+}
+
+.ld-cell::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    border-radius: 4px;
+    opacity: .85
+}
+
+@keyframes cellspin {
+    0% {
+        transform: rotateX(0) rotateY(0)
+    }
+
+    50% {
+        transform: rotateX(180deg) rotateY(0)
+    }
+
+    100% {
+        transform: rotateX(180deg) rotateY(180deg)
+    }
+}
+
+.ld-txt {
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: .28em;
+    font-size: 15px
+}
+
+.ld-txt span {
+    color: var(--mut);
+    font-weight: 400;
+    letter-spacing: .12em;
+    font-size: 12px
+}
+
+.ld-bar {
+    width: 220px;
+    height: 3px;
+    background: #16203a;
+    border-radius: 3px;
+    overflow: hidden
+}
+
+.ld-bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    transition: width .3s
+}
+
+.ld-formula {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--faint)
+}
+
+/* ── HUD ── */
+.progressbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    background: rgba(20, 30, 55, .6)
+}
+
+.progressbar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--cyan), var(--violet));
+    box-shadow: 0 0 12px rgba(62, 207, 142, .6)
+}
+
+#dotnav {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 13px
+}
+
+#dotnav a {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--faint);
+    display: block;
+    position: relative;
+    transition: .25s
+}
+
+#dotnav a.on {
+    border-color: var(--green);
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(62, 207, 142, .8)
+}
+
+#dotnav a::after {
+    content: attr(data-lb);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--ink);
+    background: rgba(10, 16, 30, .9);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s
+}
+
+#dotnav a:hover::after {
+    opacity: 1
+}
+
+.hud-coord {
+    position: fixed;
+    left: 22px;
+    bottom: 18px;
+    z-index: 60;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    color: var(--faint)
+}
+
+@media(max-width:760px) {
+
+    #dotnav,
+    .hud-coord {
+        display: none
+    }
+}
+
+/* ── HERO ── */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 24px
+}
+
+.hero-inner {
+    max-width: 960px
+}
+
+.hero-kick {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: var(--green);
+    border: 1px solid rgba(62, 207, 142, .35);
+    background: rgba(62, 207, 142, .07);
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 34px
+}
+
+.hk-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: blink 1.4s infinite
+}
+
+@keyframes blink {
+    50% {
+        opacity: .2
+    }
+}
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 30px
+}
+
+.ht-line {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center
+}
+
+.ht-line i {
+    font-style: normal;
+    font-weight: 900;
+    font-size: clamp(44px, 7.6vw, 96px);
+    letter-spacing: -.03em;
+    line-height: 1.02;
+    background: linear-gradient(180deg, #fff 30%, #9db8dd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 30px rgba(20, 40, 90, .55))
+}
+
+.ht-line i.ai {
+    background: linear-gradient(120deg, var(--green), var(--cyan) 55%, var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.ht-x {
+    font-size: clamp(22px, 3vw, 34px);
+    color: var(--faint);
+    font-weight: 300;
+    margin: 2px 0
+}
+
+.hero-sub {
+    font-size: clamp(14px, 1.6vw, 17.5px);
+    line-height: 1.85;
+    color: var(--mut);
+    font-weight: 400
+}
+
+.hero-sub b {
+    color: var(--cyan);
+    font-weight: 700
+}
+
+.hero-stats {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin: 38px 0 40px;
+    flex-wrap: wrap
+}
+
+.hs {
+    min-width: 110px;
+    padding: 14px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    transform-style: preserve-3d
+}
+
+.hs b {
+    display: block;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--ink)
+}
+
+.hs span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .22em;
+    color: var(--faint)
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #061018;
+    font-weight: 800;
+    font-size: 15px;
+    background: linear-gradient(120deg, var(--green), var(--cyan));
+    padding: 15px 34px;
+    border-radius: 40px;
+    box-shadow: 0 10px 34px -8px rgba(62, 207, 142, .55);
+    transition: transform .25s, box-shadow .25s
+}
+
+.hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 44px -8px rgba(62, 207, 142, .75)
+}
+
+.hero-cta svg {
+    animation: bob 1.6s ease-in-out infinite
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(4px)
+    }
+}
+
+.hero-scrollhint {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 40px;
+    border: 1.5px solid var(--faint);
+    border-radius: 14px
+}
+
+.hero-scrollhint span {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 3px;
+    height: 8px;
+    margin-left: -1.5px;
+    border-radius: 3px;
+    background: var(--green);
+    animation: wheel 1.8s infinite
+}
+
+@keyframes wheel {
+    0% {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    70% {
+        opacity: 0;
+        transform: translateY(14px)
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+/* ── 섹션 공통 ── */
+.sec {
+    padding: 130px 24px;
+    max-width: 1240px;
+    margin: 0 auto
+}
+
+.sec-head {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative
+}
+
+.sec-no {
+    font-family: var(--mono);
+    font-size: clamp(72px, 11vw, 150px);
+    font-weight: 700;
+    line-height: .9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(120, 160, 220, .22);
+    user-select: none;
+    margin-bottom: -12px
+}
+
+.sec-head h2 {
+    font-size: clamp(28px, 4.4vw, 48px);
+    font-weight: 900;
+    letter-spacing: -.02em
+}
+
+.sec-head h2 em {
+    font-style: normal;
+    color: var(--green)
+}
+
+.sec-head p {
+    margin-top: 14px;
+    color: var(--mut);
+    font-size: 15px;
+    line-height: 1.7
+}
+
+/* ── 로드맵 카드 ── */
+.rm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 22px;
+    perspective: 1200px
+}
+
+.rm-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px 26px 26px;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: border-color .3s, box-shadow .3s
+}
+
+.rm-card:hover {
+    border-color: var(--c);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7)
+}
+
+.rm-c {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--c)
+}
+
+.rm-card::before {
+    content: '';
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--c), transparent 70%);
+    opacity: .1;
+    top: -70px;
+    right: -70px;
+    pointer-events: none
+}
+
+.rm-no {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c);
+    letter-spacing: .18em;
+    margin-bottom: 14px
+}
+
+.rm-card h3 {
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.32;
+    margin-bottom: 12px;
+    transform: translateZ(30px)
+}
+
+.rm-card p {
+    font-size: 13px;
+    color: var(--mut);
+    line-height: 1.75;
+    transform: translateZ(18px)
+}
+
+.rm-range {
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--c);
+    letter-spacing: .12em;
+    transform: translateZ(24px)
+}
+
+.rm-note {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--mut)
+}
+
+.pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green);
+    border: 1px solid rgba(62, 207, 142, .4);
+    border-radius: 20px;
+    padding: 3px 12px;
+    margin-right: 6px;
+    background: rgba(62, 207, 142, .08)
+}
+
+/* ── PART 섹션 ── */
+.part {
+    padding: 120px 24px 40px;
+    max-width: 1240px;
+    margin: 0 auto
+}
+
+.part-banner {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    margin-bottom: 56px;
+    flex-wrap: wrap
+}
+
+.part-bignum {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(90px, 15vw, 190px);
+    line-height: .8;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--pc);
+    opacity: .85;
+    user-select: none;
+    filter: drop-shadow(0 0 26px color-mix(in srgb, var(--pc) 40%, transparent))
+}
+
+.part-binfo {
+    padding-bottom: 10px
+}
+
+.part-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .2em;
+    color: var(--pc);
+    border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent);
+    border-radius: 6px;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+    background: color-mix(in srgb, var(--pc) 8%, transparent)
+}
+
+.part-binfo h2 {
+    font-size: clamp(28px, 4.4vw, 46px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.15
+}
+
+.part-binfo p {
+    margin-top: 10px;
+    color: var(--mut);
+    font-size: 15px;
+    max-width: 560px;
+    line-height: 1.7
+}
+
+/* ── 슬라이드 카드 ── */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 24px;
+    perspective: 1400px;
+    padding-bottom: 80px
+}
+
+.card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 24px;
+    backdrop-filter: blur(12px);
+    transform-style: preserve-3d;
+    transition: border-color .3s, box-shadow .3s;
+    overflow: hidden
+}
+
+.card:hover {
+    border-color: color-mix(in srgb, var(--pc) 55%, transparent);
+    box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .8)
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(420px 200px at var(--mx, 50%) var(--my, 0%), rgba(120, 170, 255, .09), transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none
+}
+
+.card:hover::after {
+    opacity: 1
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    transform: translateZ(28px)
+}
+
+.card-no {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #061018;
+    background: var(--pc);
+    border-radius: 6px;
+    padding: 4px 9px;
+    letter-spacing: .06em
+}
+
+.card-lb {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    color: var(--faint);
+    text-transform: uppercase
+}
+
+.card h3 {
+    font-size: 19.5px;
+    font-weight: 900;
+    line-height: 1.36;
+    margin-bottom: 10px;
+    transform: translateZ(34px);
+    letter-spacing: -.01em
+}
+
+.card .sub {
+    font-size: 13px;
+    color: var(--mut);
+    line-height: 1.72;
+    margin-bottom: 16px;
+    transform: translateZ(20px)
+}
+
+.card ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    transform: translateZ(16px)
+}
+
+.card ul li {
+    position: relative;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #c6d4ea;
+    padding-left: 17px
+}
+
+.card ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--pc);
+    font-size: 11px;
+    top: 2px
+}
+
+.card ul li b {
+    color: var(--ink)
+}
+
+.card code,
+.card .code {
+    font-family: var(--mono)
+}
+
+.card .codeblock {
+    margin-top: 16px;
+    background: rgba(5, 9, 18, .85);
+    border: 1px solid rgba(90, 130, 190, .22);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transform: translateZ(22px);
+    overflow-x: auto
+}
+
+.card .codeblock .cb-t {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--faint);
+    margin-bottom: 8px;
+    text-transform: uppercase
+}
+
+.card .codeblock pre {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.75;
+    color: #9fe8c6;
+    white-space: pre;
+    word-break: normal
+}
+
+.card .codeblock pre .fn {
+    color: #7cc4ff;
+    font-weight: 700
+}
+
+.card .codeblock pre .cm {
+    color: #5b6b84;
+    font-style: italic
+}
+
+.card .card-foot {
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--faint);
+    letter-spacing: .1em;
+    transform: translateZ(14px)
+}
+
+/* ── 함수 갤럭시 ── */
+.gx-stage {
+    position: relative;
+    height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px
+}
+
+.gx-core {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(62, 207, 142, .5), rgba(20, 40, 80, .15) 60%, transparent 75%);
+    filter: blur(2px);
+    animation: corepulse 4s ease-in-out infinite
+}
+
+@keyframes corepulse {
+    50% {
+        transform: scale(1.18);
+        opacity: .75
+    }
+}
+
+#gxSphere {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    cursor: grab
+}
+
+#gxSphere:active {
+    cursor: grabbing
+}
+
+.gx-word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-family: var(--mono);
+    font-weight: 700;
+    white-space: nowrap;
+    transform-style: preserve-3d;
+    user-select: none;
+    transition: color .3s;
+    will-change: transform, opacity
+}
+
+.gx-word:hover {
+    color: #fff !important;
+    text-shadow: 0 0 14px currentColor
+}
+
+/* ── 체크리스트 ── */
+.ck-list {
+    display: grid;
+    gap: 12px;
+    max-width: 820px;
+    margin: 0 auto
+}
+
+.ck-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 17px 20px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: .3s
+}
+
+.ck-item:hover {
+    border-color: rgba(62, 207, 142, .4);
+    transform: translateX(6px)
+}
+
+.ck-box {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--faint);
+    border-radius: 7px;
+    position: relative;
+    transition: .3s
+}
+
+.ck-item.done .ck-box {
+    border-color: var(--green);
+    background: var(--green)
+}
+
+.ck-box::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #061018;
+    opacity: 0;
+    transform: scale(.4);
+    transition: .25s
+}
+
+.ck-item.done .ck-box::after {
+    opacity: 1;
+    transform: scale(1)
+}
+
+.ck-tx {
+    flex: 1;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #c6d4ea;
+    transition: .3s
+}
+
+.ck-item.done .ck-tx {
+    color: var(--faint);
+    text-decoration: line-through
+}
+
+.ck-tx code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cyan);
+    background: rgba(79, 216, 232, .08);
+    padding: 1px 6px;
+    border-radius: 5px
+}
+
+.ck-ref {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--faint);
+    letter-spacing: .08em
+}
+
+.ck-done {
+    text-align: center;
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green);
+    letter-spacing: .16em
+}
+
+/* ── 파이프라인 ── */
+.pl-flow {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    perspective: 1000px
+}
+
+.pl-node {
+    flex: 1 1 150px;
+    max-width: 190px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transform-style: preserve-3d;
+    transition: border-color .3s
+}
+
+.pl-node:hover {
+    border-color: var(--cyan)
+}
+
+.pl-node b {
+    display: block;
+    font-size: 14.5px;
+    margin-bottom: 8px;
+    color: var(--cyan);
+    transform: translateZ(22px)
+}
+
+.pl-node p {
+    font-size: 12px;
+    color: var(--mut);
+    line-height: 1.65;
+    transform: translateZ(14px)
+}
+
+.pl-node span {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--faint);
+    transform: translateZ(18px)
+}
+
+.pl-link {
+    align-self: center;
+    width: 26px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    flex: none;
+    position: relative
+}
+
+.pl-link::after {
+    content: '▸';
+    position: absolute;
+    right: -4px;
+    top: -9px;
+    color: var(--cyan);
+    font-size: 12px
+}
+
+.pl-note {
+    margin-top: 38px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--mut)
+}
+
+.pl-note b {
+    color: var(--green)
+}
+
+/* ── 푸터 ── */
+footer {
+    text-align: center;
+    padding: 90px 24px 70px;
+    border-top: 1px solid var(--line)
+}
+
+.f-title {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: .3em;
+    margin-bottom: 14px;
+    background: linear-gradient(120deg, var(--green), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+footer p {
+    color: var(--mut);
+    font-size: 13.5px;
+    line-height: 1.8
+}
+
+footer .f-sub {
+    color: var(--faint);
+    font-size: 12px;
+    margin-top: 6px
+}
+
+/* ── 등장 애니메이션 기본 상태 ── */
+.rv {
+    opacity: 0;
+    transform: translateY(46px)
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .rv {
+        opacity: 1;
+        transform: none
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- ═══════ LOADER ═══════ -->
+    <div id="loader">
+        <div class="ld-cell"></div>
+        <div class="ld-txt">SHEETS://VERSE <span>부팅 중</span></div>
+        <div class="ld-bar"><i id="ldFill"></i></div>
+        <div class="ld-formula" id="ldFormula">=IMPORTRANGE("교안", "A1:K501")</div>
+    </div>
+
+    <!-- ═══════ 3D BACKGROUND ═══════ -->
+    <canvas id="bg3d"></canvas>
+    <div class="vignette"></div>
+
+    <!-- ═══════ HUD ═══════ -->
+    <div class="progressbar"><i id="pgFill"></i></div>
+    <nav id="dotnav" aria-label="섹션 이동"></nav>
+    <div class="hud-coord" id="hudCoord">CELL A1 · SHEET 1/8</div>
+
+    <!-- ═══════ HERO ═══════ -->
+    <header class="hero" id="top">
+        <div class="hero-inner">
+            <div class="hero-kick"><span class="hk-dot"></span>2026 실무 교육 · 4시간 완성 · 50장 분량</div>
+            <h1 class="hero-title">
+                <span class="ht-line"><i>구글</i><i>스프레드시트</i></span>
+                <span class="ht-x">×</span>
+                <span class="ht-line"><i class="ai">생성형</i><i class="ai">AI</i></span>
+            </h1>
+            <p class="hero-sub">협업 기반 · 구글 전용 함수 · Gemini와 =AI() · 피벗과 Looker Studio · 확장 프로그램 · Apps Script 자동화<br>
+                스프레드시트의 기능 전체를 <b>3D 공간에 펼쳐 놓은</b> 실습 교안</p>
+            <div class="hero-stats">
+                <div class="hs"><b>7</b><span>PARTS</span></div>
+                <div class="hs"><b>25+</b><span>FUNCTIONS</span></div>
+                <div class="hs"><b>50</b><span>SLIDES</span></div>
+                <div class="hs"><b>4h</b><span>HANDS-ON</span></div>
+            </div>
+            <a class="hero-cta" href="#roadmap">
+                <span>탐험 시작</span>
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path d="M12 4v14m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+        <div class="hero-scrollhint"><span></span></div>
+    </header>
+
+    <!-- ═══════ ROADMAP ═══════ -->
+    <section class="sec" id="roadmap">
+        <div class="sec-head">
+            <div class="sec-no">00</div>
+            <h2>4시간 전체 <em>로드맵</em></h2>
+            <p>세션 4개 · 50분 진행 + 10분 실습 · 협업 기반 → 함수 → AI·시각화 → 자동화 순서</p>
+        </div>
+        <div class="rm-grid">
+            <div class="rm-card tilt" data-goto="#part1">
+                <div class="rm-c" style="--c:#5b8dd9"></div>
+                <div class="rm-no">S1</div>
+                <h3>협업 기반<br>+ 입력·서식</h3>
+                <p>엑셀과의 구조 차이 · 공유·권한 · 동시편집·댓글 · 버전 기록 · 필터 보기 · 데이터 확인 · 스마트칩 · 조건부 서식 · 표·타임라인</p>
+                <div class="rm-range">04–14장</div>
+            </div>
+            <div class="rm-card tilt" data-goto="#part3">
+                <div class="rm-c" style="--c:#3ecf8e"></div>
+                <div class="rm-no">S2</div>
+                <h3>구글 전용<br>함수</h3>
+                <p>ARRAYFORMULA · QUERY · IMPORTRANGE · FILTER·SORT·UNIQUE · REGEX 3형제 · IMPORT 4형제 · LAMBDA 계열 · 조합 레시피
+                </p>
+                <div class="rm-range">15–26장</div>
+            </div>
+            <div class="rm-card tilt" data-goto="#part4">
+                <div class="rm-c" style="--c:#f5b942"></div>
+                <div class="rm-no">S3</div>
+                <h3>AI +<br>시각화</h3>
+                <p>Gemini 사이드 패널 · =AI() 함수 · ChatGPT·Claude 프롬프트 · 검증 수칙 · 피벗 · 차트·슬라이서 · SPARKLINE · Looker Studio</p>
+                <div class="rm-range">27–37장</div>
+            </div>
+            <div class="rm-card tilt" data-goto="#part6">
+                <div class="rm-c" style="--c:#ff6b5e"></div>
+                <div class="rm-no">S4</div>
+                <h3>확장 +<br>자동화</h3>
+                <p>마켓플레이스 부가기능 · Apps Script(맞춤 함수·트리거·Gmail 연동·웹앱) · AI로 코드 작성 · 통합 시나리오 · 체크리스트</p>
+                <div class="rm-range">38–50장</div>
+            </div>
+        </div>
+        <div class="rm-note">
+            <span class="pill">준비</span> 크롬 브라우저 + 구글 계정 &nbsp;·&nbsp;
+            <span class="pill">실습</span> 배포 URL → 파일 › 사본 만들기 → 사본에서 실습
+        </div>
+    </section>
+
+    <!-- ═══════ PARTS (rendered by JS) ═══════ -->
+    <main id="parts"></main>
+
+    <!-- ═══════ FUNCTION GALAXY ═══════ -->
+    <section class="sec" id="galaxy">
+        <div class="sec-head">
+            <div class="sec-no">Ω</div>
+            <h2>함수 <em>갤럭시</em></h2>
+            <p>오늘 다루는 함수 25+개가 하나의 성운으로 — 드래그해서 돌려보세요</p>
+        </div>
+        <div class="gx-stage">
+            <div class="gx-core"></div>
+            <div id="gxSphere"></div>
+        </div>
+    </section>
+
+    <!-- ═══════ FINALE / CHECKLIST ═══════ -->
+    <section class="sec" id="finale">
+        <div class="sec-head">
+            <div class="sec-no">50</div>
+            <h2>내일 시트 열면 하는 <em>10가지</em></h2>
+            <p>전부 오늘 실습한 그대로 · 하나에 10분을 넘지 않습니다</p>
+        </div>
+        <div class="ck-list" id="ckList"></div>
+        <div class="ck-done" id="ckDone">0 / 10 완료</div>
+    </section>
+
+    <!-- ═══════ PIPELINE ═══════ -->
+    <section class="sec" id="pipeline">
+        <div class="sec-head">
+            <div class="sec-no">49</div>
+            <h2>통합 시나리오 — <em>파이프라인 완성</em></h2>
+            <p>문의 접수부터 월요일 보고까지, 사람 손이 닿는 곳은 예외 처리뿐입니다</p>
+        </div>
+        <div class="pl-flow">
+            <div class="pl-node tilt"><b>01 · 접수</b>
+                <p>구글 폼 응답 → 시트 자동 축적</p><span>17 · 45장</span>
+            </div>
+            <div class="pl-link"></div>
+            <div class="pl-node tilt"><b>02 · 정제</b>
+                <p>데이터 확인 + ARRAYFORMULA 파생</p><span>09 · 13 · 17장</span>
+            </div>
+            <div class="pl-link"></div>
+            <div class="pl-node tilt"><b>03 · 분류</b>
+                <p>=AI() 문의 유형 자동 태깅</p><span>29 · 40장</span>
+            </div>
+            <div class="pl-link"></div>
+            <div class="pl-node tilt"><b>04 · 집계</b>
+                <p>QUERY 카테고리·주간 요약</p><span>19 · 26장</span>
+            </div>
+            <div class="pl-link"></div>
+            <div class="pl-node tilt"><b>05 · 배포</b>
+                <p>Looker Studio URL · 예약 PDF</p><span>36 · 37장</span>
+            </div>
+            <div class="pl-link"></div>
+            <div class="pl-node tilt"><b>06 · 알림</b>
+                <p>Apps Script 월 09시 요약 메일</p><span>45 · 46 · 48장</span>
+            </div>
+        </div>
+        <div class="pl-note"><b>구축 반나절</b> · 운영 시 주간 취합 시간 0 — 남는 일은 예외 응대와 판단</div>
+    </section>
+
+    <footer>
+        <div class="f-title">SHEETS://VERSE</div>
+        <p>구글 스프레드시트 × 생성형 AI 실무 완전판 — 3D 인터랙티브 교안</p>
+        <p class="f-sub">CDSA 한국데이터사이언티스트협회 · 신성진</p>
+    </footer>
+
+    <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+/* ══════════ SHEETS://VERSE — 교안 데이터 (50장 → 7 PART) ══════════ */
+
+const PARTS = [
+    {
+        id: 'part1', num: '01', color: '#5b8dd9', tag: 'PART 1 · 협업 기반',
+        title: '협업 기반 — 엑셀과 구조가 다른 지점',
+        desc: '파일이 아니라 URL. 주고받기가 아니라 동시 편집. 구글 시트의 협업 뼈대를 먼저 세웁니다.',
+        slides: [
+            {
+                no: '03', title: '엑셀과 구글 시트 — 구조가 다른 지점 5가지',
+                sub: '기능 대부분은 겹칩니다. 갈라지는 지점 5가지 위에서 오늘 과정 전체가 진행됩니다.',
+                points: [
+                    '<b>저장</b> — .xlsx 파일 vs 클라우드 URL 하나, 입력 즉시 자동 저장',
+                    '<b>협업</b> — 메일 왕복 "최종_진짜최종" vs 같은 URL에서 동시 편집',
+                    '<b>이력</b> — 덮어쓰기 vs 전체 버전 기록 + 셀 단위 수정 기록',
+                    '<b>확장</b> — VBA(내 PC) vs Apps Script(클라우드, Gmail·캘린더 연동)',
+                    '<b>AI</b> — Copilot 별도 구독 vs Gemini 사이드 패널 + =AI() 내장',
+                    '<b>오프라인</b> — 크롬 오프라인 설정 시 편집 가능, 재접속 시 자동 동기화'
+                ]
+            },
+            {
+                no: '05', title: '공유와 권한 — 사고의 90%는 여기서 막습니다',
+                sub: '공유 버튼 하나에 권한 3단계 × 링크 범위 3단계. 조합을 정확히 알고 배포합니다.',
+                points: [
+                    '<b>뷰어</b> — 보기만. 외부 보고용',
+                    '<b>댓글 작성자</b> — 의견은 받되 데이터 보호, 외부 협력사 기본값',
+                    '<b>편집자</b> — 모든 수정 가능, 같은 팀 실무자만',
+                    '링크 범위 — 제한됨(기본) · 조직 내 링크 · 링크 소유자 전체(<b>외부 유출 경로 1위</b>)',
+                    '시트·범위 보호 — 수식 열·원본 탭 잠금 / 뷰어 다운로드·복사 차단'
+                ]
+            },
+            {
+                no: '06', title: '동시 편집과 댓글 — 메일 왕복을 시트 안으로',
+                sub: '셀에 댓글을 달고, @로 사람을 지정하고, 할당해서 종결까지 시트 안에서 처리합니다.',
+                points: [
+                    '흐름 — 셀 선택 → 댓글(Ctrl+Alt+M) → <b>@멘션</b> → 할당 → ✓ 완료',
+                    '실시간 커서 — 접속자 색상 커서, 아바타 클릭 시 해당 위치로 이동',
+                    '<b>할당</b> — 담당자가 명시되고 작업 목록으로 집계',
+                    '전체 댓글함 — 미해결 댓글 필터, 회의 전 잔여 이슈 점검',
+                    '메모(Shift+F2)는 정적 주석 — 협의가 필요하면 반드시 댓글'
+                ]
+            },
+            {
+                no: '07', title: '버전 기록 — "누가 언제 뭘 바꿨나"가 전부 남습니다',
+                sub: '"다른 이름으로 저장"이 필요 없습니다. 파일 전체 복원과 셀 이력을 나눠서 씁니다.',
+                points: [
+                    '전체 버전 기록 — Ctrl+Alt+Shift+H, 시점별 스냅숏 색상 표시',
+                    '버전 이름 지정 — "경영 보고 제출본" 같은 마일스톤 고정',
+                    '복원해도 이후 기록은 보존 — 복원 자체도 기록됨',
+                    '<b>셀 수정 기록</b> — 셀 우클릭, "이 숫자 누가 바꿨어?"의 정답',
+                    '주의 — 복원은 파일 전체 단위. 특정 시트만 살리려면 복사·붙여넣기'
+                ]
+            },
+            {
+                no: '08', title: '필터 vs 필터 보기 — 공유 시트에서 싸우지 않는 법',
+                sub: '기본 필터는 모든 사람의 화면을 바꿉니다. 공유 시트에서는 나만 보는 가상 뷰를 씁니다.',
+                points: [
+                    '기본 필터 — 정렬·숨김이 <b>전원에게 적용</b>, 혼자 쓰는 시트용',
+                    '<b>필터 보기</b> — 나에게만 보이는 가상 뷰, 원본·타인 화면 불변',
+                    '이름 저장·재사용 — "서울·30만 이상" 같은 조건을 뷰로 고정',
+                    'URL 공유 — 이 상태의 링크 하나로 동료도 같은 뷰로 진입'
+                ]
+            },
+            {
+                no: '09', title: '데이터 확인 — 입력을 규칙으로 통제합니다',
+                sub: '"서울/서울시/seoul"이 섞이면 뒤의 모든 집계가 깨집니다. 입력 단계에서 규칙으로 막습니다.',
+                points: [
+                    '드롭다운 — 상태 열: 대기·진행·완료·보류, 색상 칩으로',
+                    '범위 참조 드롭다운 — 명단 시트 참조, 수정 시 자동 반영',
+                    '체크박스 — TRUE/FALSE로 집계 가능한 완료 플래그',
+                    '날짜·숫자 조건 — 납기일 오늘 이후만, 수량 1~999',
+                    '거부 vs 경고 — 원천 차단은 거부, 예외 허용은 경고'
+                ],
+                code: {
+                    t: '맞춤 수식 예시 — 데이터 확인 › 맞춤 수식', lines: [
+                        '=COUNTIF(A:A,A1)=1   // 주문번호 중복 입력 차단'
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        id: 'part2', num: '02', color: '#4fd8e8', tag: 'PART 2 · 입력과 서식',
+        title: '입력과 서식 — 클릭 두 번의 구조화',
+        desc: '스마트칩으로 객체를 넣고, 조건부 서식으로 상태를 색으로 보이게 하고, 표와 타임라인으로 구조를 잡습니다.',
+        slides: [
+            {
+                no: '11', title: '스마트칩 — 셀에 @ 하나로 사람·파일·일정을',
+                sub: '셀에 @를 입력하면 텍스트가 아니라 "살아 있는 객체"가 들어갑니다.',
+                points: [
+                    '<b>사람 칩</b> — @이름 → 프로필 카드: 메일·일정·메시지 바로 실행',
+                    '<b>파일 칩</b> — @파일명 → 문서 미리보기 + 클릭 열기',
+                    '일정·장소 칩 — 회의 시간 확인, 지도 미리보기',
+                    '평점 칩 ★1~5, 타이머 칩, URL 칩, 드롭다운 칩',
+                    '실무 조합 — 작업명 + 담당(사람) + 산출물(파일) + 상태(드롭다운) = 시트 한 장이 팀 포털'
+                ]
+            },
+            {
+                no: '12', title: '조건부 서식 ① — 상태가 색으로 먼저 보이게',
+                sub: '숫자를 읽기 전에 색이 먼저 말하게 합니다. 값이 바뀔 때마다 색이 따라 바뀝니다.',
+                points: [
+                    '텍스트 포함 — 상태 "취소" 행 빨간 배경',
+                    '보다 큼/작음 — 고액 주문 강조 · 사이 — 중간 구간 별도 색',
+                    '날짜 기준 — 최근 7일 주문만 하이라이트',
+                    '비어 있음 — 누락 입력 노란색, 마감 전 점검',
+                    '<b>색상 스케일</b> — 열 전체가 히트맵, 매출 분포가 한눈에'
+                ]
+            },
+            {
+                no: '13', title: '조건부 서식 ② — 맞춤 수식으로 "행 전체" 강조',
+                sub: '실무의 진짜 요구는 셀이 아니라 행입니다. 맞춤 수식 + $ 고정 하나로 끝납니다.',
+                points: [
+                    '적용 범위 A2:J501 + 맞춤 수식 — 행 전체 강조',
+                    '열만 $로 고정하는 것이 핵심 — 행은 상대 참조로',
+                    '우선순위 — 규칙은 위에서 아래로, 위 규칙이 우선'
+                ],
+                code: {
+                    t: '행 전체 강조 — 적용 범위 A2:J501', lines: [
+                        '=$K2="취소됨"   // K열이 취소됨이면 그 행 전체 강조'
+                    ]
+                }
+            },
+            {
+                no: '14', title: '표 변환과 타임라인 — 클릭 두 번의 구조화',
+                sub: '범위를 "표"로 선언하면 서식·필터·유형이 자동으로 잡히고, 날짜 열로 타임라인이 생성됩니다.',
+                points: [
+                    '서식 › 표로 변환 — 교차 색상·헤더 고정·열 유형·필터 자동',
+                    '<b>그룹화 보기</b> — 상태별·담당별 접이식 전환',
+                    '표 이름 참조 — 수식에서 주문표[총매출]처럼 사용',
+                    '삽입 › 타임라인 — 시작일·종료일 열 매핑으로 간트 뷰',
+                    '일·주·월·분기 확대 전환, 카드 클릭 시 원본 행과 양방향 연결'
+                ]
+            }
+        ]
+    },
+    {
+        id: 'part3', num: '03', color: '#3ecf8e', tag: 'PART 3 · 구글 전용 함수',
+        title: '구글 전용 함수 — 25개의 지형도',
+        desc: 'ARRAYFORMULA부터 LAMBDA까지. 엑셀에 없는 함수들이 시트의 처리량을 바꿉니다. 실습 스키마: 주문 A1:K501.',
+        slides: [
+            {
+                no: '16', title: '함수 지형도 — 오늘 다룰 25개',
+                sub: '영역 8개로 나눠서 갑니다. 모든 예시는 주문 스키마(A1:K501)로 통일합니다.',
+                points: [
+                    '배열 확장 — ARRAYFORMULA · 질의 — QUERY',
+                    '시트 연결 — IMPORTRANGE · 동적 추출 — FILTER·SORT·SORTN·UNIQUE·FLATTEN',
+                    '텍스트 패턴 — SPLIT·TEXTJOIN·REGEX 3형제',
+                    '웹 수집 — IMPORT 4형제 · 구글 서비스 — FINANCE·TRANSLATE·IMAGE',
+                    '최신 배열 — LET·LAMBDA·MAP·BYROW·REDUCE·SCAN'
+                ]
+            },
+            {
+                no: '17', title: 'ARRAYFORMULA — 한 셀로 열 전체를 계산',
+                sub: '500행 드래그 복사는 오늘로 끝. 수식 하나가 배열 전체에 적용되고 새 행에 자동으로 따라갑니다.',
+                points: [
+                    'L2 한 셀만 입력 → 500행이 한 번에 계산',
+                    '새 주문이 추가되면 수식이 자동 확장',
+                    'IF·IFS와 조합해 빈 행 처리까지 자동화'
+                ],
+                code: {
+                    t: 'L열에 검증금액(단가×수량) 만들기', lines: [
+                        '=ARRAYFORMULA(F2:F501*G2:G501)   // 500행이 한 번에'
+                    ]
+                }
+            },
+            {
+                no: '18', title: 'QUERY ① — 시트에 SQL을 씁니다',
+                sub: 'select · where · order by · limit 네 개면 시작됩니다.',
+                points: [
+                    '함수 하나로 "서울 주문 중 매출 상위 10건" 추출',
+                    '문자열 조건은 작은따옴표 — I=\'서울\'',
+                    '세 번째 인수 1 = 헤더 1행'
+                ],
+                code: {
+                    t: '기본형 — 새 탭 A1에 입력', lines: [
+                        '=QUERY(주문!A1:K501,',
+                        '  "select D, H where I=\'서울\' order by H desc limit 10", 1)'
+                    ]
+                }
+            },
+            {
+                no: '19', title: 'QUERY ② — group by와 pivot으로 집계 보고서',
+                sub: '합계·건수·교차표를 수식 한 줄로. 수식이라 다른 수식과 조립됩니다.',
+                points: [
+                    'group by E — 카테고리별 합계·건수',
+                    'pivot J — 판매채널을 열로 펴는 교차표',
+                    '피벗 테이블과 결과는 같지만, QUERY는 수식 조립이 가능'
+                ],
+                code: {
+                    t: '집계 3종 — 보고서 탭에 그대로', lines: [
+                        '=QUERY(주문!A1:K501,',
+                        '  "select E, sum(H), count(A) group by E order by sum(H) desc", 1)'
+                    ]
+                }
+            },
+            {
+                no: '20', title: 'IMPORTRANGE — 다른 파일을 실시간으로',
+                sub: '팀별 파일은 그대로 두고, 집계 파일 하나가 전부를 참조하는 허브의 뼈대입니다.',
+                points: [
+                    '흐름 — URL 복사 → 수식 입력 → #REF! 클릭 → 액세스 허용(최초 1회)',
+                    '원본 수정 → 즉시 반영, 복사·붙여넣기 제거',
+                    'QUERY 중첩으로 가져오면서 가공까지'
+                ],
+                code: {
+                    t: '기본형과 QUERY 중첩', lines: [
+                        '=IMPORTRANGE("https://…/원본ID", "주문!A1:K501")'
+                    ]
+                }
+            },
+            {
+                no: '21', title: 'FILTER · SORT · UNIQUE — 조건 추출을 수식으로',
+                sub: '메뉴 필터는 화면을 바꾸지만, 이 함수들은 결과를 새 위치에 쏟아냅니다.',
+                points: [
+                    'FILTER — 조건은 콤마로 AND, +로 OR',
+                    'SORTN — 상위 N건만, 랭킹 보드용',
+                    'UNIQUE — 중복 제거 목록, 드롭다운 원천으로',
+                    'FLATTEN — 여러 열을 한 열로 펴기'
+                ],
+                code: {
+                    t: '조합 한 줄 — 서울 매출 TOP 5', lines: [
+                        '=SORTN(FILTER(주문!A2:K501, 주문!I2:I501="서울"), 5, 0, 8, FALSE)'
+                    ]
+                }
+            },
+            {
+                no: '22', title: 'SPLIT · TEXTJOIN · REGEX — 텍스트 정리',
+                sub: '붙어 있으면 쪼개고, 흩어져 있으면 합치고, 패턴이 있으면 뽑아냅니다.',
+                points: [
+                    'SPLIT — "ORD-2024-0001"을 3칸으로 분해',
+                    'REGEXMATCH — 패턴 일치 TRUE/FALSE, 조건으로 활용',
+                    'REGEXEXTRACT — 주문번호 끝 숫자만 추출',
+                    'REGEXREPLACE — 숫자 외 전부 제거'
+                ],
+                code: {
+                    t: '열 전체 클리닝 (ARRAYFORMULA 조합)', lines: [
+                        '=ARRAYFORMULA(REGEXREPLACE(주문!C2:C501, "[^0-9]", ""))'
+                    ]
+                }
+            },
+            {
+                no: '23', title: 'IMPORT 4형제 — 웹 데이터를 시트가 직접',
+                sub: '매일 아침 열어 보던 웹 표·RSS를 시트가 대신 열게 합니다. 크롤링 코드 없이.',
+                points: [
+                    'IMPORTHTML — 웹페이지의 N번째 표를 통째로',
+                    'IMPORTXML — XPath로 요소 정밀 수집 (Copy XPath 활용)',
+                    'IMPORTDATA — CSV 직링크, 공공데이터 그대로',
+                    'IMPORTFEED — RSS 최신 10건, 뉴스 모니터링',
+                    '제약 — 약 1시간 갱신 주기, 로그인·JS 페이지는 Apps Script로'
+                ]
+            },
+            {
+                no: '24', title: 'GOOGLEFINANCE · TRANSLATE · IMAGE',
+                sub: '주가·환율·번역·이미지가 함수 호출 한 번. 구글 데이터가 시트에 직결됩니다.',
+                points: [
+                    'GOOGLEFINANCE("KRX:035720") — 카카오 현재가(지연 참고용)',
+                    'CURRENCY:USDKRW — 견적서·정산에 환율 직결',
+                    '시계열 — 최근 30일 종가 표가 통째로, 차트 원천',
+                    'GOOGLETRANSLATE — 열 전체 일괄 번역'
+                ],
+                code: {
+                    t: '조합 실전 — 견적 시트에 바로', lines: [
+                        '=F2*GOOGLEFINANCE("CURRENCY:USDKRW")   // 달러 단가 → 원화'
+                    ]
+                }
+            },
+            {
+                no: '25', title: 'LET · LAMBDA · BYROW — 최신 배열 함수',
+                sub: '이름 붙이고(LET), 1회용 함수를 만들고(LAMBDA), 행 단위로 적용합니다(BYROW).',
+                points: [
+                    'LET — 중간값에 이름, 긴 수식의 반복 참조 제거',
+                    'MAP — 각 셀에 함수 적용, 인상 단가 시뮬레이션',
+                    '<b>BYROW</b> — ARRAYFORMULA로 안 되는 행별 MAX',
+                    'SCAN — 누적 과정을 모든 행에, 러닝토탈 열',
+                    '판단 — 실무 90%는 17·21장으로 충분, 필요할 때 꺼내기'
+                ]
+            },
+            {
+                no: '26', title: '조합 레시피 5선 — 세션 2 최종 정리',
+                sub: '함수는 겹쳐 쓸 때 일이 됩니다. 실무에서 그대로 재사용하는 5줄.',
+                points: [
+                    '① 팀 파일 통합 — {IMPORTRANGE; IMPORTRANGE} + QUERY',
+                    '② 조건 TOP 5 — SORTN + FILTER',
+                    '③ 자동 등급 — ARRAYFORMULA + IFS',
+                    '④ 월별 요약 — QUERY month(B)+1 group by',
+                    '⑤ 열 클리닝 — TRIM + REGEXREPLACE',
+                    '공통 규칙 — 수식은 항상 별도 결과 탭, 원본 → 결과 1방향'
+                ]
+            }
+        ]
+    },
+    {
+        id: 'part4', num: '04', color: '#f5b942', tag: 'PART 4 · AI in 시트',
+        title: 'AI in 시트 — Gemini와 =AI()',
+        desc: '시트 우측 상단 ✦ 하나로 시작해, 셀 함수로 500건을 일괄 분류하고, 외부 AI와 안전하게 왕복하는 법까지.',
+        slides: [
+            {
+                no: '28', title: 'Gemini 사이드 패널 — ✦ 하나로 시작',
+                sub: '열려 있는 데이터를 이해하는 패널이 뜹니다. 표를 만들고, 요약하고, 수식을 대신 짭니다.',
+                points: [
+                    '흐름 — ✦ 열기 → 한국어로 요청 → 미리보기 → 삽입 → 반복 다듬기',
+                    '빈 시트에 표 생성 — "신입 교육 4주 커리큘럼 표를 만들어줘"',
+                    '열린 데이터 기반 요약·인사이트·수식 추천',
+                    'Workspace 플랜에 따라 노출 여부가 다름 — 31장 수칙 ④'
+                ]
+            },
+            {
+                no: '29', title: '=AI() 함수 — 셀 안에서 Gemini가 돌아갑니다',
+                sub: '분류·요약·생성이 함수가 됐습니다. B2에 걸고 드래그하면 문의 500건이 일괄 분류됩니다.',
+                points: [
+                    '분류 — 선택지를 프롬프트에 고정해 정확도 확보',
+                    '요약·감성·초안 생성도 같은 패턴',
+                    '미제공 환경 — GPT for Sheets의 =GPT()가 대안(40장)'
+                ],
+                code: {
+                    t: '셀 함수 3형 — 걸고 아래로 드래그', lines: [
+                        '=AI("다음 고객 문의를 배송·환불·제품·기타 중 하나로만 답해", B2)'
+                    ]
+                }
+            },
+            {
+                no: '30', title: 'ChatGPT·Claude에 시트 데이터 넘기기',
+                sub: '외부 AI가 시트를 못 보는 게 아니라 안 보여준 것. 스키마 + 샘플 3행 + 출력 형식이면 정확히 봅니다.',
+                points: [
+                    '흐름 — 구조 설명 → 샘플 첨부 → 요구 명시 → 형식 지정 → 붙여넣기',
+                    '출력 형식 — "탭 구분 한 줄로" 지정하면 바로 붙여넣기 가능',
+                    '파생변수 5열을 한 번에 만드는 프롬프트 패턴 실습',
+                    '오류 발생 시 메시지 전문으로 재질문 — 왕복이 곧 품질'
+                ]
+            },
+            {
+                no: '31', title: 'AI 활용 4수칙 — 마스킹 후 입력, 받은 후 검증',
+                sub: '속도는 AI가 내고 책임은 작성자가 집니다. 이 네 줄만 지키면 사고 없이 속도만 가져갑니다.',
+                points: [
+                    '① 반출 통제 — 사내 규정 확인, 이름→ID 마스킹 후 입력',
+                    '② 수치 검증 — AI 산출 표는 SUM 교차 검증',
+                    '③ 환각 대응 — 일단 넣어보고 오류 메시지로 재질문',
+                    '④ 최신성 — 안 보이면 플랜·언어·버전부터 확인',
+                    '책임 원칙 — AI 산출물은 초안, 제출본 숫자는 작성자 검증'
+                ],
+                code: {
+                    t: '마스킹 실전 — 반출용 탭 분리', lines: [
+                        '=ARRAYFORMULA(REGEXREPLACE(주문!C2:C501, "C[0-9]{3}", "ID###"))'
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        id: 'part5', num: '05', color: '#a78bfa', tag: 'PART 5 · 시각화',
+        title: '시각화 — 피벗에서 Looker Studio까지',
+        desc: '탐색은 피벗으로, 박제는 QUERY로, 보고는 대시보드 URL로. 시트가 데이터 원천이 되는 구조를 완성합니다.',
+        slides: [
+            {
+                no: '33', title: '피벗 테이블 — 클릭으로 하는 교차 집계',
+                sub: '드래그 몇 번으로 "카테고리 × 판매채널 매출 교차표". 확정된 표는 QUERY로 박제합니다.',
+                points: [
+                    '흐름 — 삽입 › 피벗 → 행·열·값·필터 드래그 → 요약 방식 전환',
+                    '행 E 카테고리 · 열 J 채널 · 값 H 매출 SUM',
+                    '값 표시: 총계 대비 % — 구성비 전환',
+                    '날짜 그룹화 — 일 데이터를 월 단위로 접기',
+                    '재정리 — 탐색은 피벗, 매주 같은 보고서는 QUERY'
+                ]
+            },
+            {
+                no: '34', title: '차트와 슬라이서 — 유형 선택 기준까지',
+                sub: '차트는 종류 선택이 절반. 슬라이서를 붙이면 시트 1장이 대시보드가 됩니다.',
+                points: [
+                    '추세는 선 · 비교는 막대 · 구성비는 누적 막대',
+                    '관계·분포는 산점도 · 목표 대비는 콤보(이중축)',
+                    '원형 차트는 항목 5개 이하일 때만',
+                    '<b>슬라이서</b> — 같은 원본의 차트·피벗이 동시 필터링',
+                    '차트 연결 붙여넣기 — Docs·Slides에서 [업데이트] 버튼으로 갱신'
+                ]
+            },
+            {
+                no: '35', title: 'SPARKLINE — 셀 한 칸이 차트가 됩니다',
+                sub: '표의 행마다 12개월 추세가 붙습니다. "표+차트 한 몸"으로 대시보드 밀도가 달라집니다.',
+                points: [
+                    '기본 추세선 — =SPARKLINE(B2:M2)',
+                    '막대형·승패형·스택형 — charttype 옵션',
+                    '최고·최저·마지막 점 색상 강조 옵션'
+                ],
+                code: {
+                    t: '한 셀 차트 4형 — N열에', lines: [
+                        '=SPARKLINE(B2:M2)   // 기본 추세선 — 12개월 흐름'
+                    ]
+                }
+            },
+            {
+                no: '36', title: 'Looker Studio ① — 시트를 대시보드 원천으로',
+                sub: '무료 BI에 시트를 물리면, 시트는 입력·가공을 맡고 보고는 대시보드 URL이 맡습니다.',
+                points: [
+                    '연결 — lookerstudio.google.com › 보고서 › Google Sheets 커넥터',
+                    '필드 검수 — 날짜가 텍스트로 잡히면 여기서 수정',
+                    '데이터 갱신 — 캐시 기본 15분, 새로고침으로 즉시 반영',
+                    '원천 정리 — 1행 헤더 + 세로 누적, 병합·소계 행 금지',
+                    '왜 옮기나 — 원본 접근 없이 URL로 열람, 뷰어 필터 조작'
+                ]
+            },
+            {
+                no: '37', title: 'Looker Studio ② — 구성 요소와 배포 운영',
+                sub: '스코어카드·시계열·필터 컨트롤 다섯 가지면 실무 대시보드가 섭니다.',
+                points: [
+                    '<b>스코어카드</b> — 핵심 숫자 크게, 전월 대비 증감 %',
+                    '시계열·막대·표 — 추세·순위·상세',
+                    '<b>필터·기간 컨트롤</b> — 뷰어가 직접 조작, 질문 대응 감소',
+                    '배포 — 링크 공유 · 전송 예약(매주 월 PDF 메일) · iframe 임베드',
+                    '보안 이점 — 대시보드 뷰어는 원본 시트 접근 불필요'
+                ]
+            }
+        ]
+    },
+    {
+        id: 'part6', num: '06', color: '#ff6b5e', tag: 'PART 6 · 확장 프로그램',
+        title: '확장 프로그램 — 설치 3분, 권한 검토가 전부',
+        desc: '마켓플레이스 부가기능 5선과, 부가기능·Apps Script·Zapier의 갈림길을 정리합니다.',
+        slides: [
+            {
+                no: '39', title: '마켓플레이스 — 설치 3분, 권한 검토가 전부',
+                sub: '중요한 건 설치 직전 권한 화면 — 이 앱이 내 데이터의 어디까지 만지는지 거기 다 적혀 있습니다.',
+                points: [
+                    '검증 — 설치 수·최근 리뷰·개발사 정보 확인',
+                    '<b>권한 범위</b> — "현재 시트만" vs "드라이브 전체" vs "Gmail 발송"',
+                    '데이터 흐름 — 외부 서버 전송 여부, 사내 정책과 대조',
+                    '자동 업데이트 — 권한 추가 요구 시 재승인 알림 뜨면 다시 검토',
+                    '철수는 두 곳 — 부가기능 제거 + 계정 연결 해체(서드파티 앱)'
+                ]
+            },
+            {
+                no: '40', title: '실무 부가기능 5선 — 이름이 절반',
+                sub: '필요할 때 검색할 이름이 있는 사람과 없는 사람의 속도 차이입니다. 다섯 개만 외웁니다.',
+                points: [
+                    '<b>GPT for Sheets</b> — =GPT() 함수, =AI() 미제공 환경 대안',
+                    '<b>Coefficient</b> — Salesforce·DB·GA4 예약 동기화',
+                    '<b>YAMM</b> — 시트 명단으로 Gmail 개인화 대량 발송',
+                    '<b>Autocrat</b> — 행 → 문서·PDF 자동 생성, 수료증 대량 발행',
+                    '<b>Supermetrics</b> — 광고·마케팅 채널 성과 자동 수집'
+                ]
+            },
+            {
+                no: '41', title: '부가기능 vs Apps Script vs Zapier — 갈림길',
+                sub: '자동화 수단은 세 갈래. "누가 만들었나 · 얼마나 맞춤인가 · 무엇을 연결하나"로 가릅니다.',
+                points: [
+                    '부가기능 — 기성품. 표준 업무가 제품과 정확히 일치할 때',
+                    'Apps Script — 맞춤. 무료, 구글 안에 데이터가 머묾',
+                    'Zapier·Make — SaaS 연결 배선. 외부 서비스 3개 이상 묶을 때',
+                    '질문 3개 — 기성품이 되나? → 구글 중심 맞춤? → 외부 다중 연결?',
+                    '실전 대입 — 주간 보고 자동화는 Apps Script (QUERY + 트리거 + Gmail)'
+                ]
+            }
+        ]
+    },
+    {
+        id: 'part7', num: '07', color: '#3ecf8e', tag: 'PART 7 · Apps Script',
+        title: 'Apps Script — 시트에 붙어 있는 JavaScript',
+        desc: '내 PC가 꺼져 있어도 도는 클라우드 자동화. 맞춤 함수·트리거·Gmail 연동·웹앱까지, AI가 코드를 써줍니다.',
+        slides: [
+            {
+                no: '43', title: 'Apps Script 시작 — 클라우드에서 도는 VBA',
+                sub: '확장 프로그램 메뉴에서 편집기가 열립니다. 무료이고, 시트 복사 시 함께 복사됩니다.',
+                points: [
+                    '언어 — JavaScript, AI가 가장 잘 쓰는 언어',
+                    '핵심 객체 — SpreadsheetApp · GmailApp · CalendarApp · DriveApp',
+                    '실행 한도 — 1회 6분, 대량 배치는 분할 설계',
+                    '로그 — Logger.log(값), 편집기 실행 로그에서 확인'
+                ],
+                code: {
+                    t: '첫 실행 — 동작 확인용 3줄', lines: [
+                        'function 동작확인() {',
+                        '  SpreadsheetApp.getActive().toast("연결 완료");',
+                        '}'
+                    ]
+                }
+            },
+            {
+                no: '44', title: '맞춤 함수 — 회사 규칙을 함수 이름으로',
+                sub: '수수료율·등급 기준처럼 회사마다 다른 규칙을 함수로 박제합니다.',
+                points: [
+                    '편집기에 붙여넣기 → 시트에서 =부가세포함가(금액) 호출',
+                    '담당자마다 다른 계산식 문제가 함수 하나로 표준화',
+                    '무코드 버전 — 데이터 › 이름이 지정된 함수(25장)'
+                ],
+                code: {
+                    t: '편집기에 붙여넣기 → 시트에서 바로 호출', lines: [
+                        '/** 부가세 포함가를 계산합니다. @customfunction */',
+                        'function 부가세포함가(금액) {',
+                        '  return 금액 * 1.1;',
+                        '}'
+                    ]
+                }
+            },
+            {
+                no: '45', title: '트리거 — "언제 실행할지"를 시트에 맡깁니다',
+                sub: '자동화의 심장. 셀이 바뀔 때, 매주 월 09시에, 폼이 제출될 때 — 코드가 스스로 돕니다.',
+                points: [
+                    'onOpen — 시트를 열 때 맞춤 메뉴 추가',
+                    '<b>onEdit</b> — 셀 수정 순간 타임스탬프·감사 로그',
+                    '시간 기반(설치형) — 매주 월 09:00 요약 메일, PC 꺼져도 실행',
+                    '폼 제출 — 응답 도착 즉시 접수 알림·자동 회신'
+                ],
+                code: {
+                    t: '오늘의 설치 실습 — 완료 타임스탬프', lines: [
+                        'function onEdit(e) {',
+                        '  // 상태 열이 "완료"로 바뀌면 옆 열에 시각 기록',
+                        '}'
+                    ]
+                }
+            },
+            {
+                no: '46', title: '서비스 연동 — 시트가 메일을 보냅니다',
+                sub: 'SpreadsheetApp 옆에 GmailApp·CalendarApp·DriveApp이 나란히 있습니다.',
+                points: [
+                    'GmailApp — 명단 개인화 발송·미납 안내·주간 요약',
+                    'CalendarApp — 마감일 열 → 팀 캘린더 자동 등록',
+                    'DriveApp — 월별 폴더 생성·PDF 보관',
+                    'UrlFetchApp — IMPORT 한계 구간(로그인·사내 API) 돌파'
+                ],
+                code: {
+                    t: '주간 요약 메일 골격 — 월 09:00 트리거에 연결', lines: [
+                        'function 주간요약발송() {',
+                        '  GmailApp.sendEmail(받는이, 제목, 본문);',
+                        '}'
+                    ]
+                }
+            },
+            {
+                no: '47', title: 'HTML 서비스 — 시트 위에 화면을 얹습니다',
+                sub: '입력자가 시트를 직접 열 필요가 없어집니다. 뒤에서는 시트가 저장소로 돕니다.',
+                points: [
+                    '사이드바 — 시트 안 보조 패널, 검색·입력 도우미',
+                    '대화상자 — 실행 전 옵션을 받는 팝업',
+                    '<b>웹앱</b> — doGet() + 배포, 독립 URL 입력·조회 화면'
+                ],
+                code: {
+                    t: '웹앱 최소 골격 — form.html과 한 쌍', lines: [
+                        'function doGet() {',
+                        '  return HtmlService.createHtmlOutputFromFile("form");',
+                        '}'
+                    ]
+                }
+            },
+            {
+                no: '48', title: 'AI로 코드 작성 — 요구서를 쓰면 코드가 옵니다',
+                sub: '문법을 외우지 않습니다. 시트 구조 · 원하는 동작 · 트리거 세 항목 요구서 + 오류 왕복.',
+                points: [
+                    '요구서 3항목 — 시트 구조(탭·열) / 원하는 동작 / 트리거 조건',
+                    'ChatGPT·Claude·Gemini 공용 템플릿 그대로 복사',
+                    '오류 메시지 전문을 그대로 다시 질문 — 왕복이 곧 완성도',
+                    '실습 — 48장 요구서로 onEdit 타임스탬프 코드 완성'
+                ]
+            }
+        ]
+    }
+];
+
+/* ── 50장 실무 체크리스트 ── */
+const CHECKLIST = [
+    { tx: '공유 기본값 점검 — 외부는 "댓글 작성자 + 제한됨"으로', ref: '05장' },
+    { tx: '제일 자주 보는 시트에 <b>필터 보기</b> 1개 저장', ref: '08장' },
+    { tx: '상태 열을 드롭다운(데이터 확인)으로 교체', ref: '09장' },
+    { tx: '"취소됨" 행 전체 강조 — 맞춤 수식 <code>=$K2="취소됨"</code>', ref: '13장' },
+    { tx: '드래그 복사 열 1개를 ARRAYFORMULA로 전환', ref: '17장' },
+    { tx: '주간 보고표를 QUERY 한 줄로 박제', ref: '19장' },
+    { tx: '팀 파일 1개를 IMPORTRANGE로 연결 — 허브 시작', ref: '20장' },
+    { tx: '=AI() 분류 10행 테스트 (미제공이면 GPT for Sheets)', ref: '29·40장' },
+    { tx: 'Looker Studio에 시트 연결 — 스코어카드 1개', ref: '36장' },
+    { tx: 'onEdit 타임스탬프 설치 — 48장 요구서 그대로', ref: '45·48장' }
+];
+
+/* ── 함수 갤럭시 단어 ── */
+const FUNCTIONS = [
+    'ARRAYFORMULA', 'QUERY', 'IMPORTRANGE', 'FILTER', 'SORT', 'SORTN', 'UNIQUE', 'FLATTEN',
+    'SPLIT', 'TEXTJOIN', 'REGEXMATCH', 'REGEXEXTRACT', 'REGEXREPLACE',
+    'IMPORTHTML', 'IMPORTXML', 'IMPORTDATA', 'IMPORTFEED',
+    'GOOGLEFINANCE', 'GOOGLETRANSLATE', 'DETECTLANGUAGE', 'IMAGE', 'SPARKLINE',
+    'LET', 'LAMBDA', 'MAP', 'BYROW', 'REDUCE', 'SCAN', 'MAKEARRAY', '=AI()', '=GPT()'
+];
+</script>
+    <script>
+/* ══════════ SHEETS://VERSE — Three.js 스프레드시트 지형 배경 ══════════
+   셀(cell)들이 파도치는 3D 그리드 지형 + 부유 파티클.
+   스크롤 진행도에 따라 카메라가 지형 위를 전진하며 비행한다. */
+
+(function () {
+    if (typeof THREE === 'undefined') return; // CDN 실패 시 조용히 생략
+
+    const canvas = document.getElementById('bg3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x070b14, 0.028);
+
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 220);
+    camera.position.set(0, 14, 34);
+
+    /* ── 조명 ── */
+    scene.add(new THREE.AmbientLight(0x8899ff, 0.35));
+    const key = new THREE.DirectionalLight(0xbfe9ff, 1.0);
+    key.position.set(12, 26, 18);
+    scene.add(key);
+    const glow = new THREE.PointLight(0x3ecf8e, 1.4, 70);
+    glow.position.set(0, 8, 8);
+    scene.add(glow);
+
+    /* ── 셀 지형 (InstancedMesh) ── */
+    const COLS = 46, ROWS = 46, GAP = 1.65;
+    const count = COLS * ROWS;
+    const geo = new THREE.BoxGeometry(1.28, 1, 1.28);
+    const mat = new THREE.MeshStandardMaterial({
+        color: 0xffffff, roughness: 0.42, metalness: 0.55
+    });
+    const mesh = new THREE.InstancedMesh(geo, mat, count);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(mesh);
+
+    // 셀별 기본 색상 (구글 시트 팔레트 변주)
+    const palette = [
+        new THREE.Color(0x14324a), new THREE.Color(0x123f3a),
+        new THREE.Color(0x1c2f56), new THREE.Color(0x0f5132),
+        new THREE.Color(0x27324e)
+    ];
+    const accent = new THREE.Color(0x3ecf8e);
+    const accent2 = new THREE.Color(0x4fd8e8);
+    const dummy = new THREE.Object3D();
+    const seeds = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+        seeds[i] = Math.random();
+        mesh.setColorAt(i, palette[i % palette.length]);
+    }
+    mesh.instanceColor.needsUpdate = true;
+
+    /* ── 부유 파티클 (데이터 먼지) ── */
+    const pCount = 900;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 160;
+        pPos[i * 3 + 1] = Math.random() * 42;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 160;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({
+        color: 0x7cc4ff, size: 0.16, transparent: true, opacity: 0.55,
+        blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    scene.add(new THREE.Points(pGeo, pMat));
+
+    /* ── 상단 와이어 그리드 (시트 눈금) ── */
+    const grid = new THREE.GridHelper(200, 60, 0x1d3a5f, 0x10203a);
+    grid.position.y = -2.2;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.35;
+    scene.add(grid);
+
+    /* ── 상태 ── */
+    let mx = 0, my = 0, tmx = 0, tmy = 0;   // 마우스
+    let scrollP = 0;                         // 스크롤 진행도 0~1
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.addEventListener('mousemove', e => {
+        tmx = (e.clientX / window.innerWidth - 0.5) * 2;
+        tmy = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        scrollP = max > 0 ? window.scrollY / max : 0;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* ── 애니메이션 루프 ── */
+    const clock = new THREE.Clock();
+    const tmpColor = new THREE.Color();
+
+    function tick() {
+        requestAnimationFrame(tick);
+        const t = reduce ? 0 : clock.getElapsedTime();
+
+        // 마우스 스무딩
+        mx += (tmx - mx) * 0.045;
+        my += (tmy - my) * 0.045;
+
+        // 지형 파도 업데이트
+        let i = 0;
+        const camZ = 34 - scrollP * 46;        // 전진
+        for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+                const x = (c - COLS / 2) * GAP;
+                const z = (r - ROWS / 2) * GAP;
+                const wave =
+                    Math.sin(x * 0.32 + t * 0.9) * Math.cos(z * 0.27 + t * 0.7) * 1.35 +
+                    Math.sin((x + z) * 0.14 + t * 0.5) * 0.9;
+                const h = Math.max(0.18, wave + 1.9);
+                dummy.position.set(x, h / 2 - 2, z);
+                dummy.scale.set(1, h, 1);
+                dummy.updateMatrix();
+                mesh.setMatrixAt(i, dummy.matrix);
+
+                // 파도 정점 근처 셀만 액센트 발광 (매 8프레임마다 갱신 비용 절감)
+                if ((i & 7) === 0) {
+                    const peak = h > 3.35;
+                    tmpColor.copy(palette[i % palette.length]);
+                    if (peak) tmpColor.lerp(seeds[i] > 0.5 ? accent : accent2, 0.75);
+                    mesh.setColorAt(i, tmpColor);
+                }
+                i++;
+            }
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+        if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
+        // 카메라: 스크롤 전진 + 마우스 패럴랙스
+        camera.position.x += ((mx * 6.5) - camera.position.x) * 0.05;
+        camera.position.y += ((14 + scrollP * 7 - my * 2.4) - camera.position.y) * 0.05;
+        camera.position.z += (camZ - camera.position.z) * 0.06;
+        camera.lookAt(mx * 4, 1.5, camera.position.z - 16);
+
+        // 조명 추적
+        glow.position.set(mx * 10, 7 + Math.sin(t) * 1.6, camera.position.z - 14);
+
+        // 파티클 천천히 상승
+        const arr = pGeo.attributes.position.array;
+        for (let p = 1; p < arr.length; p += 3) {
+            arr[p] += 0.012;
+            if (arr[p] > 44) arr[p] = 0;
+        }
+        pGeo.attributes.position.needsUpdate = true;
+
+        renderer.render(scene, camera);
+    }
+    tick();
+
+    // 스크롤 진행도 외부 공용
+    window.__sheetScroll = () => scrollP;
+})();
+</script>
+    <script>
+/* ══════════ SHEETS://VERSE — 함수 갤럭시 (CSS 3D 워드 스피어) ══════════
+   피보나치 구면 분포로 함수명을 3D 구에 배치하고
+   자동 회전 + 드래그 인터랙션을 제공한다. */
+
+(function () {
+    const stage = document.getElementById('gxSphere');
+    if (!stage || typeof FUNCTIONS === 'undefined') return;
+
+    const COLORS = ['#3ecf8e', '#4fd8e8', '#5b8dd9', '#a78bfa', '#f5b942', '#7cc4ff'];
+    const N = FUNCTIONS.length;
+    const R = 230; // 구 반경(px)
+
+    const words = [];
+
+    // 피보나치 구면 분포
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2;          // -1 ~ 1
+        const rad = Math.sqrt(1 - y * y);
+        const theta = golden * i;
+        const el = document.createElement('span');
+        el.className = 'gx-word';
+        el.textContent = FUNCTIONS[i];
+        el.style.color = COLORS[i % COLORS.length];
+        stage.appendChild(el);
+        words.push({
+            el,
+            x: Math.cos(theta) * rad * R,
+            y: y * R,
+            z: Math.sin(theta) * rad * R,
+            size: 13 + (i % 5) * 2.2
+        });
+    }
+
+    let rotY = 0, rotX = -0.25;
+    let velY = 0.0038;              // 자동 회전 속도
+    let dragging = false, px = 0, py = 0;
+
+    // 드래그 (마우스)
+    stage.addEventListener('pointerdown', e => {
+        dragging = true; px = e.clientX; py = e.clientY;
+        stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        rotY += (e.clientX - px) * 0.005;
+        rotX += (e.clientY - py) * 0.0035;
+        rotX = Math.max(-1.2, Math.min(1.2, rotX));
+        px = e.clientX; py = e.clientY;
+    });
+    const endDrag = () => dragging = false;
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    // 뷰포트에 보일 때만 회전 (성능)
+    let visible = true;
+    new IntersectionObserver(en => visible = en[0].isIntersecting, { threshold: 0.05 })
+        .observe(stage);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function render() {
+        if (visible && !reduce) {
+            if (!dragging) rotY += velY;
+            const cy = Math.cos(rotY), sy = Math.sin(rotY);
+            const cx = Math.cos(rotX), sx = Math.sin(rotX);
+            const persp = 1100;
+
+            for (const w of words) {
+                // Y축 회전 → X축 회전
+                const x1 = w.x * cy - w.z * sy;
+                const z1 = w.x * sy + w.z * cy;
+                const y1 = w.y * cx - z1 * sx;
+                const z2 = w.y * sx + z1 * cx;
+
+                const scale = persp / (persp + z2);
+                const op = Math.max(0.06, Math.min(1, (1.15 - (z2 + R) / (2 * R)) * 1.25));
+                w.el.style.transform =
+                    `translate(-50%,-50%) translate3d(${x1}px, ${y1}px, 0) scale(${scale})`;
+                w.el.style.opacity = op;
+                w.el.style.fontSize = (w.size * scale) + 'px';
+                w.el.style.zIndex = Math.round(scale * 100);
+            }
+        }
+        requestAnimationFrame(render);
+    }
+    render();
+})();
+</script>
+    <script>
+/* ══════════ SHEETS://VERSE — 렌더링 & 인터랙션 ══════════ */
+
+(function () {
+
+    /* ── 1. PART 섹션 렌더링 ── */
+    const main = document.getElementById('parts');
+
+    function esc(s) {
+        // 유니코드 이스케이프로 엔티티 생성 (포매터의 엔티티 정규화 방지)
+        return s.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+    }
+
+    function hlCode(line) {
+        // 함수명 강조 + 주석 처리
+        let out = esc(line);
+        out = out.replace(/(=[A-Zㄱ-ㅎ가-힣]+(?:\()?)/g, '<span class="fn">$1</span>');
+        out = out.replace(/(function\s+\S+)/g, '<span class="fn">$1</span>');
+        out = out.replace(/(\/\/.*)$/gm, '<span class="cm">$1</span>');
+        return out;
+    }
+
+    PARTS.forEach((p, pi) => {
+        const sec = document.createElement('section');
+        sec.className = 'part';
+        sec.id = p.id;
+        sec.style.setProperty('--pc', p.color);
+
+        const cards = p.slides.map(s => `
+      <article class="card rv">
+        <div class="card-top">
+          <span class="card-no">${s.no}</span>
+          <span class="card-lb">${p.tag}</span>
+        </div>
+        <h3>${s.title}</h3>
+        <p class="sub">${s.sub}</p>
+        <ul>${s.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+        ${s.code ? `<div class="codeblock"><div class="cb-t">${s.code.t}</div><pre>${s.code.lines.map(hlCode).join('\n')}</pre></div>` : ''}
+        <div class="card-foot">SLIDE ${s.no} / 50</div>
+      </article>
+    `).join('');
+
+        sec.innerHTML = `
+      <div class="part-banner">
+        <div class="part-bignum rv">${p.num}</div>
+        <div class="part-binfo rv">
+          <span class="part-tag">${p.tag}</span>
+          <h2>${p.title}</h2>
+          <p>${p.desc}</p>
+        </div>
+      </div>
+      <div class="cards">${cards}</div>
+    `;
+        main.appendChild(sec);
+    });
+
+    /* ── 2. 체크리스트 렌더링 ── */
+    const ckList = document.getElementById('ckList');
+    const ckDone = document.getElementById('ckDone');
+    CHECKLIST.forEach(c => {
+        const d = document.createElement('div');
+        d.className = 'ck-item rv';
+        d.innerHTML = `<span class="ck-box"></span><span class="ck-tx">${c.tx}</span><span class="ck-ref">${c.ref}</span>`;
+        d.addEventListener('click', () => {
+            d.classList.toggle('done');
+            const n = ckList.querySelectorAll('.done').length;
+            ckDone.textContent = `${n} / ${CHECKLIST.length} 완료`;
+            if (n === CHECKLIST.length) ckDone.textContent = '★ ALL CLEAR — 내일부터 자동화 시작';
+        });
+        ckList.appendChild(d);
+    });
+
+    /* ── 3. 도트 내비게이션 ── */
+    const nav = document.getElementById('dotnav');
+    const navTargets = [
+        { id: 'top', lb: '표지' },
+        { id: 'roadmap', lb: '로드맵' },
+        ...PARTS.map(p => ({ id: p.id, lb: p.tag.replace('PART ', 'P') })),
+        { id: 'galaxy', lb: '함수 갤럭시' },
+        { id: 'pipeline', lb: '통합 시나리오' },
+        { id: 'finale', lb: '체크리스트' }
+    ];
+    navTargets.forEach(t => {
+        const a = document.createElement('a');
+        a.href = '#' + t.id;
+        a.dataset.lb = t.lb;
+        a.dataset.target = t.id;
+        nav.appendChild(a);
+    });
+
+    /* ── 4. 스크롤 스파이 + 진행바 + HUD ── */
+    const pgFill = document.getElementById('pgFill');
+    const hud = document.getElementById('hudCoord');
+    const navLinks = [...nav.querySelectorAll('a')];
+    const COLLETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? window.scrollY / max : 0;
+        pgFill.style.width = (p * 100).toFixed(2) + '%';
+
+        // 현재 섹션 스파이
+        let cur = navTargets[0], ci = 0;
+        navTargets.forEach((t, i) => {
+            const el = document.getElementById(t.id);
+            if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) { cur = t; ci = i; }
+        });
+        navLinks.forEach(a => a.classList.toggle('on', a.dataset.target === cur.id));
+
+        // HUD: 가짜 셀 좌표
+        const col = COLLETTERS[Math.floor(p * 25.99)];
+        const row = Math.floor(p * 500) + 1;
+        hud.textContent = `CELL ${col}${row} · SHEET ${Math.min(ci + 1, navTargets.length)}/${navTargets.length} · ${cur.lb}`;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ── 5. 3D 틸트 (카드·노드) ── */
+    const fine = window.matchMedia('(pointer:fine)').matches;
+    if (fine) {
+        document.querySelectorAll('.card, .rm-card, .pl-node, .hs').forEach(el => {
+            el.classList.add('tiltable');
+            let raf = null;
+            el.addEventListener('mousemove', e => {
+                const r = el.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                el.style.setProperty('--mx', ((x + 0.5) * 100) + '%');
+                el.style.setProperty('--my', ((y + 0.5) * 100) + '%');
+                if (raf) cancelAnimationFrame(raf);
+                raf = requestAnimationFrame(() => {
+                    el.style.transform = `rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) translateZ(6px)`;
+                });
+            });
+            el.addEventListener('mouseleave', () => {
+                if (raf) cancelAnimationFrame(raf);
+                el.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
+                el.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)';
+                setTimeout(() => el.style.transition = '', 500);
+            });
+        });
+    }
+
+    /* ── 6. 로드맵 카드 클릭 이동 ── */
+    document.querySelectorAll('.rm-card').forEach(c => {
+        c.addEventListener('click', () => {
+            const t = document.querySelector(c.dataset.goto);
+            if (t) t.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    /* ── 7. GSAP 등장 애니메이션 ── */
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.rv').forEach(el => {
+            gsap.to(el, {
+                opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+                scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+            });
+        });
+        // 히어로 인트로
+        gsap.from('.hero-kick', { y: 26, opacity: 0, duration: 0.8, delay: 0.15, ease: 'power3.out' });
+        gsap.from('.ht-line i', { y: 70, opacity: 0, rotateX: -55, stagger: 0.08, duration: 1.0, delay: 0.3, ease: 'power4.out' });
+        gsap.from('.ht-x', { scale: 0, opacity: 0, duration: 0.6, delay: 0.9, ease: 'back.out(2)' });
+        gsap.from('.hero-sub', { y: 30, opacity: 0, duration: 0.8, delay: 1.05, ease: 'power3.out' });
+        gsap.from('.hero-stats .hs', { y: 34, opacity: 0, stagger: 0.08, duration: 0.7, delay: 1.2, ease: 'power3.out' });
+        gsap.from('.hero-cta', { y: 24, opacity: 0, duration: 0.7, delay: 1.45, ease: 'power3.out' });
+    } else {
+        document.querySelectorAll('.rv').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+    }
+
+    /* ── 8. 로더 ── */
+    const loader = document.getElementById('loader');
+    const ldFill = document.getElementById('ldFill');
+    const ldFormula = document.getElementById('ldFormula');
+    const formulas = [
+        '=IMPORTRANGE("교안", "A1:K501")',
+        '=QUERY(슬라이드, "select * order by 장", 1)',
+        '=ARRAYFORMULA(지식 * 실습)',
+        '=AI("3D 교안을 렌더링해")',
+        '=SPARKLINE(몰입도)'
+    ];
+    let fp = 0, fi = 0;
+    const ldTimer = setInterval(() => {
+        fp = Math.min(100, fp + 7 + Math.random() * 12);
+        ldFill.style.width = fp + '%';
+        if (fi < formulas.length - 1 && fp > (fi + 1) * 20) {
+            fi++;
+            ldFormula.textContent = formulas[fi];
+        }
+        if (fp >= 100) {
+            clearInterval(ldTimer);
+            setTimeout(() => loader.classList.add('off'), 350);
+        }
+    }, 130);
+    // 안전장치: 3초 후 무조건 해제
+    setTimeout(() => loader.classList.add('off'), 3200);
+
+})();
+</script>
+<script>/* kg-preview: #<heading> \uc704\uce58\ub85c \uc774\ub3d9 */
+(function(){function norm(t){return (t||'').replace(/\s+/g,'').toLowerCase()}
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var k=norm(h).slice(0,24);if(!k)return;
+var best=null,bl=1e9,els=document.body.querySelectorAll('h1,h2,h3,h4,h5,p,div,span,li,td,text,tspan,section,article');
+for(var i=0;i<els.length;i++){var e=els[i],t=norm(e.textContent);if(t.length<bl&&t.indexOf(k)>-1){best=e;bl=t.length}}
+if(!best)return;var box=best.closest('section,[class*=slide],[class*=page],article')||best;
+box.scrollIntoView({block:'start',inline:'nearest'});window.scrollTo(0,window.scrollY);box.style.outline='3px solid #c0504d';box.style.outlineOffset='4px';
+setTimeout(function(){box.style.outline=''},2600)}
+window.addEventListener('load',function(){setTimeout(go,400)});window.addEventListener('hashchange',go)})();</script></body>
+
+</html>
